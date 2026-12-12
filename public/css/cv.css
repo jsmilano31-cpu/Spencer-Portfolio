@@ -1,0 +1,261 @@
+/* ==========================================================================
+   INTERACTIVE WEB CV SHEET STYLES & PRINT MEDIA RULES
+   ========================================================================== */
+
+.cv-page {
+  min-height: 100vh;
+}
+
+.cv-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.cv-toolbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cv-back-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.cv-back-link:hover {
+  color: var(--accent);
+}
+
+.cv-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-sheet-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) 20px 72px;
+}
+
+.cv-sheet {
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: clamp(28px, 4.5vw, 56px);
+  box-shadow: var(--shadow-panel);
+}
+
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.cv-monogram-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cv-monogram-tag .brand-letters {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.cv-doc-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.cv-name {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.cv-role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.cv-contact-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.cv-contact-meta a:hover {
+  color: var(--accent);
+}
+
+.cv-divider {
+  margin: 24px 0 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 22%, var(--rule-strong) 22%, var(--rule-strong) 100%);
+}
+
+.cv-block {
+  margin-bottom: 28px;
+}
+
+.cv-block:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section-label {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.cv-section-label span {
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.cv-summary-text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.cv-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+}
+
+.cv-skill-row strong {
+  display: block;
+  font-size: 0.84rem;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cv-skill-row span {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.cv-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cv-entry-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.cv-entry-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.cv-entry-sub {
+  margin: 3px 0 8px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.cv-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.cv-two-col {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+}
+
+@media (max-width: 720px) {
+  .cv-contact-meta {
+    align-items: flex-start;
+  }
+
+  .cv-skills-grid,
+  .cv-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Crisp Print-to-PDF Overrides */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .cv-page,
+  .cv-sheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .cv-sheet-wrap {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .cv-sheet {
+    padding: 0 !important;
+  }
+}

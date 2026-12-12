@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — John Spencer R. Milano | Creative Developer</title>
+  <meta name="description" content="Interactive Curriculum Vitae of John Spencer R. Milano — Creative & IT Developer." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/cv.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('jm-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+</head>
+<body class="cv-page">
+  <div class="paper-grain no-print" aria-hidden="true"></div>
+
+  <!-- Top Utility Action Bar (hidden when printing) -->
+  <header class="cv-toolbar no-print">
+    <div class="cv-toolbar-inner">
+      <a href="/" class="cv-back-link">← BACK TO PORTFOLIO</a>
+
+      <div class="cv-toolbar-actions">
+        <button type="button" class="theme-toggle" id="cv-theme-toggle" aria-label="Toggle light and dark theme">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" fill="currentColor"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="btn-outline" id="cv-print-btn">PRINT SHEET</button>
+        <a href="/api/resume.pdf" class="btn-primary" download>
+          <span>DOWNLOAD ATS PDF</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial CV Paper Sheet -->
+  <main class="cv-sheet-wrap">
+    <article class="cv-sheet" id="cv-sheet">
+      <header class="cv-head">
+        <div class="cv-head-main">
+          <div class="cv-monogram-tag">
+            <span class="brand-letters">JM</span><span class="brand-dot">.</span>
+            <span class="cv-doc-label">/ CURRICULUM VITAE</span>
+          </div>
+          <h1 class="cv-name" id="cv-name">JOHN SPENCER R. MILANO</h1>
+          <p class="cv-role" id="cv-role">CREATIVE DEVELOPER</p>
+        </div>
+        <div class="cv-contact-meta" id="cv-contact-meta"></div>
+      </header>
+
+      <div class="cv-divider"></div>
+
+      <section class="cv-block">
+        <h2 class="cv-section-label"><span>01 /</span> PROFESSIONAL SUMMARY</h2>
+        <p class="cv-summary-text" id="cv-summary"></p>
+      </section>
+
+      <section class="cv-block">
+        <h2 class="cv-section-label"><span>02 /</span> TECHNICAL SKILLS</h2>
+        <div class="cv-skills-grid" id="cv-skills"></div>
+      </section>
+
+      <section class="cv-block">
+        <h2 class="cv-section-label"><span>03 /</span> EXPERIENCE</h2>
+        <div class="cv-entries" id="cv-experience"></div>
+      </section>
+
+      <section class="cv-block">
+        <h2 class="cv-section-label"><span>04 /</span> SELECTED PROJECTS</h2>
+        <div class="cv-entries" id="cv-projects"></div>
+      </section>
+
+      <div class="cv-two-col">
+        <section class="cv-block">
+          <h2 class="cv-section-label"><span>05 /</span> EDUCATION</h2>
+          <div class="cv-entries" id="cv-education"></div>
+        </section>
+
+        <section class="cv-block">
+          <h2 class="cv-section-label"><span>06 /</span> CERTIFICATIONS</h2>
+          <div class="cv-entries" id="cv-certifications"></div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <script src="/js/cv.js" defer></script>
+</body>
+</html>

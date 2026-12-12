@@ -1,0 +1,241 @@
+{
+  "identity": {
+    "monogram": "JM",
+    "fullName": "John Spencer R. Milano",
+    "shortName": "John Spencer",
+    "role": "Creative Developer",
+    "eyebrow": "CREATIVE DEVELOPER",
+    "year": "2026",
+    "headline": [
+      "I BUILD",
+      "DIGITAL",
+      "EXPERIENCES",
+      "THAT MATTER."
+    ],
+    "heroBio": "I'm John Spencer, an IT developer exploring the intersection of technology, design, and problem-solving.",
+    "location": "Philippines",
+    "availability": "Available for Full-Time & Freelance Roles",
+    "email": "johnspencer.milano@example.com",
+    "phone": "+63 912 345 6789",
+    "website": "https://jm-portfolio.vercel.app",
+    "socials": [
+      {
+        "label": "GitHub",
+        "handle": "@johnspencer-dev",
+        "url": "https://github.com/"
+      },
+      {
+        "label": "LinkedIn",
+        "handle": "in/john-spencer-milano",
+        "url": "https://linkedin.com/"
+      },
+      {
+        "label": "X / Twitter",
+        "handle": "@jm_builds",
+        "url": "https://x.com/"
+      }
+    ]
+  },
+  "disciplines": [
+    {
+      "index": "01",
+      "title": "SOFTWARE DEVELOPMENT",
+      "description": "Engineering reliable full-stack applications, clean APIs, and scalable Python & JavaScript backends."
+    },
+    {
+      "index": "02",
+      "title": "DIGITAL EXPERIENCES",
+      "description": "Crafting editorial, responsive interfaces with tactile micro-interactions, motion, and clear visual hierarchy."
+    },
+    {
+      "index": "03",
+      "title": "SYSTEMS & TECHNOLOGY",
+      "description": "Architecting performant data workflows, automated pipelines, and cloud-ready deployments."
+    }
+  ],
+  "about": {
+    "summary": "I am an IT and Creative Developer focused on building software that feels intentional from database schema to final pixel. Whether designing fast Python APIs or crafting tactile browser interfaces, I treat engineering and visual design as a single discipline.",
+    "extended": "My workflow bridges backend rigor with editorial design sensibility—translating complex technical problems into intuitive, memorable digital products. I thrive in environments where speed, reliability, and aesthetic clarity all matter equally.",
+    "stats": [
+      {
+        "value": "03+",
+        "label": "YEARS BUILDING WEB & SYSTEMS"
+      },
+      {
+        "value": "15+",
+        "label": "SHIPPED PROJECTS & TOOLS"
+      },
+      {
+        "value": "99%",
+        "label": "PERFORMANCE & ACCESSIBILITY FOCUS"
+      }
+    ],
+    "principles": [
+      "Clarity before complexity—software should explain itself.",
+      "Performance is a design feature, not an afterthought.",
+      "Build systems that are effortless to maintain and extend."
+    ]
+  },
+  "projects": [
+    {
+      "id": "kinetix-ops",
+      "index": "01",
+      "title": "Kinetix Ops Platform",
+      "category": "full-stack",
+      "categoryLabel": "FULL-STACK",
+      "year": "2026",
+      "tagline": "Real-time IT operations & incident telemetry dashboard",
+      "summary": "A unified operations workspace built with FastAPI, WebSockets, and a vanilla JavaScript canvas telemetry engine for tracking service uptime, error budgets, and automated alert routing.",
+      "impact": "Cut incident triage latency by 42% across 18 monitored microservices.",
+      "role": "Lead Full-Stack Developer",
+      "stack": ["Python", "FastAPI", "JavaScript", "PostgreSQL", "Docker"],
+      "highlights": [
+        "Engineered async Python event ingestion handling 1,200+ webhook alerts/min with zero dropped payloads.",
+        "Built a zero-dependency frontend rendering live service topology maps at 60 FPS.",
+        "Implemented automated SLA summary reports exported directly to PDF."
+      ],
+      "liveUrl": "https://example.com/kinetix-ops",
+      "repoUrl": "https://github.com/"
+    },
+    {
+      "id": "folio-studio",
+      "index": "02",
+      "title": "Monolith Type & Editorial Engine",
+      "category": "experiences",
+      "categoryLabel": "EXPERIENCES",
+      "year": "2026",
+      "tagline": "Interactive Swiss-grid publishing toolkit for creative developers",
+      "summary": "An editorial web publishing system pairing brutalist print typography with hardware-accelerated 3D card physics, adaptive paper-grain shaders, and instant static-to-PDF layout syncing.",
+      "impact": "Achieved 100/100 Lighthouse Performance & Accessibility scores.",
+      "role": "Creative Technologist & UI Engineer",
+      "stack": ["HTML5", "CSS3", "JavaScript", "SVG Filters", "Vercel"],
+      "highlights": [
+        "Designed an accessible light/dark editorial token architecture with persistent theme preferences.",
+        "Crafted smooth requestAnimationFrame 3D perspective physics with prefers-reduced-motion fallback.",
+        "Zero external frontend framework overhead—under 25KB gzipped JS + CSS."
+      ],
+      "liveUrl": "https://example.com/monolith-editorial",
+      "repoUrl": "https://github.com/"
+    },
+    {
+      "id": "pulse-etl",
+      "index": "03",
+      "title": "PulseDoc Automation Suite",
+      "category": "python",
+      "categoryLabel": "PYTHON",
+      "year": "2025",
+      "tagline": "Serverless Python document parser & ATS resume compiler",
+      "summary": "A Python serverless pipeline that ingests structured JSON/YAML schemas, validates content rules via Pydantic, and outputs print-ready, ATS-compliant PDF documents on demand.",
+      "impact": "Eliminated 6+ hours/week of manual document formatting for teams.",
+      "role": "Backend & Automation Engineer",
+      "stack": ["Python", "FastAPI", "ReportLab", "Pydantic", "Vercel Serverless"],
+      "highlights": [
+        "Generates sub-150ms in-memory PDFs without temporary disk I/O for serverless environments.",
+        "Includes strict schema validation and automated regression checks for typography overflow.",
+        "Supports dynamic branding presets while maintaining 100% machine-readable text extraction."
+      ],
+      "liveUrl": "https://example.com/pulsedoc",
+      "repoUrl": "https://github.com/"
+    },
+    {
+      "id": "verge-commerce",
+      "index": "04",
+      "title": "Verge Minimal Storefront",
+      "category": "full-stack",
+      "categoryLabel": "FULL-STACK",
+      "year": "2025",
+      "tagline": "High-conversion headless storefront with custom checkout API",
+      "summary": "A tactile, magazine-inspired commerce storefront engineered for rapid page transitions, inventory synchronization via Python REST endpoints, and frictionless mobile checkout.",
+      "impact": "Improved mobile conversion speed by 38% and sub-second first contentful paint.",
+      "role": "Full-Stack Developer",
+      "stack": ["JavaScript", "CSS Grid", "Python", "REST API", "SQLite"],
+      "highlights": [
+        "Built real-time cart persistence, optimistic UI updates, and clean server-side validation.",
+        "Created an editorial lookbook grid responsive from 360px mobile to ultrawide monitors.",
+        "Integrated automated order receipt generation and inventory webhook alerts."
+      ],
+      "liveUrl": "https://example.com/verge-store",
+      "repoUrl": "https://github.com/"
+    }
+  ],
+  "skills": [
+    {
+      "index": "01",
+      "group": "Core Languages",
+      "items": ["Python", "JavaScript (ES2024)", "HTML5", "CSS3", "SQL", "TypeScript"]
+    },
+    {
+      "index": "02",
+      "group": "Frontend & Digital Craft",
+      "items": ["Responsive Grid & Layout", "CSS Custom Properties", "Interactive UI Motion", "SVG & Canvas Graphics", "Web Accessibility (WCAG)", "Design Systems"]
+    },
+    {
+      "index": "03",
+      "group": "Backend & Python Systems",
+      "items": ["FastAPI", "REST API Architecture", "Pydantic Validation", "ReportLab PDF Generation", "Pillow Image Processing", "PostgreSQL / SQLite"]
+    },
+    {
+      "index": "04",
+      "group": "Infrastructure & Workflow",
+      "items": ["Vercel Serverless", "Git & GitHub Actions", "Linux / CLI Tooling", "Docker Basics", "API Testing & QA", "Performance Optimization"]
+    }
+  ],
+  "experience": [
+    {
+      "period": "2025 — PRESENT",
+      "role": "Creative & Full-Stack Developer",
+      "organization": "Independent / Freelance Studio",
+      "location": "Remote",
+      "summary": "Partnering with startups and founders to design and engineer bespoke web applications, Python APIs, and interactive brand portfolios.",
+      "bullets": [
+        "Architected and deployed full-stack HTML/CSS/JS and Python FastAPI web apps on Vercel with zero-downtime CI workflows.",
+        "Built automated PDF document pipelines and data-driven dashboards tailored to client operational workflows.",
+        "Delivered responsive, high-craft UI systems averaging 98+ Lighthouse performance scores."
+      ]
+    },
+    {
+      "period": "2024 — 2025",
+      "role": "Junior IT Software Developer",
+      "organization": "Digital Systems & Solutions Group",
+      "location": "Philippines",
+      "summary": "Developed internal automation utilities, REST services, and user-facing web interfaces supporting business operations.",
+      "bullets": [
+        "Automated weekly operational reporting with Python scripts and FastAPI endpoints, saving 10+ staff hours weekly.",
+        "Refactored legacy front-end views into modular, responsive CSS & JavaScript components.",
+        "Collaborated across design and QA teams to resolve production issues and improve API reliability."
+      ]
+    },
+    {
+      "period": "2023 — 2024",
+      "role": "IT Developer Intern",
+      "organization": "Tech Innovation Lab",
+      "location": "Philippines",
+      "summary": "Supported web application prototyping, database modeling, and system testing for internal campus and client tools.",
+      "bullets": [
+        "Implemented front-end dashboards and form validation flows using semantic HTML, CSS, and vanilla JavaScript.",
+        "Assisted in building Python data-cleaning utilities and documenting REST API contracts."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "2021 — 2025",
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "University / College Name (Edit in portfolio.json)",
+      "location": "Philippines",
+      "details": "Focus on Software Engineering, Web Systems, Database Management, and Human-Computer Interaction."
+    }
+  ],
+  "certifications": [
+    {
+      "year": "2025",
+      "title": "Python Backend & API Engineering",
+      "issuer": "Professional Certification (Editable)"
+    },
+    {
+      "year": "2024",
+      "title": "Responsive Web Design & Modern JavaScript",
+      "issuer": "Professional Certification (Editable)"
+    }
+  ]
+}
