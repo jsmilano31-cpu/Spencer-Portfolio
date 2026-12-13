@@ -1,0 +1,312 @@
+/* ==========================================================================
+   L6 / INTERACTIVE 3D VINTAGE JOKER PLAYING CARD
+   Aged card stock texture, dynamic tilt-offset drop shadow, full-bleed
+   portrait with paper multiply blend, stacked JOKER serif indices & sheen.
+   ========================================================================== */
+
+.hero-card-stage {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1350px;
+  padding: 6px 4px;
+  /* Pull slightly left so card firmly overlaps the crimson circle like the reference */
+  margin-left: clamp(-26px, -2vw, 0px);
+}
+
+.joker-card {
+  position: relative;
+  height: clamp(410px, min(77dvh, 49vw), 640px);
+  aspect-ratio: 0.685 / 1;
+  width: auto;
+  border-radius: var(--radius-card);
+  color: #141414;
+  transform-style: preserve-3d;
+  transform: rotateZ(8.5deg);
+  will-change: transform;
+  cursor: grab;
+  user-select: none;
+  --lx: 50%;
+  --ly: 50%;
+  --ry: 0;
+}
+
+.joker-card:active {
+  cursor: grabbing;
+}
+
+/* Dynamic offset shadow plate underneath the card (moves opposite tilt via card3d.js) */
+.jc-shadow {
+  position: absolute;
+  inset: 14px 10px -8px 16px;
+  border-radius: calc(var(--radius-card) + 4px);
+  background: radial-gradient(ellipse at 50% 50%, rgba(18, 12, 6, 0.62) 0%, rgba(18, 12, 6, 0.34) 62%, transparent 100%);
+  filter: blur(26px);
+  transform: translate3d(14px, 28px, -36px) scale(0.98);
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform;
+}
+
+[data-theme='dark'] .jc-shadow {
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
+  filter: blur(32px);
+}
+
+/* Physical Aged Playing Card Face */
+.jc-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  padding: clamp(12px, 1.35vw, 17px);
+  background-color: var(--card-stock);
+  background-image: var(--tex-card);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(72, 52, 32, 0.34);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px rgba(255, 252, 244, 0.45),
+    inset 0 0 58px rgba(84, 58, 30, 0.24);
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+/* Subtle surface scratches & aged edge patina (multiply over card face) */
+.jc-wear {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 18;
+  opacity: 0.22;
+  background-image: var(--tex-grunge);
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+}
+
+/* Cursor-tracked Specular Paper Shine + Diagonal Foil Sweep */
+.jc-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.22;
+  background:
+    radial-gradient(
+      circle at var(--lx) var(--ly),
+      rgba(255, 252, 244, 0.55) 0%,
+      rgba(255, 248, 232, 0.18) 32%,
+      transparent 64%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 250, 238, 0.2) calc(46% + var(--ry) * 1.4%),
+      transparent 66%
+    );
+  mix-blend-mode: soft-light;
+  transition: opacity 0.3s ease;
+}
+
+.joker-card.is-interacting .jc-shine {
+  opacity: 0.92;
+}
+
+/* Inner Thin Playing Card Hairline Frame */
+.jc-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(26, 22, 18, 0.42);
+  border-radius: 10px;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+/* Tight Stacked Serif JOKER Corner Indices */
+.jc-corner {
+  position: absolute;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transform: translateZ(18px);
+}
+
+.jc-corner-tl {
+  top: 10px;
+  left: 9px;
+}
+
+.jc-corner-br {
+  bottom: 12px;
+  right: 9px;
+  transform: rotate(180deg) translateZ(18px);
+}
+
+.joker-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: clamp(1.1rem, min(1.55vw, 2.55dvh), 1.48rem);
+  line-height: 0.92;
+  color: #161412;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.45);
+}
+
+.joker-stack span {
+  display: block;
+}
+
+.joker-star {
+  color: #9a1c16;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgba(60, 12, 8, 0.2));
+}
+
+.joker-star-tr {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  z-index: 14;
+  transform: translateZ(18px);
+}
+
+/* Bold Confident Handwritten JM. Signature (~1.6x scale) */
+.jc-signature {
+  position: absolute;
+  top: 14%;
+  right: 4%;
+  width: clamp(104px, min(10.5vw, 17dvh), 152px);
+  height: auto;
+  color: #151312;
+  z-index: 15;
+  pointer-events: none;
+  transform: translateZ(28px) rotate(-4deg);
+  filter: drop-shadow(0 2px 3px rgba(30, 20, 10, 0.16));
+}
+
+/* Full-Bleed Portrait integrated into the Card Paper */
+.jc-photo {
+  position: relative;
+  width: 99%;
+  height: 92%;
+  margin: auto auto 2px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 3px;
+  z-index: 8;
+  transform: translateZ(14px);
+  will-change: transform;
+}
+
+/* Soft studio grounding shadow under the wooden chair */
+.jc-photo::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -4px;
+  height: 22px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(22, 14, 8, 0.42) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.jc-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transform: scale(1.07);
+  transform-origin: center bottom;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) saturate(0.95) drop-shadow(0 10px 16px rgba(24, 16, 10, 0.22));
+}
+
+/* Bottom Card Nameplate */
+.jc-footer {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 26px 2px 4px;
+  transform: translateZ(20px);
+}
+
+.jc-nameplate {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.joker-name-rule {
+  flex: 1;
+  max-width: 28px;
+  height: 1px;
+  background: rgba(20, 18, 16, 0.48);
+}
+
+.joker-name-rule-accent {
+  background: #9a1c16;
+}
+
+.joker-name-text {
+  text-align: center;
+  line-height: 1.24;
+}
+
+.joker-full-name {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(0.68rem, min(0.88vw, 1.48dvh), 0.86rem);
+  letter-spacing: 0.08em;
+  color: #141210;
+}
+
+.joker-role {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(0.54rem, min(0.64vw, 1.1dvh), 0.64rem);
+  letter-spacing: 0.16em;
+  color: #4f473e;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .hero-card-stage {
+    margin-left: 0;
+    padding: 16px 0 24px;
+  }
+
+  .joker-card {
+    height: auto;
+    width: min(330px, 80vw);
+    transform: rotateZ(4.5deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .joker-card {
+    width: min(290px, 76vw);
+    transform: rotateZ(3.5deg);
+  }
+}

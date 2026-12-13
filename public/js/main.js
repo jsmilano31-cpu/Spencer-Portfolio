@@ -50,9 +50,27 @@
   }
 
   /* ========================================================================
+     Measure --nav-right so the top-right dark close-up panel & tall bar
+     always begin cleanly to the right of `05 CONTACT` (zero contrast overlap)
+     ======================================================================== */
+  function syncNavBoundary() {
+    const nav = document.getElementById('main-nav');
+    if (!nav || window.innerWidth <= 1120) return;
+    const rect = nav.getBoundingClientRect();
+    if (rect.width > 0) {
+      document.documentElement.style.setProperty('--nav-right', `${Math.ceil(rect.right)}px`);
+    }
+  }
+
+  /* ========================================================================
      Header Scroll State, Scroll-Spy & Mobile Drawer
      ======================================================================== */
   function initNavigation() {
+    syncNavBoundary();
+    window.addEventListener('resize', syncNavBoundary, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavBoundary);
+    }
     const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link'));
     const sections = navLinks
       .map((link) => document.getElementById(link.dataset.section))
@@ -140,7 +158,7 @@
       socialsWrap.innerHTML = id.socials
         .map(
           (s) => `
-          <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-row">
+          <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-row paper-sheet">
             <span class="social-row-label">${escapeHtml(s.label)}</span>
             <span class="social-row-handle">${escapeHtml(s.handle)} ↗</span>
           </a>
@@ -221,7 +239,7 @@
     els.projectsGrid.innerHTML = list
       .map(
         (p) => `
-        <article class="project-card" data-project-id="${escapeHtml(p.id)}">
+        <article class="project-card paper-sheet" data-project-id="${escapeHtml(p.id)}">
           <div class="project-card-top">
             <span class="project-idx">/ ${escapeHtml(p.index)}</span>
             <span class="project-meta-tag">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.year)}</span>
@@ -258,7 +276,7 @@
       discWrap.innerHTML = data.disciplines
         .map(
           (d) => `
-          <div class="discipline-mini-card">
+          <div class="discipline-mini-card paper-sheet">
             <strong><span>${escapeHtml(d.index)} /</span>${escapeHtml(d.title)}</strong>
             <p>${escapeHtml(d.description)}</p>
           </div>
@@ -272,7 +290,7 @@
       matrixEl.innerHTML = data.skills
         .map(
           (group) => `
-          <article class="skill-group-card">
+          <article class="skill-group-card paper-sheet">
             <div class="skill-group-head">
               <span class="skill-group-num">${escapeHtml(group.index)} /</span>
               <h3 class="skill-group-title">${escapeHtml(group.group)}</h3>

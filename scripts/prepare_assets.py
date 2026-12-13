@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "public" / "assets"
 ORIGINAL_PATH = ASSETS_DIR / "portrait-original.jpg"
 CARD_PATH = ASSETS_DIR / "portrait-card.png"
+CARD_WEBP_PATH = ASSETS_DIR / "portrait-card.webp"
 BG_PATH = ASSETS_DIR / "portrait-bg.jpg"
+BG_WEBP_PATH = ASSETS_DIR / "portrait-bg.webp"
 
 
 def _remove_studio_backdrop(img: Image.Image) -> Image.Image:
@@ -140,37 +142,43 @@ def build_assets(source_path: Path) -> None:
     src = ImageOps.exif_transpose(Image.open(ORIGINAL_PATH)).convert("RGB")
     w, h = src.size
 
-    # 1. Joker Card portrait crop (exact chair-seat framing matching reference mockup)
+    # 1. Joker Card portrait crop — head in upper third, arms/chair reach frame edges,
+    #    cutting right at the bottom of the chair seat so there is zero white gap below
     card_box = (
-        int(w * 0.17),
-        int(h * 0.055),
-        int(w * 0.84),
+        int(w * 0.19),
+        int(h * 0.042),
+        int(w * 0.82),
         int(h * 0.548),
     )
     card_crop = src.crop(card_box)
     card_cutout = _remove_studio_backdrop(card_crop)
     card_graded = _warm_editorial_grade(card_cutout)
-    card_graded.thumbnail((960, 1200), Image.Resampling.LANCZOS)
     card_graded.save(CARD_PATH, format="PNG", optimize=True)
+    card_graded.save(CARD_WEBP_PATH, format="WEBP", quality=88, method=6)
 
-    # 2. Dramatic grayscale top-right close-up bleed (tight hair/eyes framing)
+    # 2. Soft eye-level grayscale close-up for the hero background panel.
+    #    The source face is small, so softness is embraced (upscale + blur);
+    #    shader film grain and CSS fade masks finish the look.
     bg_box = (
-        int(w * 0.37),
-        int(h * 0.075),
-        int(w * 0.71),
-        int(h * 0.275),
+        int(w * 0.38),
+        int(h * 0.10),
+        int(w * 0.68),
+        int(h * 0.29),
     )
     bg_crop = src.crop(bg_box)
     bg_cutout = _remove_studio_backdrop(bg_crop)
-    # Slightly erode alpha to eliminate any light studio fringe against charcoal ground
     bg_alpha = bg_cutout.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
     bg_cutout.putalpha(bg_alpha)
-    charcoal = Image.new("RGBA", bg_cutout.size, (16, 16, 16, 255))
+    charcoal = Image.new("RGBA", bg_cutout.size, (20, 19, 19, 255))
     bg_comp = Image.alpha_composite(charcoal, bg_cutout).convert("L")
-    bg_comp = ImageEnhance.Contrast(bg_comp).enhance(1.28)
-    bg_comp = ImageEnhance.Brightness(bg_comp).enhance(0.86)
-    bg_comp.thumbnail((900, 900), Image.Resampling.LANCZOS)
-    bg_comp.save(BG_PATH, format="JPEG", quality=90, optimize=True)
+    target_w = 1000
+    target_h = int(bg_comp.height * target_w / bg_comp.width)
+    bg_comp = bg_comp.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    bg_comp = bg_comp.filter(ImageFilter.GaussianBlur(2.2))
+    bg_comp = ImageEnhance.Contrast(bg_comp).enhance(1.22)
+    bg_comp = ImageEnhance.Brightness(bg_comp).enhance(0.9)
+    bg_comp.save(BG_PATH, format="JPEG", quality=86, optimize=True)
+    bg_comp.save(BG_WEBP_PATH, format="WEBP", quality=80, method=6)
 
     print(f"Generated {CARD_PATH} ({card_graded.size})")
     print(f"Generated {BG_PATH} ({bg_comp.size})")

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   DESIGN TOKENS — COLORS, TYPE, SHADOW LAYERS & BAKED TEXTURES
+   Light Mode (Warm Editorial Paper) + Dark Mode (Obsidian Editorial)
+   ========================================================================== */
+
+:root {
+  --bg: #eae5dc;
+  --bg-tinted: rgba(220, 212, 198, 0.44);
+  --surface: #f2ede3;
+  --surface-elevated: #f6f2ea;
+  --card-stock: #efeae0;
+  --ink: #121212;
+  --ink-strong: #0a0a0a;
+  --ink-muted: #55504a;
+  --ink-faint: rgba(18, 18, 18, 0.45);
+  --accent: #9a1c16;
+  --accent-deep: #74120d;
+  --accent-glow: rgba(154, 28, 22, 0.14);
+  --rule: rgba(18, 18, 18, 0.16);
+  --rule-strong: rgba(18, 18, 18, 0.34);
+  --band-ink: #131211;
+  --btn-bg: #121212;
+  --btn-fg: #f4f0e8;
+
+  /* Realistic 3-tier physical shadows */
+  --shadow-contact: 0 2px 4px rgba(24, 15, 8, 0.34);
+  --shadow-mid: 0 18px 30px -10px rgba(24, 15, 8, 0.36);
+  --shadow-ambient: 0 48px 86px -18px rgba(24, 15, 8, 0.42);
+  --shadow-card: var(--shadow-contact), var(--shadow-mid), var(--shadow-ambient);
+  --shadow-ink: 6px 12px 24px -6px rgba(0, 0, 0, 0.48);
+  --shadow-sheet:
+    0 1px 2px rgba(36, 26, 16, 0.22),
+    0 12px 28px -12px rgba(36, 26, 16, 0.34),
+    0 28px 54px -26px rgba(24, 16, 8, 0.22);
+  --shadow-panel: var(--shadow-sheet);
+
+  /* Baked editorial textures */
+  --tex-paper: url('/assets/textures/paper-tile.webp');
+  --tex-grunge: url('/assets/textures/ink-grunge.webp');
+  --tex-card: url('/assets/textures/card-stock.webp');
+
+  --font-display: 'Archivo Black', 'Impact', sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --header-h: 68px;
+  --nav-right: 71vw;
+  --radius-sm: 3px;
+  --radius-card: 20px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  --bg: #111010;
+  --bg-tinted: rgba(10, 9, 9, 0.42);
+  --surface: #1b1918;
+  --surface-elevated: #221f1d;
+  --card-stock: #e9e3d7; /* Keeps the collector's vintage Joker card tactile & luminous */
+  --ink: #f1ece2;
+  --ink-strong: #faf7f0;
+  --ink-muted: #a69e94;
+  --ink-faint: rgba(241, 236, 226, 0.48);
+  --accent: #c82b22;
+  --accent-deep: #9c1d16;
+  --accent-glow: rgba(200, 43, 34, 0.22);
+  --rule: rgba(241, 236, 226, 0.14);
+  --rule-strong: rgba(241, 236, 226, 0.32);
+  --band-ink: #070707;
+  --btn-bg: #f1ece2;
+  --btn-fg: #121212;
+
+  --shadow-contact: 0 2px 5px rgba(0, 0, 0, 0.6);
+  --shadow-mid: 0 22px 38px -10px rgba(0, 0, 0, 0.72);
+  --shadow-ambient: 0 56px 96px -14px rgba(0, 0, 0, 0.86);
+  --shadow-card: var(--shadow-contact), var(--shadow-mid), var(--shadow-ambient);
+  --shadow-ink: 8px 14px 28px -4px rgba(0, 0, 0, 0.75);
+  --shadow-sheet:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 18px 40px -16px rgba(0, 0, 0, 0.75);
+  --shadow-panel: var(--shadow-sheet);
+}

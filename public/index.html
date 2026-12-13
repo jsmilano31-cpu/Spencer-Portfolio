@@ -9,9 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <!-- Modular Editorial CSS Layers -->
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/textures.css" />
+  <link rel="stylesheet" href="/css/header.css" />
+  <link rel="stylesheet" href="/css/hero.css" />
+  <link rel="stylesheet" href="/css/joker-card.css" />
+  <link rel="stylesheet" href="/css/sections.css" />
+  <link rel="stylesheet" href="/css/modals.css" />
   <script>
-    // Prevent flash of wrong theme before CSS paints
     (function () {
       const saved = localStorage.getItem('jm-theme');
       if (saved === 'dark' || saved === 'light') {
@@ -21,7 +28,10 @@
   </script>
 </head>
 <body>
-  <!-- Subtle SVG paper grain texture overlay -->
+  <!-- L0: Procedural WebGL Paper, Vignette, Cursor Light & Animated Film Grain -->
+  <canvas id="paper-canvas" aria-hidden="true"></canvas>
+
+  <!-- L9: Unified Top Print Grain Pass -->
   <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- Top Editorial Header -->
@@ -33,7 +43,7 @@
 
       <div class="header-rule" aria-hidden="true"></div>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
         <a href="#home" class="nav-link is-active" data-section="home">
           <span class="nav-slash">/</span><span class="nav-num">01</span><span class="nav-label">HOME</span>
         </a>
@@ -102,60 +112,65 @@
 
   <main>
     <!-- =========================================================
-         01 / HERO SECTION — EDITORIAL JOKER CARD COMPOSITION
+         01 / HERO SECTION — LAYERED EDITORIAL COMPOSITION
          ========================================================= -->
     <section class="hero-section" id="home">
-      <!-- Architectural Editorial Backdrop Layer -->
       <div class="hero-backdrop" aria-hidden="true">
-        <!-- Diagonal Bold Ink Band -->
-        <div class="hero-diag-band"></div>
-        <!-- Secondary Faint Ink Stripe Accent -->
-        <div class="hero-diag-stripe"></div>
-
-        <!-- Top-Right Dramatic Grayscale Portrait Bleed -->
-        <div class="hero-bg-portrait-wrap">
-          <img
-            src="/assets/portrait-bg.jpg"
-            alt=""
-            class="hero-bg-portrait"
-            loading="eager"
-          />
-          <div class="hero-bg-portrait-grain"></div>
-          <!-- Diagonal paper tear/cut mask at bottom of grayscale bleed -->
-          <div class="hero-bg-portrait-cut"></div>
+        <!-- L1: Baked Torn Paper Sheets -->
+        <div class="hero-sheets">
+          <img class="sheet sheet-br" src="/assets/textures/torn-sheet-a.webp" alt="" loading="eager" />
+          <img class="sheet sheet-strip" src="/assets/textures/torn-strip-b.webp" alt="" loading="eager" />
         </div>
 
-        <!-- Crimson Sun / Distressed Circle Behind Joker Card -->
-        <div class="hero-crimson-circle" id="parallax-crimson"></div>
+        <!-- L2: Distressed Black Ink Bars & Stripes -->
+        <div class="hero-bars grunge-mask">
+          <span class="bar bar-tall"></span>
+          <span class="bar bar-h1"></span>
+          <span class="bar bar-h2"></span>
+          <span class="bar bar-stripes"></span>
+          <span class="bar bar-block-br"></span>
+        </div>
 
-        <!-- Editorial Hairline Geometry & Compass Star -->
+        <!-- L3: Top-Right Soft Monochrome Close-Up Bleed (starts right of nav) -->
+        <figure class="hero-closeup">
+          <picture>
+            <source srcset="/assets/portrait-bg.webp" type="image/webp" />
+            <img src="/assets/portrait-bg.jpg" alt="" loading="eager" />
+          </picture>
+        </figure>
+
+        <!-- L4: Distressed Baked Crimson Print Circle -->
+        <img
+          class="hero-crimson"
+          id="parallax-crimson"
+          src="/assets/textures/crimson-circle.webp"
+          alt=""
+          loading="eager"
+        />
+
+        <!-- L5: Hairline Editorial Geometry, Orbit & Compass Star -->
         <svg class="hero-geometry" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-          <!-- Thin circular orbit near crimson circle -->
-          <circle cx="655" cy="340" r="56" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.9"/>
-          <!-- Diagonal registration line behind left-center -->
-          <line x1="490" y1="652" x2="650" y2="735" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1"/>
-          <!-- Subtle vertical guide -->
-          <line x1="680" y1="220" x2="680" y2="690" stroke="currentColor" stroke-opacity="0.16" stroke-width="0.9"/>
-          <!-- Thin hairline frame corner top-left of card -->
-          <path d="M730 120 L730 220" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.9"/>
-          <!-- Crisp 4-point editorial compass star -->
-          <g id="parallax-star" transform="translate(596 312)">
-            <path d="M0 -24 C1 -5 5 -1 24 0 C5 1 1 5 0 24 C-1 5 -5 1 -24 0 C-5 -1 -1 -5 0 -24 Z" fill="currentColor"/>
+          <circle cx="652" cy="340" r="56" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+          <line x1="486" y1="652" x2="646" y2="735" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.15"/>
+          <line x1="678" y1="210" x2="678" y2="695" stroke="currentColor" stroke-opacity="0.18" stroke-width="0.9"/>
+          <path d="M726 112 L726 218" stroke="currentColor" stroke-opacity="0.24" stroke-width="0.9"/>
+          <g id="parallax-star" transform="translate(592 312)">
+            <path d="M0 -25 C1 -5 5 -1 25 0 C5 1 1 5 0 25 C-1 5 -5 1 -25 0 C-5 -1 -1 -5 0 -25 Z" fill="currentColor"/>
           </g>
         </svg>
       </div>
 
       <!-- Main Hero Grid -->
       <div class="hero-grid">
-        <!-- Left Column: Typography & CTA -->
+        <!-- L7: Left Column — Distressed Ink Display Typography & CTAs -->
         <div class="hero-copy">
           <p class="hero-eyebrow" id="hero-eyebrow">CREATIVE DEVELOPER</p>
 
           <h1 class="hero-headline" id="hero-headline" aria-label="I Build Digital Experiences That Matter.">
-            <span class="headline-line" data-text="I BUILD">I BUILD</span>
-            <span class="headline-line" data-text="DIGITAL">DIGITAL</span>
-            <span class="headline-line" data-text="EXPERIENCES">EXPERIENCES</span>
-            <span class="headline-line headline-accent" data-text="THAT MATTER.">THAT MATTER.</span>
+            <span class="headline-line ink-fill">I BUILD</span>
+            <span class="headline-line ink-fill">DIGITAL</span>
+            <span class="headline-line ink-fill">EXPERIENCES</span>
+            <span class="headline-line ink-fill-accent">THAT MATTER.</span>
           </h1>
 
           <div class="hero-bio-block">
@@ -175,90 +190,116 @@
           </div>
         </div>
 
-        <!-- Center-Right Column: Interactive 3D Vintage Joker Playing Card -->
+        <!-- L6: Center-Right — Interactive 3D Aged Joker Playing Card -->
         <div class="hero-card-stage" id="joker-card-scene">
           <article class="joker-card" id="joker-card" aria-label="John Spencer R. Milano — Creative Developer Playing Card">
-            <div class="joker-card-paper-fx" aria-hidden="true"></div>
-            <div class="joker-card-sheen" id="joker-card-sheen" aria-hidden="true"></div>
+            <!-- Dynamic Tilt-Offset Shadow -->
+            <span class="jc-shadow" id="joker-card-shadow" aria-hidden="true"></span>
 
-            <!-- Inner Editorial Playing Card Frame -->
-            <div class="joker-card-frame">
-              <!-- Top-Left Vertical JOKER + Crimson Star -->
-              <div class="joker-corner joker-corner-tl" aria-hidden="true">
-                <span class="joker-word">JOKER</span>
-                <svg class="joker-star" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                  <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                </svg>
-              </div>
-
-              <!-- Top-Right Crimson Star -->
-              <div class="joker-star-tr" aria-hidden="true">
-                <svg class="joker-star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                  <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                </svg>
-              </div>
-
-              <!-- Handwritten JM. Signature Vector (depth layer) -->
-              <svg
-                class="joker-signature"
-                id="joker-signature"
-                viewBox="0 0 180 105"
-                fill="none"
-                aria-label="JM Signature"
-              >
-                <path
-                  d="M22 36 C45 27, 88 18, 108 16 M64 25 C55 46, 44 68, 30 82 C21 90, 14 86, 20 75 C32 58, 62 42, 82 34 M88 73 C95 54, 104 33, 110 24 C107 43, 103 57, 104 65 C112 52, 122 35, 130 27 C125 46, 121 63, 122 69 C130 60, 138 49, 146 47 C144 55, 143 64, 152 62 C158 60, 165 55, 170 52 M154 71 C156 71, 157 73, 155 74"
-                  stroke="currentColor"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M14 78 C54 65, 108 58, 166 64"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linecap="round"
-                  stroke-opacity="0.72"
-                />
-              </svg>
-
-              <!-- Portrait Photo Container (inner parallax depth) -->
-              <div class="joker-portrait-wrap" id="joker-portrait-layer">
-                <img
-                  src="/assets/portrait-card.png"
-                  alt="Portrait of John Spencer R. Milano leaning on a wooden chair"
-                  class="joker-portrait-img"
-                  loading="eager"
-                />
-              </div>
-
-              <!-- Bottom-Right Inverted JOKER + Crimson Star -->
-              <div class="joker-corner joker-corner-br" aria-hidden="true">
-                <span class="joker-word">JOKER</span>
-                <svg class="joker-star" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
-                  <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                </svg>
-              </div>
-
-              <!-- Bottom Card Nameplate -->
-              <div class="joker-footer">
-                <svg class="joker-star joker-star-bl" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                  <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                </svg>
-                <div class="joker-nameplate">
-                  <span class="joker-name-rule" aria-hidden="true"></span>
-                  <div class="joker-name-text">
-                    <span class="joker-full-name" id="card-full-name">JOHN SPENCER R. MILANO</span>
-                    <span class="joker-role" id="card-role">CREATIVE DEVELOPER</span>
+            <!-- Aged Card Stock Face -->
+            <div class="jc-face">
+              <div class="jc-frame">
+                <!-- Top-Left Tight Stacked Serif JOKER + Crimson Star -->
+                <div class="jc-corner jc-corner-tl" aria-hidden="true">
+                  <div class="joker-stack">
+                    <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
                   </div>
-                  <span class="joker-name-rule joker-name-rule-accent" aria-hidden="true"></span>
+                  <svg class="joker-star" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                  </svg>
                 </div>
+
+                <!-- Top-Right Crimson Star -->
+                <div class="joker-star-tr" aria-hidden="true">
+                  <svg class="joker-star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                  </svg>
+                </div>
+
+                <!-- Bold Calligraphic JM. Signature (~1.6x scale, varied stroke) -->
+                <svg
+                  class="jc-signature"
+                  id="joker-signature"
+                  viewBox="0 0 200 115"
+                  fill="none"
+                  aria-label="JM Signature"
+                >
+                  <path
+                    d="M18 37 C46 25, 96 15, 118 14"
+                    stroke="currentColor"
+                    stroke-width="3.6"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M72 22 C61 48, 48 76, 30 93 C19 102, 10 97, 17 84 C32 63, 66 44, 92 34"
+                    stroke="currentColor"
+                    stroke-width="4.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M95 82 C104 58, 114 33, 121 22 C117 45, 112 63, 114 73 C124 57, 136 37, 146 26 C140 50, 135 70, 137 78 C147 67, 157 54, 167 51 C164 62, 163 72, 174 69 C181 67, 188 61, 194 57"
+                    stroke="currentColor"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M10 89 C58 72, 118 64, 188 71"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-opacity="0.78"
+                  />
+                  <circle cx="177" cy="82" r="2.6" fill="currentColor"/>
+                </svg>
+
+                <!-- Full-Bleed Portrait integrated into the Card Paper -->
+                <div class="jc-photo" id="joker-portrait-layer">
+                  <picture>
+                    <source srcset="/assets/portrait-card.webp" type="image/webp" />
+                    <img
+                      src="/assets/portrait-card.png"
+                      alt="Portrait of John Spencer R. Milano leaning on a wooden chair"
+                      loading="eager"
+                    />
+                  </picture>
+                </div>
+
+                <!-- Bottom-Right Inverted Stacked JOKER + Crimson Star -->
+                <div class="jc-corner jc-corner-br" aria-hidden="true">
+                  <div class="joker-stack">
+                    <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
+                  </div>
+                  <svg class="joker-star" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                  </svg>
+                </div>
+
+                <!-- Bottom Card Nameplate -->
+                <footer class="jc-footer">
+                  <svg class="joker-star joker-star-bl" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                  </svg>
+                  <div class="jc-nameplate">
+                    <span class="joker-name-rule" aria-hidden="true"></span>
+                    <div class="joker-name-text">
+                      <span class="joker-full-name" id="card-full-name">JOHN SPENCER R. MILANO</span>
+                      <span class="joker-role" id="card-role">CREATIVE DEVELOPER</span>
+                    </div>
+                    <span class="joker-name-rule joker-name-rule-accent" aria-hidden="true"></span>
+                  </div>
+                </footer>
               </div>
+
+              <!-- Surface Scratches & Specular Shine -->
+              <span class="jc-wear" aria-hidden="true"></span>
+              <span class="jc-shine" aria-hidden="true"></span>
             </div>
           </article>
         </div>
 
-        <!-- Far-Right Column: Numbered Disciplines Index -->
+        <!-- L8: Far-Right Column — Numbered Disciplines Index -->
         <aside class="hero-disciplines" aria-label="Core Disciplines">
           <ol class="discipline-list" id="discipline-list">
             <li class="discipline-item">
@@ -280,7 +321,7 @@
         </aside>
       </div>
 
-      <!-- Hero Bottom Strip -->
+      <!-- L8: Hero Bottom Strip -->
       <div class="hero-bottom-bar">
         <a href="#about" class="scroll-cue">
           <span class="mouse-icon" aria-hidden="true"><span class="mouse-wheel"></span></span>
@@ -328,7 +369,7 @@
           </div>
 
           <div class="about-timeline-col">
-            <div class="editorial-panel">
+            <div class="editorial-panel paper-sheet">
               <div class="panel-header">
                 <span class="panel-tag">CAREER &amp; EDUCATION TIMELINE</span>
                 <a href="/api/resume.pdf" class="panel-mini-link">PDF ↓</a>
@@ -412,7 +453,7 @@
             <span class="kicker-label">GET IN TOUCH</span>
           </div>
           <div class="section-header-rule" aria-hidden="true"></div>
-          <span class="availability-pill" id="contact-availability">
+          <span class="availability-pill paper-sheet" id="contact-availability">
             <span class="status-dot"></span>
             <span id="availability-text">Available for Full-Time &amp; Freelance Roles</span>
           </span>
@@ -425,7 +466,7 @@
               Have a software role, freelance project, or creative technical challenge in mind? Drop a note directly—powered by a live Python FastAPI endpoint.
             </p>
 
-            <div class="direct-email-card">
+            <div class="direct-email-card paper-sheet">
               <span class="direct-label">DIRECT EMAIL</span>
               <div class="direct-email-row">
                 <a href="mailto:johnspencer.milano@example.com" class="direct-email-link" id="contact-email-link">
@@ -438,7 +479,7 @@
             <div class="social-links-list" id="contact-socials"></div>
           </div>
 
-          <form class="contact-form" id="contact-form" novalidate>
+          <form class="contact-form paper-sheet" id="contact-form" novalidate>
             <div class="form-row-2">
               <label class="field">
                 <span class="field-label">01 / YOUR NAME</span>
@@ -483,7 +524,7 @@
         <span class="footer-sep">/</span>
         <span id="footer-year">2026</span>
       </div>
-      <p class="footer-note">Designed &amp; engineered with HTML, CSS, JavaScript &amp; Python FastAPI.</p>
+      <p class="footer-note">Designed &amp; engineered with HTML, CSS, JavaScript, WebGL &amp; Python FastAPI.</p>
       <div class="footer-links">
         <a href="/cv">WEB CV</a>
         <a href="/api/resume.pdf">PDF RESUME</a>
@@ -492,11 +533,9 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       MODAL: RESUME QUICK PREVIEW & DOWNLOAD
-       ========================================================= -->
+  <!-- MODAL: RESUME QUICK PREVIEW & DOWNLOAD -->
   <div class="modal-backdrop" id="resume-modal" hidden role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
-    <div class="modal-dialog modal-resume">
+    <div class="modal-dialog modal-resume paper-sheet">
       <div class="modal-top">
         <div>
           <span class="modal-kicker">/ CURRICULUM VITAE</span>
@@ -520,11 +559,9 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL: PROJECT CASE STUDY DETAIL
-       ========================================================= -->
+  <!-- MODAL: PROJECT CASE STUDY DETAIL -->
   <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-    <div class="modal-dialog modal-project">
+    <div class="modal-dialog modal-project paper-sheet">
       <div class="modal-top">
         <div>
           <span class="modal-kicker" id="project-modal-kicker">/ 01 FULL-STACK</span>
@@ -536,6 +573,7 @@
     </div>
   </div>
 
+  <script src="/js/paper-shader.js" defer></script>
   <script src="/js/card3d.js" defer></script>
   <script src="/js/main.js" defer></script>
 </body>

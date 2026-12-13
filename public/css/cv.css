@@ -53,11 +53,8 @@
 }
 
 .cv-sheet {
-  background: var(--surface-elevated);
-  border: 1px solid var(--rule-strong);
   border-radius: 8px;
   padding: clamp(28px, 4.5vw, 56px);
-  box-shadow: var(--shadow-panel);
 }
 
 .cv-head {
@@ -243,8 +240,10 @@
 
   body,
   .cv-page,
-  .cv-sheet {
+  .cv-sheet,
+  .paper-sheet {
     background: #ffffff !important;
+    background-image: none !important;
     color: #111111 !important;
     box-shadow: none !important;
     border: none !important;
