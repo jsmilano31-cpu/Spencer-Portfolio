@@ -1,80 +1,62 @@
 /**
- * JM. Minimalist Corner Navigation, Right-Edge Page Rail, Counter & Menu Overlay
+ * Frontend Controller (`nav-controller.js`)
+ * Minimalist corner navigation, right-edge page rail, live counter, and
+ * non-blocking Dark Obsidian Silhouette MENU dropdown.
  */
 (function () {
+  const menuWrap = document.getElementById('corner-menu-wrap');
   const menuBtn = document.getElementById('menu-toggle');
-  const menuOverlay = document.getElementById('menu-overlay');
-  const menuClose = document.getElementById('menu-close');
+  const menuDropdown = document.getElementById('menu-dropdown');
   const railButtons = Array.from(document.querySelectorAll('.rail-tick'));
   const menuLinks = Array.from(document.querySelectorAll('.menu-page-link'));
   const counterNum = document.getElementById('counter-num');
   const counterLabel = document.getElementById('counter-label');
   const scrollHint = document.getElementById('corner-scroll-hint');
 
-  let lastFocused = null;
+  let isOpen = false;
 
-  function openMenu() {
-    if (!menuOverlay) return;
-    lastFocused = document.activeElement;
-    menuOverlay.hidden = false;
-    requestAnimationFrame(() => menuOverlay.classList.add('is-open'));
-    document.documentElement.classList.add('has-overlay-open');
+  function openDropdown() {
+    if (!menuDropdown || isOpen) return;
+    isOpen = true;
+    menuDropdown.hidden = false;
+    requestAnimationFrame(() => menuDropdown.classList.add('is-open'));
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
-    if (menuClose) menuClose.focus();
   }
 
-  function closeMenu() {
-    if (!menuOverlay || menuOverlay.hidden) return;
-    menuOverlay.classList.remove('is-open');
-    document.documentElement.classList.remove('has-overlay-open');
+  function closeDropdown() {
+    if (!menuDropdown || !isOpen) return;
+    isOpen = false;
+    menuDropdown.classList.remove('is-open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     setTimeout(() => {
-      menuOverlay.hidden = true;
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    }, 260);
+      if (!isOpen) menuDropdown.hidden = true;
+    }, 220);
   }
 
   if (menuBtn) {
-    menuBtn.addEventListener('click', () => {
-      if (menuOverlay && !menuOverlay.hidden) closeMenu();
-      else openMenu();
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isOpen) closeDropdown();
+      else openDropdown();
     });
   }
 
-  if (menuClose) {
-    menuClose.addEventListener('click', closeMenu);
-  }
+  // Click anywhere outside the dropdown closes it cleanly
+  document.addEventListener('click', (e) => {
+    if (!isOpen || !menuWrap) return;
+    if (!menuWrap.contains(e.target)) {
+      closeDropdown();
+    }
+  });
 
-  if (menuOverlay) {
-    menuOverlay.addEventListener('click', (e) => {
-      if (e.target === menuOverlay) closeMenu();
-    });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) {
+      closeDropdown();
+      if (menuBtn) menuBtn.focus();
+    }
+  });
 
-    // Focus trap inside menu overlay
-    menuOverlay.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeMenu();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      const focusable = Array.from(
-        menuOverlay.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-      );
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
-  }
-
-  // Right-edge rail click navigation
+  // Right-edge rail navigation
   railButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.pageIndex);
@@ -84,11 +66,11 @@
     });
   });
 
-  // Menu page links close overlay & snap to page
+  // Dropdown page links snap to target page & close dropdown
   menuLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
       const idx = Number(link.dataset.pageIndex);
-      closeMenu();
+      closeDropdown();
       if (!Number.isNaN(idx) && window.JMPager) {
         e.preventDefault();
         window.JMPager.go(idx);
@@ -96,7 +78,6 @@
     });
   });
 
-  // Bottom-left scroll/next cue
   if (scrollHint) {
     scrollHint.addEventListener('click', (e) => {
       e.preventDefault();
@@ -111,7 +92,6 @@
 
   function syncNavState(index, total, label) {
     const pad = (n) => String(n).padStart(2, '0');
-
     if (counterNum) counterNum.textContent = `${pad(index + 1)} / ${pad(total)}`;
     if (counterLabel) counterLabel.textContent = label;
 
@@ -135,13 +115,12 @@
     }
   }
 
-  // Sync rail, counter, menu active link, and corner scroll hint on pagechange
   document.addEventListener('pagechange', (e) => {
     const { index, total, label } = e.detail;
     syncNavState(index, total, label);
+    closeDropdown();
   });
 
-  // Immediate sync in case pager.js already booted before nav.js ran
   if (window.JMPager) {
     const idx = window.JMPager.getIndex();
     const pages = window.JMPager.getPages();

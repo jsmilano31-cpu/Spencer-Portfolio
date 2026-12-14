@@ -1,12 +1,6 @@
 /**
- * Static Hero Shadow & Card-Face Lighting WebGL1 Shaders
- *
- * Keeps the SPENCER / MILANO playing card 100% still and rock-solid — zero 3D
- * tilt, zero hover lift, zero pointer wobble — while projecting an authentic
- * directional down-left SDF cast shadow onto the crimson circle, bars, and paper,
- * plus subtle paper-grain relief & top-right studio falloff on the card face.
- *
- * Renders once on load, resize, font load, and theme switch (zero continuous CPU/GPU draw).
+ * Static Hero Shadow & Card-Face Lighting WebGL1 Shaders (Light Mode Only)
+ * Renders once cleanly on load, resize, and font load — zero continuous draw.
  */
 (function () {
   const shadowCanvas = document.getElementById('hero-shadow-canvas');
@@ -22,7 +16,6 @@
     }
   `;
 
-  // Analytical 3-tier directional SDF cast shadow (top-right light -> down-left shadow)
   const SHADOW_FRAG = `
     precision mediump float;
 
@@ -33,7 +26,6 @@
     uniform float u_rot;
     uniform float u_radius;
     uniform float u_height;
-    uniform float u_dark;
 
     float sdRoundBox(vec2 p, vec2 b, float r) {
       vec2 q = abs(p) - b + r;
@@ -47,7 +39,6 @@
 
     float shadowLayer(vec2 px, float h, float blur, float spread) {
       vec2 off = vec2(-u_light.x * 1.2, u_light.y * 0.95) * h;
-      // GLSL mat2 is column-major: rot2(u_rot) performs inverse clockwise CSS rotation
       vec2 p = rot2(u_rot) * (px - (u_center + off));
       float d = sdRoundBox(p, u_size * 0.5 + spread, u_radius + spread);
       return 1.0 - smoothstep(-blur, blur, d);
@@ -61,15 +52,12 @@
       float primary = shadowLayer(px, h * 1.28, h * 1.45, 2.0);
       float ambient = shadowLayer(px, h * 2.25, h * 2.9, 12.0);
 
-      float s = 0.58 * contact + 0.54 * primary + 0.28 * ambient;
-      float alpha = clamp(s, 0.0, mix(0.84, 0.94, u_dark));
-
-      vec3 tint = mix(vec3(0.09, 0.055, 0.03), vec3(0.015, 0.012, 0.01), u_dark);
+      float alpha = clamp(0.58 * contact + 0.54 * primary + 0.28 * ambient, 0.0, 0.84);
+      vec3 tint = vec3(0.09, 0.055, 0.03);
       gl_FragColor = vec4(tint * alpha, alpha);
     }
   `;
 
-  // Static card-face procedural paper relief, top-right lighting, aged border & inner frame shade
   const LIGHT_FRAG = `
     precision mediump float;
 
@@ -108,7 +96,6 @@
 
       vec3 ldir = normalize(vec3(0.55, -0.58, 0.85));
       float diff = dot(n, ldir);
-
       float planeGrad = dot(uvTop - 0.5, normalize(vec2(0.65, -0.75))) * 0.22;
 
       float edgeDist = min(min(uvTop.x, 1.0 - uvTop.x), min(uvTop.y, 1.0 - uvTop.y));
@@ -193,7 +180,6 @@
     rot: sGL.getUniformLocation(sP, 'u_rot'),
     radius: sGL.getUniformLocation(sP, 'u_radius'),
     height: sGL.getUniformLocation(sP, 'u_height'),
-    dark: sGL.getUniformLocation(sP, 'u_dark'),
   };
 
   const lGL = lightCtx.gl;
@@ -230,8 +216,6 @@
       lGL.viewport(0, 0, lw, lh);
     }
 
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark' ? 1.0 : 0.0;
-
     sGL.clearColor(0, 0, 0, 0);
     sGL.clear(sGL.COLOR_BUFFER_BIT);
     sGL.uniform2f(sUni.res, shadowCanvas.width, shadowCanvas.height);
@@ -241,7 +225,6 @@
     sGL.uniform1f(sUni.rot, getStaticRotRad());
     sGL.uniform1f(sUni.radius, 20);
     sGL.uniform1f(sUni.height, 22);
-    sGL.uniform1f(sUni.dark, isDark);
     sGL.drawArrays(sGL.TRIANGLES, 0, 3);
 
     lGL.clearColor(0.5, 0.5, 0.5, 0.0);
@@ -253,12 +236,6 @@
   window.addEventListener('resize', renderStatic, { passive: true });
   document.addEventListener('pagechange', (e) => {
     if (e.detail?.id === 'home') renderStatic();
-  });
-
-  const themeObs = new MutationObserver(renderStatic);
-  themeObs.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme'],
   });
 
   if (document.fonts && document.fonts.ready) {

@@ -538,13 +538,6 @@ html.is-free-scroll .page {
   gap: clamp(12px, 1.8dvh, 18px);
 }
 
-[data-theme='dark'] .email-calling-card {
-  background:
-    radial-gradient(circle at 90% 15%, rgba(200, 43, 34, 0.32) 0%, transparent 58%),
-    linear-gradient(155deg, #211e1c 0%, #141211 100%);
-  border-color: rgba(244, 239, 230, 0.2);
-}
-
 .calling-card-top {
   display: flex;
   align-items: center;

@@ -35,6 +35,18 @@
     return BRAND_ICONS.email;
   }
 
+  function formatWindowDomain(project) {
+    const raw = project.liveUrl || (!project.privateRepo ? project.repoUrl : '');
+    if (!raw) return 'private-repository · live-showcase';
+    try {
+      const parsed = new URL(raw);
+      const cleanPath = parsed.pathname.replace(/\/+$/, '');
+      return cleanPath && cleanPath !== '/' ? `${parsed.host}${cleanPath}` : parsed.host;
+    } catch {
+      return raw.replace(/^https?:\/\//, '');
+    }
+  }
+
   function scrollStripHorizontally(strip, btn) {
     if (!strip || !btn) return;
     const targetLeft = btn.offsetLeft - strip.clientWidth * 0.5 + btn.offsetWidth * 0.5;
@@ -103,17 +115,6 @@
                 </div>
               </a>
             `;
-          })
-          .join('');
-      }
-
-      const menuMeta = document.getElementById('menu-meta-links');
-      if (menuMeta && Array.isArray(id.socials)) {
-        menuMeta.innerHTML = id.socials
-          .map((s) => {
-            const isExternal = !String(s.url || '').startsWith('mailto:');
-            const attrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
-            return `<a href="${esc(s.url)}" ${attrs}>${esc(s.label)} — ${esc(s.handle)} ↗</a>`;
           })
           .join('');
       }
@@ -267,20 +268,12 @@
       if (counter) counter.textContent = `${pad(activeIdx + 1)} / ${pad(total)}`;
 
       const host = project.host || (project.liveUrl ? 'LIVE' : 'CODE');
+      const domainLabel = formatWindowDomain(project);
       const mediaHtml = project.thumbnail
-        ? `<button type="button" class="stage-media-btn" id="stage-zoom-btn" aria-label="Expand preview of ${esc(project.title)}">
+        ? `<button type="button" class="stage-media-btn" data-expand-project aria-label="Expand preview of ${esc(project.title)}">
              <img src="${esc(project.thumbnail)}" alt="Screenshot of ${esc(project.title)}" loading="eager" />
-             <div class="cover-badges">
-               <span class="host-badge ${hostBadgeClass(host)}">${esc(host)}</span>
-               ${project.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
-             </div>
-             <span class="stage-zoom-hint">CLICK TO EXPAND ↗</span>
            </button>`
         : `<div class="stage-cover-typo">
-             <div class="cover-badges" style="position:static;">
-               <span class="host-badge">${esc(host)}</span>
-               ${project.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
-             </div>
              <div class="typo-big-idx">${esc(project.index)}</div>
              <div>
                <div class="typo-cover-title">${esc(project.title)}</div>
@@ -300,34 +293,65 @@
           `<a href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="${project.liveUrl ? 'btn-outline' : 'btn-primary'}">VIEW SOURCE CODE ↗</a>`
         );
       } else if (project.privateRepo) {
-        actions.push(`<span class="private-badge" style="padding:8px 11px;">🔒 SOURCE CODE PRIVATE</span>`);
+        actions.push(`<span class="private-badge" style="padding:9px 12px;text-align:center;">🔒 SOURCE CODE PRIVATE</span>`);
       }
 
       stage.innerHTML = `
-        <div class="stage-media">${mediaHtml}</div>
+        <div class="stage-window">
+          <div class="stage-window-bar">
+            <div class="window-bar-left">
+              <span class="host-badge ${hostBadgeClass(host)}">${esc(host)}</span>
+              <span class="window-domain">${esc(domainLabel)}</span>
+            </div>
+            <div class="window-bar-right">
+              ${project.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
+              <button type="button" class="window-expand-btn" data-expand-project aria-label="Expand details of ${esc(project.title)}">
+                ${project.thumbnail ? 'EXPAND ↗' : 'DETAILS ↗'}
+              </button>
+            </div>
+          </div>
+          <div class="stage-media-canvas">${mediaHtml}</div>
+        </div>
         <article class="stage-brief paper-sheet">
           <div>
             <div class="brief-top-meta">
               <span class="niche-pill">${esc(project.niche || project.categoryLabel)}</span>
               <span class="brief-year">/ ${esc(project.index)} · ${esc(project.year)}</span>
             </div>
-            <h3 class="brief-title" style="margin-top:8px;">${esc(project.title)}</h3>
-            <p class="brief-tagline" style="margin-top:4px;">${esc(project.tagline)}</p>
+            <h3 class="brief-title">${esc(project.title)}</h3>
+            <p class="brief-tagline">${esc(project.tagline)}</p>
           </div>
           <div class="how-block">
             <span class="how-label">HOW IT WORKS</span>
-            <ul class="how-list">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+            <ul class="how-list">
+              ${steps
+                .map(
+                  (s, i) => `
+                  <li>
+                    <span class="how-step-num">${pad(i + 1)}</span>
+                    <span>${esc(s)}</span>
+                  </li>`
+                )
+                .join('')}
+            </ul>
           </div>
           <div class="tag-row">
             ${(project.stack || []).map((t) => `<span class="tech-tag">${esc(t)}</span>`).join('')}
           </div>
-          <div class="brief-actions">${actions.join('')}</div>
+          <div class="brief-actions">
+            <div class="brief-spec-strip">
+              <span>${esc(host)} · ${esc(project.categoryLabel || 'PROJECT')}</span>
+              ${project.liveUrl ? '<span class="brief-spec-live">LIVE DEPLOYMENT</span>' : '<span>SOURCE REPO</span>'}
+            </div>
+            ${actions.join('')}
+          </div>
         </article>
       `;
 
-      const zoomBtn = document.getElementById('stage-zoom-btn');
-      if (zoomBtn && typeof onZoom === 'function') {
-        zoomBtn.addEventListener('click', () => onZoom(project.id));
+      if (typeof onZoom === 'function') {
+        stage.querySelectorAll('[data-expand-project]').forEach((btn) => {
+          btn.addEventListener('click', () => onZoom(project.id));
+        });
       }
 
       if (strip) {

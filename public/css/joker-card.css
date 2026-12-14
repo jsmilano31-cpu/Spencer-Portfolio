@@ -17,7 +17,7 @@
 
 .joker-card {
   position: relative;
-  height: clamp(420px, min(82dvh, 52vw), 675px);
+  height: clamp(390px, min(79dvh, 52vw), 675px);
   aspect-ratio: 0.685 / 1;
   width: auto;
   border-radius: var(--radius-card);

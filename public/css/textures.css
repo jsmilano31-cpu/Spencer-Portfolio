@@ -13,12 +13,7 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-[data-theme='dark'] .paper-grain {
-  opacity: 0.1;
-  mix-blend-mode: overlay;
-}
-
-/* Tactile Paper Sheet Material (cards, timeline panels, contact form, CV sheet) */
+/* Tactile Paper Sheet Material */
 .paper-sheet {
   background-color: var(--surface);
   background-image: var(--tex-paper);
@@ -29,14 +24,6 @@
     var(--shadow-sheet),
     inset 0 0 42px rgba(84, 62, 38, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-[data-theme='dark'] .paper-sheet {
-  background-blend-mode: soft-light;
-  box-shadow:
-    var(--shadow-sheet),
-    inset 0 0 36px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 /* Distressed Print Ink Fill for Display Headline — narrow razor-sharp highlight streak */
@@ -57,19 +44,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-[data-theme='dark'] .ink-fill {
-  background-image:
-    linear-gradient(
-      96deg,
-      transparent 0%,
-      transparent 39.5%,
-      rgba(255, 255, 255, 0.55) 41%,
-      transparent 43.5%
-    ),
-    linear-gradient(180deg, #faf7f0 0%, #dcd4c6 100%);
-  background-blend-mode: screen, normal;
 }
 
 .ink-fill-accent {

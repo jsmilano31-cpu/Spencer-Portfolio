@@ -1,7 +1,7 @@
 /**
  * Frontend Controller (`portfolio-controller.js`)
- * Coordinates PortfolioModel <-> PortfolioView, user events, theme toggle,
- * modals, clipboard copy, and Vercel Web Analytics custom events.
+ * Coordinates PortfolioModel <-> PortfolioView, user events, modals,
+ * clipboard copy, and Vercel Web Analytics custom events.
  */
 (function () {
   const Model = window.PortfolioModel;
@@ -10,7 +10,6 @@
 
   const resumeModal = document.getElementById('resume-modal');
   const projectModal = document.getElementById('project-modal');
-  const themeToggle = document.getElementById('theme-toggle');
   const openResumeBtn = document.getElementById('open-resume-modal');
   const projectFilters = document.getElementById('project-filters');
   const deckPrev = document.getElementById('deck-prev');
@@ -65,16 +64,6 @@
   }
 
   function bindEvents() {
-    if (themeToggle) {
-      themeToggle.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme') || 'light';
-        const next = cur === 'light' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('jm-theme', next);
-        track('theme_toggle', { theme: next });
-      });
-    }
-
     if (openResumeBtn) {
       openResumeBtn.addEventListener('click', () => {
         openModal(resumeModal);

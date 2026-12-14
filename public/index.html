@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,14 +19,6 @@
   <link rel="stylesheet" href="/css/joker-card.css" />
   <link rel="stylesheet" href="/css/projects.css" />
   <link rel="stylesheet" href="/css/modals.css" />
-  <script>
-    (function () {
-      const saved = localStorage.getItem('jm-theme');
-      if (saved === 'dark' || saved === 'light') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
-  </script>
   <!-- Vercel Web Analytics (Official Plain HTML integration) -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -49,38 +41,76 @@
       <span class="brand-letters">JM</span><span class="brand-dot">.</span>
     </a>
 
-    <!-- Top-Right Compact Pill: Theme Toggle + MENU -->
-    <div class="corner-controls">
-      <button
-        type="button"
-        class="theme-toggle"
-        id="theme-toggle"
-        aria-label="Toggle light and dark theme"
-        title="Switch Light / Dark Mode"
-      >
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4" fill="currentColor"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-        </span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
-          </svg>
-        </span>
-      </button>
-
+    <!-- Top-Right: MENU Trigger + Compact Dark Obsidian Silhouette Dropdown -->
+    <div class="corner-menu-wrap" id="corner-menu-wrap">
       <button
         type="button"
         class="menu-trigger"
         id="menu-toggle"
         aria-expanded="false"
-        aria-controls="menu-overlay"
+        aria-controls="menu-dropdown"
+        aria-haspopup="true"
       >
         <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
         <span>MENU</span>
       </button>
+
+      <div class="menu-dropdown" id="menu-dropdown" hidden role="menu" aria-label="Portfolio navigation">
+        <div class="menu-dropdown-head">
+          <span>PORTFOLIO INDEX</span>
+          <span id="menu-year">JM. / 2026</span>
+        </div>
+
+        <nav class="menu-dropdown-list" aria-label="Menu pages">
+          <a href="#home" class="menu-page-link is-active" data-page-index="0" role="menuitem">
+            <span class="menu-page-link-left">
+              <span class="menu-link-num">01</span>
+              <span class="menu-link-text">HOME</span>
+            </span>
+            <span class="menu-active-dot" aria-hidden="true"></span>
+          </a>
+          <a href="#about" class="menu-page-link" data-page-index="1" role="menuitem">
+            <span class="menu-page-link-left">
+              <span class="menu-link-num">02</span>
+              <span class="menu-link-text">ABOUT</span>
+            </span>
+            <span class="menu-active-dot" aria-hidden="true"></span>
+          </a>
+          <a href="#experience" class="menu-page-link" data-page-index="2" role="menuitem">
+            <span class="menu-page-link-left">
+              <span class="menu-link-num">03</span>
+              <span class="menu-link-text">EXPERIENCE &amp; CV</span>
+            </span>
+            <span class="menu-active-dot" aria-hidden="true"></span>
+          </a>
+          <a href="#projects" class="menu-page-link" data-page-index="3" role="menuitem">
+            <span class="menu-page-link-left">
+              <span class="menu-link-num">04</span>
+              <span class="menu-link-text">PROJECTS</span>
+            </span>
+            <span class="menu-active-dot" aria-hidden="true"></span>
+          </a>
+          <a href="#skills" class="menu-page-link" data-page-index="4" role="menuitem">
+            <span class="menu-page-link-left">
+              <span class="menu-link-num">05</span>
+              <span class="menu-link-text">SKILLS</span>
+            </span>
+            <span class="menu-active-dot" aria-hidden="true"></span>
+          </a>
+          <a href="#contact" class="menu-page-link" data-page-index="5" role="menuitem">
+            <span class="menu-page-link-left">
+              <span class="menu-link-num">06</span>
+              <span class="menu-link-text">CONTACT</span>
+            </span>
+            <span class="menu-active-dot" aria-hidden="true"></span>
+          </a>
+        </nav>
+
+        <div class="menu-dropdown-actions">
+          <a href="/api/resume.pdf" class="menu-action-btn menu-action-pdf" download>PDF CV ↓</a>
+          <a href="/cv" class="menu-action-btn menu-action-cv">OPEN /CV ↗</a>
+        </div>
+      </div>
     </div>
 
     <!-- Right-Edge 6-Tick Page Rail -->
@@ -123,59 +153,6 @@
       <span class="counter-num" id="counter-num">01 / 06</span>
       <span class="counter-sep" aria-hidden="true"></span>
       <span class="counter-label" id="counter-label">HOME</span>
-    </div>
-  </div>
-
-  <!-- =================================================================
-       FULL-SCREEN MENU OVERLAY
-       ================================================================= -->
-  <div class="menu-overlay" id="menu-overlay" hidden role="dialog" aria-modal="true" aria-label="Site navigation menu">
-    <div class="menu-overlay-top">
-      <span class="menu-kicker">JM. / PORTFOLIO INDEX</span>
-      <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">ESC ✕</button>
-    </div>
-
-    <div class="menu-overlay-body">
-      <nav class="menu-links-col" aria-label="Menu pages">
-        <a href="#home" class="menu-page-link is-active" data-page-index="0">
-          <span class="menu-link-num">01</span><span class="menu-link-text">HOME</span>
-        </a>
-        <a href="#about" class="menu-page-link" data-page-index="1">
-          <span class="menu-link-num">02</span><span class="menu-link-text">ABOUT</span>
-        </a>
-        <a href="#experience" class="menu-page-link" data-page-index="2">
-          <span class="menu-link-num">03</span><span class="menu-link-text">EXPERIENCE &amp; CV</span>
-        </a>
-        <a href="#projects" class="menu-page-link" data-page-index="3">
-          <span class="menu-link-num">04</span><span class="menu-link-text">PROJECTS</span>
-        </a>
-        <a href="#skills" class="menu-page-link" data-page-index="4">
-          <span class="menu-link-num">05</span><span class="menu-link-text">SKILLS</span>
-        </a>
-        <a href="#contact" class="menu-page-link" data-page-index="5">
-          <span class="menu-link-num">06</span><span class="menu-link-text">CONTACT</span>
-        </a>
-      </nav>
-
-      <div class="menu-meta-col">
-        <div class="menu-cv-card paper-sheet">
-          <h3>/ CURRICULUM VITAE</h3>
-          <p>Download the ATS-friendly Python-generated PDF resume or open the dedicated printable Web CV.</p>
-          <div class="cv-action-buttons">
-            <a href="/api/resume.pdf" class="btn-primary" download>DOWNLOAD PDF ↓</a>
-            <a href="/cv" class="btn-outline">OPEN /CV ↗</a>
-          </div>
-        </div>
-
-        <div class="menu-meta-links" id="menu-meta-links">
-          <a href="mailto:jsmilano31@gmail.com" id="menu-email">jsmilano31@gmail.com</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="menu-overlay-foot">
-      <span>USE ↑ ↓ KEYS, SCROLL WHEEL, OR SWIPE TO NAVIGATE</span>
-      <span id="menu-year">JM. / 2026</span>
     </div>
   </div>
 
@@ -440,22 +417,18 @@
       </section>
 
       <!-- ===============================================================
-           PAGE 04 / PROJECTS — EDITORIAL SPLIT STAGE + SELECTOR STRIP
+           PAGE 04 / PROJECTS — FULL-BLEED CINEMA STAGE + SPEC COLUMN
            =============================================================== -->
       <section class="page" id="projects" data-label="PROJECTS">
-        <div class="page-inner reveal">
-          <div class="section-header">
-            <div class="section-kicker">
-              <span class="kicker-slash">/</span>
-              <span class="kicker-num">04</span>
-              <span class="kicker-label">SELECTED WORKS</span>
+        <div class="page-inner-wide reveal">
+          <div class="projects-toolbar">
+            <div class="projects-toolbar-left">
+              <div class="section-kicker">
+                <span class="kicker-slash">/</span>
+                <span class="kicker-num">04</span>
+              </div>
+              <h2 class="projects-toolbar-title">SHIPPED <span class="text-accent">PROJECTS.</span></h2>
             </div>
-            <div class="section-header-rule" aria-hidden="true"></div>
-            <span class="section-meta">STATIC APP PREVIEWS · NICHE · HOW IT WORKS · LIVE LINKS</span>
-          </div>
-
-          <div class="projects-top-bar">
-            <h2 class="section-title">SHIPPED <span class="text-accent">PROJECTS.</span></h2>
 
             <div class="projects-controls">
               <div class="project-filters" id="project-filters" role="tablist" aria-label="Filter projects">
@@ -474,10 +447,10 @@
             </div>
           </div>
 
-          <!-- Split Stage: Large Static Screenshot Left + Niche & How It Works Right -->
+          <!-- Cinema Split Stage: Large Framed App Window Left + Tall Spec Column Right -->
           <div class="project-stage" id="project-stage"></div>
 
-          <!-- Clickable Bottom Project Selector Strip -->
+          <!-- Edge-to-Edge Bottom Project Selector Strip -->
           <div class="project-strip" id="project-strip" role="tablist" aria-label="Choose a project to showcase"></div>
         </div>
       </section>

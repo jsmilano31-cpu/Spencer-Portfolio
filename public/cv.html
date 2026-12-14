@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,14 +13,6 @@
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/textures.css" />
   <link rel="stylesheet" href="/css/cv.css" />
-  <script>
-    (function () {
-      const saved = localStorage.getItem('jm-theme');
-      if (saved === 'dark' || saved === 'light') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
-  </script>
   <!-- Vercel Web Analytics (Official Plain HTML integration) -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -37,20 +29,6 @@
       <a href="/" class="cv-back-link">← BACK TO PORTFOLIO</a>
 
       <div class="cv-toolbar-actions">
-        <button type="button" class="theme-toggle" id="cv-theme-toggle" aria-label="Toggle light and dark theme">
-          <span class="theme-icon theme-icon-sun" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="4" fill="currentColor"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-          </span>
-          <span class="theme-icon theme-icon-moon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
-            </svg>
-          </span>
-        </button>
-
         <button type="button" class="btn-outline" id="cv-print-btn">PRINT SHEET</button>
         <a href="/api/resume.pdf" class="btn-primary" download>
           <span>DOWNLOAD ATS PDF</span>

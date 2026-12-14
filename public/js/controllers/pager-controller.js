@@ -318,7 +318,7 @@
   function runFitCheck() {
     if (!new URLSearchParams(location.search).has('fitcheck')) return;
     const report = pages.map((p) => {
-      const inner = p.querySelector('.page-inner') || p;
+      const inner = p.querySelector('.page-inner, .page-inner-wide') || p;
       const rect = p.getBoundingClientRect();
       const overflowY = Math.round(inner.scrollHeight - rect.height);
       const overflowX = Math.round(inner.scrollWidth - rect.width);

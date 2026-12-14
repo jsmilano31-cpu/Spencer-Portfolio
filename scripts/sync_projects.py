@@ -66,9 +66,9 @@ def capture_live_screenshot(url: str, out_webp: Path, profile_dir: Path) -> bool
             print(f"  [warn] Edge capture failed for {url} (rc={res.returncode})")
             return False
         img = Image.open(raw_png).convert("RGB")
-        img = img.resize((960, 600), Image.Resampling.LANCZOS)
+        img = img.resize((1280, 800), Image.Resampling.LANCZOS)
         out_webp.parent.mkdir(parents=True, exist_ok=True)
-        img.save(out_webp, format="WEBP", quality=80, method=6)
+        img.save(out_webp, format="WEBP", quality=82, method=6)
         raw_png.unlink(missing_ok=True)
         print(f"  [shot] {out_webp.name:<28} {out_webp.stat().st_size / 1024:6.1f} KB  ({url})")
         return True
