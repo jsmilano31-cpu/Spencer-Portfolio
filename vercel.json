@@ -1,15 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/index.py": {
+    "api/*.py": {
       "maxDuration": 10,
       "includeFiles": "public/data/**"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
+      "source": "/api/resume.pdf",
+      "destination": "/api/resume"
     },
     {
       "source": "/cv",
