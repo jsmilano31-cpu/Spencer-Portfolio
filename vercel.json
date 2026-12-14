@@ -8,10 +8,6 @@
   },
   "rewrites": [
     {
-      "source": "/api/resume.pdf",
-      "destination": "/api/resume"
-    },
-    {
       "source": "/cv",
       "destination": "/cv.html"
     }

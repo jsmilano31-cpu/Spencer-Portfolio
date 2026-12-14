@@ -73,6 +73,7 @@ async def get_portfolio() -> dict[str, Any]:
 
 
 @router.get("/resume.pdf")
+@router.get("/resume")
 async def get_resume_pdf(
     inline: bool = Query(default=False, description="Render inline in browser instead of downloading"),
 ) -> Response:
