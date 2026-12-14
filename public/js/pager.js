@@ -45,6 +45,8 @@
 
   function applyTransform(i, instant) {
     if (freeScrollMode) return;
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
     if (instant || prefersReducedMotion) {
       track.classList.add('is-instant');
       track.style.transform = `translate3d(0, ${-i * 100}dvh, 0)`;
@@ -263,11 +265,26 @@
     if (location.hash) goById(location.hash);
   });
 
+  // Never allow accidental native scroll on the fixed snap container
+  viewport.addEventListener(
+    'scroll',
+    () => {
+      if (!freeScrollMode && (viewport.scrollTop !== 0 || viewport.scrollLeft !== 0)) {
+        viewport.scrollTop = 0;
+        viewport.scrollLeft = 0;
+      }
+    },
+    { passive: true }
+  );
+
   // Update active indicator when scrolling in short-screen fallback mode
   window.addEventListener(
     'scroll',
     () => {
-      if (!freeScrollMode) return;
+      if (!freeScrollMode) {
+        if (window.scrollY !== 0) window.scrollTo(0, 0);
+        return;
+      }
       const mid = window.scrollY + window.innerHeight * 0.45;
       let best = 0;
       pages.forEach((p, i) => {

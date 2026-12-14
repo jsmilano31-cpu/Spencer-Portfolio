@@ -221,7 +221,14 @@
   /* ========================================================================
      Page 04: Editorial Split Stage + Bottom Selector Strip
      ======================================================================== */
-  function renderActiveProject() {
+  function scrollStripButtonIntoView(btn) {
+    if (!els.projectStrip || !btn) return;
+    const strip = els.projectStrip;
+    const targetLeft = btn.offsetLeft - strip.clientWidth * 0.5 + btn.offsetWidth * 0.5;
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }
+
+  function renderActiveProject(userInitiated = false) {
     if (!els.projectStage || !filteredProjects.length) return;
     const p = filteredProjects[activeProjectIdx] || filteredProjects[0];
     const pad = (n) => String(n).padStart(2, '0');
@@ -302,14 +309,14 @@
       zoomBtn.addEventListener('click', () => openProjectModal(p.id));
     }
 
-    // Highlight active item in bottom strip
+    // Highlight active item in bottom strip (horizontal-only scroll on user interaction)
     if (els.projectStrip) {
       els.projectStrip.querySelectorAll('.strip-item').forEach((btn, idx) => {
         const active = idx === activeProjectIdx;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
-        if (active) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        if (active && userInitiated) {
+          scrollStripButtonIntoView(btn);
         }
       });
     }
@@ -338,7 +345,7 @@
     els.projectStrip.querySelectorAll('.strip-item').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeProjectIdx = Number(btn.dataset.stripIdx) || 0;
-        renderActiveProject();
+        renderActiveProject(true);
       });
     });
   }
@@ -355,13 +362,13 @@
     }
     activeProjectIdx = 0;
     renderProjectStrip();
-    renderActiveProject();
+    renderActiveProject(false);
   }
 
   function stepProject(delta) {
     if (!filteredProjects.length) return;
     activeProjectIdx = (activeProjectIdx + delta + filteredProjects.length) % filteredProjects.length;
-    renderActiveProject();
+    renderActiveProject(true);
   }
 
   function initProjectsShowcase() {

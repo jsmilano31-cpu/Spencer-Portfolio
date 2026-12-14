@@ -10,6 +10,7 @@
   width: 100%;
   height: 100dvh;
   overflow: hidden;
+  overflow: clip;
   z-index: 2;
 }
 
