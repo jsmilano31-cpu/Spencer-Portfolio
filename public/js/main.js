@@ -1,13 +1,15 @@
 /**
  * JM. Portfolio Interactive Controller
- * Hydrates all 6 full-screen pages from `/api/portfolio`, renders the horizontal
- * Projects Deck (live Vercel/Hostinger/GitHub Pages screenshots + code-only covers),
- * handles theme toggle, modals, email copy, and `/api/contact` submissions.
+ * Loads data statically from `/data/portfolio.json` (Vercel CDN, zero 404 risk)
+ * with fallback to `/api/portfolio`, renders the Editorial Split Stage Projects
+ * Showcase (large static screenshot + Niche + How It Works + Live Link + bottom
+ * selector strip), theme toggle, modals, email copy, and `/api/contact`.
  */
 (function () {
   let portfolioData = null;
   let activeFilter = 'all';
   let filteredProjects = [];
+  let activeProjectIdx = 0;
 
   const els = {
     themeToggle: document.getElementById('theme-toggle'),
@@ -19,7 +21,8 @@
     projectModalKicker: document.getElementById('project-modal-kicker'),
     projectModalTitle: document.getElementById('project-modal-title'),
     projectModalBody: document.getElementById('project-modal-body'),
-    projectsDeck: document.getElementById('projects-deck'),
+    projectStage: document.getElementById('project-stage'),
+    projectStrip: document.getElementById('project-strip'),
     projectFilters: document.getElementById('project-filters'),
     deckPrev: document.getElementById('deck-prev'),
     deckNext: document.getElementById('deck-next'),
@@ -152,7 +155,6 @@
       }
     }
 
-    // Discipline cards inside About & Skills
     const discHtml = (data.disciplines || [])
       .map(
         (d) => `
@@ -170,7 +172,6 @@
     const skillsDisc = document.getElementById('discipline-cards');
     if (skillsDisc) skillsDisc.innerHTML = discHtml;
 
-    // Page 03: Experience & CV
     const expTimeline = document.getElementById('exp-timeline');
     if (expTimeline) {
       expTimeline.innerHTML = (data.experience || [])
@@ -218,132 +219,166 @@
   }
 
   /* ========================================================================
-     Page 04: Horizontal Projects Deck
+     Page 04: Editorial Split Stage + Bottom Selector Strip
      ======================================================================== */
-  function updateDeckUI() {
-    if (!els.projectsDeck || !filteredProjects.length) return;
-    const deck = els.projectsDeck;
-    const firstCard = deck.querySelector('.project-card');
-    const step = firstCard ? firstCard.offsetWidth + 20 : 320;
-    const activeCardIdx = Math.min(
-      filteredProjects.length - 1,
-      Math.max(0, Math.round(deck.scrollLeft / Math.max(step, 1)))
-    );
+  function renderActiveProject() {
+    if (!els.projectStage || !filteredProjects.length) return;
+    const p = filteredProjects[activeProjectIdx] || filteredProjects[0];
+    const pad = (n) => String(n).padStart(2, '0');
 
     if (els.deckCounter) {
-      const pad = (n) => String(n).padStart(2, '0');
-      els.deckCounter.textContent = `${pad(activeCardIdx + 1)} / ${pad(filteredProjects.length)}`;
+      els.deckCounter.textContent = `${pad(activeProjectIdx + 1)} / ${pad(filteredProjects.length)}`;
     }
-    if (els.deckPrev) els.deckPrev.disabled = deck.scrollLeft <= 4;
-    if (els.deckNext) {
-      els.deckNext.disabled = deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 8;
+
+    const host = p.host || (p.liveUrl ? 'LIVE' : 'CODE');
+    const hasShot = Boolean(p.thumbnail);
+
+    const mediaHtml = hasShot
+      ? `<button type="button" class="stage-media-btn" id="stage-zoom-btn" aria-label="Expand preview of ${escapeHtml(p.title)}">
+           <img src="${escapeHtml(p.thumbnail)}" alt="Screenshot of ${escapeHtml(p.title)}" loading="eager" />
+           <div class="cover-badges">
+             <span class="host-badge ${hostBadgeClass(host)}">${escapeHtml(host)}</span>
+             ${p.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
+           </div>
+           <span class="stage-zoom-hint">CLICK TO EXPAND ↗</span>
+         </button>`
+      : `<div class="stage-cover-typo">
+           <div class="cover-badges" style="position:static;">
+             <span class="host-badge">${escapeHtml(host)}</span>
+             ${p.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
+           </div>
+           <div class="typo-big-idx">${escapeHtml(p.index)}</div>
+           <div>
+             <div class="typo-cover-title">${escapeHtml(p.title)}</div>
+             <div class="typo-cover-sub">${escapeHtml(p.niche || p.categoryLabel)} · ${escapeHtml((p.stack || []).slice(0, 3).join(' · '))}</div>
+           </div>
+         </div>`;
+
+    const steps = (p.howItWorks && p.howItWorks.length ? p.howItWorks : p.highlights || []).slice(0, 3);
+
+    const actions = [];
+    if (p.liveUrl) {
+      actions.push(
+        `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">VISIT LIVE DEPLOYMENT ↗</a>`
+      );
+    }
+    if (!p.privateRepo && p.repoUrl) {
+      actions.push(
+        `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="${p.liveUrl ? 'btn-outline' : 'btn-primary'}">VIEW SOURCE CODE ↗</a>`
+      );
+    } else if (p.privateRepo) {
+      actions.push(`<span class="private-badge" style="padding:8px 11px;">🔒 SOURCE CODE PRIVATE</span>`);
+    }
+
+    els.projectStage.innerHTML = `
+      <div class="stage-media">${mediaHtml}</div>
+      <article class="stage-brief paper-sheet">
+        <div>
+          <div class="brief-top-meta">
+            <span class="niche-pill">${escapeHtml(p.niche || p.categoryLabel)}</span>
+            <span class="brief-year">/ ${escapeHtml(p.index)} · ${escapeHtml(p.year)}</span>
+          </div>
+          <h3 class="brief-title" style="margin-top:8px;">${escapeHtml(p.title)}</h3>
+          <p class="brief-tagline" style="margin-top:4px;">${escapeHtml(p.tagline)}</p>
+        </div>
+
+        <div class="how-block">
+          <span class="how-label">HOW IT WORKS</span>
+          <ul class="how-list">
+            ${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="tag-row">
+          ${(p.stack || []).map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join('')}
+        </div>
+
+        <div class="brief-actions">${actions.join('')}</div>
+      </article>
+    `;
+
+    const zoomBtn = document.getElementById('stage-zoom-btn');
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', () => openProjectModal(p.id));
+    }
+
+    // Highlight active item in bottom strip
+    if (els.projectStrip) {
+      els.projectStrip.querySelectorAll('.strip-item').forEach((btn, idx) => {
+        const active = idx === activeProjectIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+        if (active) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+      });
     }
   }
 
-  function scrollDeckBy(dir) {
-    if (!els.projectsDeck) return;
-    const firstCard = els.projectsDeck.querySelector('.project-card');
-    const step = firstCard ? firstCard.offsetWidth + 20 : 340;
-    els.projectsDeck.scrollBy({ left: dir * step, behavior: 'smooth' });
+  function renderProjectStrip() {
+    if (!els.projectStrip) return;
+    els.projectStrip.innerHTML = filteredProjects
+      .map(
+        (p, idx) => `
+        <button
+          type="button"
+          class="strip-item ${idx === activeProjectIdx ? 'is-active' : ''}"
+          data-strip-idx="${idx}"
+          role="tab"
+          aria-selected="${idx === activeProjectIdx ? 'true' : 'false'}"
+        >
+          <span class="strip-idx">${escapeHtml(p.index)}</span>
+          <span>${escapeHtml(p.title.split('—')[0].trim())}</span>
+          ${p.liveUrl ? '<span class="strip-dot" title="Live deployment"></span>' : ''}
+        </button>
+      `
+      )
+      .join('');
+
+    els.projectStrip.querySelectorAll('.strip-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeProjectIdx = Number(btn.dataset.stripIdx) || 0;
+        renderActiveProject();
+      });
+    });
   }
 
   function renderProjects(filter = 'all') {
-    if (!portfolioData || !els.projectsDeck) return;
+    if (!portfolioData) return;
     const allProjects = portfolioData.projects || [];
-    filteredProjects =
-      filter === 'all' ? allProjects : allProjects.filter((p) => p.category === filter);
-
-    els.projectsDeck.innerHTML = filteredProjects
-      .map((p) => {
-        const hasShot = Boolean(p.thumbnail);
-        const host = p.host || (p.liveUrl ? 'LIVE' : 'CODE');
-        const coverHtml = hasShot
-          ? `<div class="project-cover">
-               <img src="${escapeHtml(p.thumbnail)}" alt="Screenshot of ${escapeHtml(p.title)}" loading="lazy" />
-               <div class="cover-badges">
-                 <span class="host-badge ${hostBadgeClass(host)}">${escapeHtml(host)}</span>
-                 ${p.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
-               </div>
-             </div>`
-          : `<div class="project-cover project-cover-typo">
-               <div class="cover-badges">
-                 <span class="host-badge">${escapeHtml(host)}</span>
-                 ${p.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
-               </div>
-               <div class="typo-big-idx">${escapeHtml(p.index)}</div>
-               <div>
-                 <div class="typo-cover-title">${escapeHtml(p.title)}</div>
-                 <div class="typo-cover-sub">${escapeHtml((p.stack || []).slice(0, 3).join(' · '))}</div>
-               </div>
-             </div>`;
-
-        const links = [];
-        if (p.liveUrl) {
-          links.push(
-            `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">LIVE ↗</a>`
-          );
-        }
-        if (!p.privateRepo && p.repoUrl) {
-          links.push(
-            `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">CODE ↗</a>`
-          );
-        } else if (p.privateRepo) {
-          links.push(`<span class="project-private-note">CODE PRIVATE</span>`);
-        }
-
-        return `
-          <article class="project-card paper-sheet" data-project-id="${escapeHtml(p.id)}">
-            ${coverHtml}
-            <div class="project-body">
-              <div class="project-meta-row">
-                <span class="project-idx">/ ${escapeHtml(p.index)}</span>
-                <span>${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.year)}</span>
-              </div>
-              <h3 class="project-title">${escapeHtml(p.title)}</h3>
-              <p class="project-tagline">${escapeHtml(p.tagline)}</p>
-              <div class="tag-row">
-                ${(p.stack || [])
-                  .slice(0, 4)
-                  .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
-                  .join('')}
-              </div>
-              <div class="project-card-actions">
-                <button type="button" class="project-detail-btn" data-open-project="${escapeHtml(p.id)}">
-                  DETAILS →
-                </button>
-                <div class="project-ext-links">${links.join('')}</div>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    els.projectsDeck.scrollTo({ left: 0, behavior: 'auto' });
-    els.projectsDeck.querySelectorAll('[data-open-project]').forEach((btn) => {
-      btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
-    });
-    requestAnimationFrame(updateDeckUI);
+    if (filter === 'all') {
+      filteredProjects = allProjects;
+    } else if (filter === 'live') {
+      filteredProjects = allProjects.filter((p) => Boolean(p.liveUrl));
+    } else {
+      filteredProjects = allProjects.filter((p) => p.category === filter);
+    }
+    activeProjectIdx = 0;
+    renderProjectStrip();
+    renderActiveProject();
   }
 
-  function initProjectsDeck() {
-    if (els.deckPrev) els.deckPrev.addEventListener('click', () => scrollDeckBy(-1));
-    if (els.deckNext) els.deckNext.addEventListener('click', () => scrollDeckBy(1));
-    if (els.projectsDeck) {
-      els.projectsDeck.addEventListener('scroll', updateDeckUI, { passive: true });
-    }
+  function stepProject(delta) {
+    if (!filteredProjects.length) return;
+    activeProjectIdx = (activeProjectIdx + delta + filteredProjects.length) % filteredProjects.length;
+    renderActiveProject();
+  }
 
-    // Left / Right arrow keys scroll the deck while on the Projects page
+  function initProjectsShowcase() {
+    if (els.deckPrev) els.deckPrev.addEventListener('click', () => stepProject(-1));
+    if (els.deckNext) els.deckNext.addEventListener('click', () => stepProject(1));
+
+    // Left / Right arrow keys step through projects while on Page 04
     window.addEventListener('keydown', (e) => {
       if (!window.JMPager || window.JMPager.getIndex() !== 3) return;
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        scrollDeckBy(1);
+        stepProject(1);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        scrollDeckBy(-1);
+        stepProject(-1);
       }
     });
   }
@@ -443,13 +478,13 @@
     if (!project) return;
 
     const host = project.host || 'CODE';
-    els.projectModalKicker.textContent = `/ ${project.index} ${project.categoryLabel} · ${host} · ${project.year}`;
+    els.projectModalKicker.textContent = `/ ${project.index} ${project.niche || project.categoryLabel} · ${host} · ${project.year}`;
     els.projectModalTitle.textContent = project.title;
 
     const actionBtns = [];
     if (project.liveUrl) {
       actionBtns.push(
-        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">LAUNCH LIVE SITE ↗</a>`
+        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">VISIT LIVE DEPLOYMENT ↗</a>`
       );
     }
     if (!project.privateRepo && project.repoUrl) {
@@ -460,19 +495,19 @@
       actionBtns.push(`<span class="private-badge" style="padding:8px 12px;">🔒 PRIVATE REPOSITORY</span>`);
     }
 
+    const steps = project.howItWorks && project.howItWorks.length ? project.howItWorks : project.highlights || [];
+
     els.projectModalBody.innerHTML = `
       ${
         project.thumbnail
-          ? `<img src="${escapeHtml(project.thumbnail)}" alt="${escapeHtml(project.title)} preview" style="width:100%;border-radius:6px;border:1px solid var(--rule-strong);" />`
+          ? `<img src="${escapeHtml(project.thumbnail)}" alt="${escapeHtml(project.title)} screenshot" style="width:100%;border-radius:6px;border:1px solid var(--rule-strong);" />`
           : ''
       }
-      <p class="project-tagline" style="-webkit-line-clamp:unset;font-weight:600;color:var(--ink);">${escapeHtml(project.tagline)}</p>
-      <p class="project-summary" style="margin:0;color:var(--ink-muted);font-size:0.9rem;">${escapeHtml(project.summary)}</p>
-      ${project.impact ? `<p class="project-impact" style="margin:0;padding:10px 12px;background:var(--accent-glow);border-left:2.5px solid var(--accent);font-size:0.84rem;font-weight:600;">${escapeHtml(project.impact)}</p>` : ''}
+      <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">${escapeHtml(project.summary)}</p>
       <div>
-        <strong style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.12em;color:var(--accent);">KEY HIGHLIGHTS</strong>
+        <strong style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.12em;color:var(--accent);">HOW IT WORKS</strong>
         <ul style="margin-top:8px;">
-          ${(project.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+          ${steps.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
         </ul>
       </div>
       <div class="tag-row">
@@ -583,11 +618,14 @@
   }
 
   /* ========================================================================
-     Bootstrap
+     Bootstrap — Static CDN `/data/portfolio.json` first, API fallback
      ======================================================================== */
   async function loadPortfolio() {
     try {
-      const res = await fetch('/api/portfolio');
+      let res = await fetch('/data/portfolio.json');
+      if (!res.ok) {
+        res = await fetch('/api/portfolio');
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       portfolioData = await res.json();
       renderIdentity(portfolioData);
@@ -596,13 +634,13 @@
       renderSkills(portfolioData);
       renderResumeModal(portfolioData);
     } catch (err) {
-      console.error('Failed to load /api/portfolio:', err);
+      console.error('Failed to load portfolio data:', err);
     }
   }
 
   initTheme();
   initModalsAndFilters();
-  initProjectsDeck();
+  initProjectsShowcase();
   initContact();
   loadPortfolio();
 })();

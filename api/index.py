@@ -1,4 +1,9 @@
-"""FastAPI Serverless Application for JM. Portfolio & CV (Vercel-ready)."""
+"""FastAPI Serverless Application for JM. Portfolio & CV (Vercel-ready).
+
+Mounts all endpoints under BOTH `/api` and `/` via an APIRouter so Vercel's
+`/api/(.*)` -> `/api/index` rewrite works regardless of whether the runtime
+preserves or strips the `/api` prefix.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import APIRouter, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
@@ -17,11 +22,12 @@ from pydantic import BaseModel, Field
 from api.pdf_generator import generate_resume_pdf
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT_DIR / "data" / "portfolio.json"
+PRIMARY_DATA_FILE = ROOT_DIR / "public" / "data" / "portfolio.json"
+FALLBACK_DATA_FILE = ROOT_DIR / "data" / "portfolio.json"
 
 app = FastAPI(
     title="JM. Developer Portfolio & CV API",
-    version="1.0.0",
+    version="2.0.0",
     docs_url="/api/docs",
     openapi_url="/api/openapi.json",
 )
@@ -35,9 +41,10 @@ app.add_middleware(
 
 
 def load_portfolio_data() -> dict[str, Any]:
-    if not DATA_FILE.exists():
+    target = PRIMARY_DATA_FILE if PRIMARY_DATA_FILE.exists() else FALLBACK_DATA_FILE
+    if not target.exists():
         raise HTTPException(status_code=500, detail="Portfolio data file not found.")
-    with DATA_FILE.open("r", encoding="utf-8") as f:
+    with target.open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -48,7 +55,10 @@ class ContactRequest(BaseModel):
     message: str = Field(..., min_length=10, max_length=4000)
 
 
-@app.get("/api/health")
+router = APIRouter()
+
+
+@router.get("/health")
 async def health_check() -> dict[str, str]:
     return {
         "status": "ok",
@@ -57,12 +67,12 @@ async def health_check() -> dict[str, str]:
     }
 
 
-@app.get("/api/portfolio")
+@router.get("/portfolio")
 async def get_portfolio() -> dict[str, Any]:
     return load_portfolio_data()
 
 
-@app.get("/api/resume.pdf")
+@router.get("/resume.pdf")
 async def get_resume_pdf(
     inline: bool = Query(default=False, description="Render inline in browser instead of downloading"),
 ) -> Response:
@@ -81,7 +91,7 @@ async def get_resume_pdf(
     )
 
 
-@app.post("/api/contact")
+@router.post("/contact")
 async def submit_contact(payload: ContactRequest) -> dict[str, Any]:
     email = payload.email.strip()
     if "@" not in email or "." not in email.split("@")[-1]:
@@ -122,7 +132,6 @@ async def submit_contact(payload: ContactRequest) -> dict[str, Any]:
         except httpx.HTTPError as exc:
             raise HTTPException(status_code=502, detail=f"Failed to contact email provider: {exc}") from exc
 
-    # Demo / unconfigured mode: clean acknowledgement without failing
     return {
         "ok": True,
         "mode": "demo",
@@ -132,3 +141,8 @@ async def submit_contact(payload: ContactRequest) -> dict[str, Any]:
         ),
         "receivedAt": datetime.now(timezone.utc).isoformat(),
     }
+
+
+# Register under both `/api` and root `/` so Vercel rewrites never 404
+app.include_router(router, prefix="/api")
+app.include_router(router)

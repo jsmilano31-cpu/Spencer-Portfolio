@@ -28,7 +28,8 @@
 
   async function initCV() {
     try {
-      const res = await fetch('/api/portfolio');
+      let res = await fetch('/data/portfolio.json');
+      if (!res.ok) res = await fetch('/api/portfolio');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const id = data.identity || {};

@@ -1,9 +1,8 @@
 /* ==========================================================================
-   L6 / INTERACTIVE 3D AGED JOKER CARD — REALISTIC SHADOW & RECESSED PORTRAIT
-   Paired with `hero-light.js`:
-     - `#hero-shadow-canvas` casts heavy directional SDF shadow down-left
-     - `#card-light-canvas` adds procedural paper relief + directional light
-     - `.jc-photo` recessed into card with inner shadow & dramatic dark bottom fade
+   L6 / STATIC VINTAGE SPENCER / MILANO PLAYING CARD
+   Completely static (no 3D tilt, no hover lift, no pointer wobble) while
+   preserving the exact angled editorial pose, aged stock, WebGL cast shadow,
+   card-face paper lighting, recessed portrait, and real handwritten signature.
    ========================================================================== */
 
 .hero-card-stage {
@@ -12,7 +11,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1350px;
   padding: 4px;
   margin-left: clamp(-28px, -2.2vw, 0px);
 }
@@ -24,33 +22,22 @@
   width: auto;
   border-radius: var(--radius-card);
   color: #141414;
-  transform-style: preserve-3d;
-  transform: rotateZ(8.5deg);
-  will-change: transform;
-  cursor: grab;
+  transform: rotate(8.5deg);
   user-select: none;
-  --lx: 65%;
-  --ly: 25%;
-  --ry: 0;
 }
 
-.joker-card:active {
-  cursor: grabbing;
-}
-
-/* Fallback CSS shadow plate (shown when WebGL hero shadow is unavailable) */
+/* Static CSS shadow fallback (shown if WebGL #hero-shadow-canvas is unavailable) */
 .jc-shadow {
   position: absolute;
   inset: 12px 14px -10px -10px;
   border-radius: calc(var(--radius-card) + 4px);
   background: radial-gradient(ellipse at 50% 50%, rgba(18, 12, 6, 0.72) 0%, rgba(18, 12, 6, 0.4) 60%, transparent 100%);
   filter: blur(28px);
-  transform: translate3d(-20px, 26px, -36px) scale(0.98);
+  transform: translate(-20px, 26px) scale(0.98);
   pointer-events: none;
   z-index: -1;
 }
 
-/* When WebGL #hero-shadow-canvas is active, hide redundant CSS shadow plate */
 html.has-hero-shader .jc-shadow {
   opacity: 0;
 }
@@ -72,11 +59,10 @@ html.has-hero-shader .jc-shadow {
     inset 0 0 0 1px rgba(255, 252, 244, 0.48),
     inset -4px 4px 26px rgba(72, 48, 24, 0.24),
     inset 0 0 64px rgba(84, 58, 30, 0.28);
-  transform-style: preserve-3d;
   overflow: hidden;
 }
 
-/* WebGL Card-Face Lighting & Paper Relief Canvas */
+/* Static WebGL Card-Face Lighting & Paper Relief Canvas */
 #card-light-canvas {
   position: absolute;
   inset: 0;
@@ -102,35 +88,6 @@ html.has-hero-shader .jc-shadow {
   mix-blend-mode: multiply;
 }
 
-/* Specular Studio Shine */
-.jc-shine {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 20;
-  opacity: 0.25;
-  background:
-    radial-gradient(
-      circle at var(--lx) var(--ly),
-      rgba(255, 252, 244, 0.56) 0%,
-      rgba(255, 248, 232, 0.16) 34%,
-      transparent 66%
-    ),
-    linear-gradient(
-      118deg,
-      transparent 28%,
-      rgba(255, 250, 238, 0.22) calc(46% + var(--ry) * 1.4%),
-      transparent 66%
-    );
-  mix-blend-mode: soft-light;
-  transition: opacity 0.3s ease;
-}
-
-.joker-card.is-interacting .jc-shine {
-  opacity: 0.9;
-}
-
 /* Inner Thin Playing Card Hairline Frame */
 .jc-frame {
   position: relative;
@@ -142,12 +99,11 @@ html.has-hero-shader .jc-shadow {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  transform-style: preserve-3d;
   overflow: hidden;
   box-shadow: inset 3px 4px 14px rgba(34, 22, 10, 0.12);
 }
 
-/* Stacked Serif JOKER Corner Indices */
+/* Stacked Serif SPENCER (top-left) & MILANO (bottom-right) Corner Indices */
 .jc-corner {
   position: absolute;
   z-index: 14;
@@ -155,7 +111,6 @@ html.has-hero-shader .jc-shadow {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  transform: translateZ(18px);
 }
 
 .jc-corner-tl {
@@ -164,9 +119,9 @@ html.has-hero-shader .jc-shadow {
 }
 
 .jc-corner-br {
-  bottom: 12px;
-  right: 9px;
-  transform: rotate(180deg) translateZ(18px);
+  bottom: 10px;
+  right: 5px;
+  transform: rotate(180deg);
 }
 
 .joker-stack {
@@ -175,8 +130,9 @@ html.has-hero-shader .jc-shadow {
   align-items: center;
   font-family: var(--font-serif);
   font-weight: 800;
-  font-size: clamp(1.1rem, min(1.55vw, 2.55dvh), 1.48rem);
-  line-height: 0.92;
+  /* Tuned cleanly for 7-letter SPENCER and 6-letter MILANO */
+  font-size: clamp(0.88rem, min(1.22vw, 2.05dvh), 1.18rem);
+  line-height: 0.9;
   color: #161412;
   text-shadow: 0 1px 0 rgba(255, 250, 240, 0.45);
 }
@@ -196,27 +152,27 @@ html.has-hero-shader .jc-shadow {
   top: 11px;
   right: 11px;
   z-index: 14;
-  transform: translateZ(18px);
 }
 
-/* Calligraphic JM. Signature shifted right so it sits cleanly beside the hair */
-.jc-signature {
+/* User's Real Handwritten Signature (charcoal ink multiplied into card stock) */
+.jc-signature-img {
   position: absolute;
-  top: 14%;
-  right: 2.5%;
-  width: clamp(92px, min(9.4vw, 15dvh), 132px);
+  top: 11%;
+  right: 3%;
+  width: clamp(102px, min(10.8vw, 17dvh), 152px);
   height: auto;
-  color: #151312;
   z-index: 15;
   pointer-events: none;
-  transform: translateZ(28px) rotate(-4deg);
-  filter: drop-shadow(0 2px 3px rgba(30, 20, 10, 0.18));
+  transform: rotate(-6deg);
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  filter: drop-shadow(0 1px 2px rgba(30, 20, 10, 0.14));
 }
 
 /* Recessed Full-Bleed Portrait — inset edge shadow + deep bottom vignette */
 .jc-photo {
   position: relative;
-  width: 97%;
+  width: 90%;
   height: 89%;
   margin: auto auto 2px;
   display: flex;
@@ -225,12 +181,9 @@ html.has-hero-shader .jc-shadow {
   overflow: hidden;
   border-radius: 3px;
   z-index: 8;
-  transform: translateZ(14px);
-  will-change: transform;
   box-shadow: inset 6px 8px 18px rgba(32, 20, 10, 0.14);
 }
 
-/* Dramatic lower portrait shadow vignette + recessed bottom rim matching reference */
 .jc-photo::after {
   content: '';
   position: absolute;
@@ -257,7 +210,6 @@ html.has-hero-shader .jc-shadow {
   transform: scale(1.06);
   transform-origin: center bottom;
   mix-blend-mode: multiply;
-  /* Warmer filmic grade + cast drop shadow behind the subject onto the card paper */
   filter: contrast(1.1) saturate(0.94) sepia(0.08) drop-shadow(-8px 12px 14px rgba(24, 15, 8, 0.34));
 }
 
@@ -269,7 +221,6 @@ html.has-hero-shader .jc-shadow {
   align-items: center;
   gap: 8px;
   padding: 5px 26px 2px 4px;
-  transform: translateZ(20px);
 }
 
 .jc-nameplate {
@@ -324,13 +275,13 @@ html.has-hero-shader .jc-shadow {
   .joker-card {
     height: clamp(275px, 43dvh, 390px);
     width: auto;
-    transform: rotateZ(4deg);
+    transform: rotate(4deg);
   }
 }
 
 @media (max-width: 560px) {
   .joker-card {
     height: clamp(255px, 41dvh, 330px);
-    transform: rotateZ(3.2deg);
+    transform: rotate(3.2deg);
   }
 }

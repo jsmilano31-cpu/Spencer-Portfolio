@@ -260,7 +260,7 @@
             </div>
           </div>
 
-          <!-- Center-Right: Interactive 3D Aged Joker Playing Card -->
+          <!-- Center-Right: Static Vintage SPENCER / MILANO Playing Card -->
           <div class="hero-card-stage" id="joker-card-scene">
             <article class="joker-card" id="joker-card" aria-label="John Spencer R. Milano — Creative Developer Playing Card">
               <span class="jc-shadow" id="joker-card-shadow" aria-hidden="true"></span>
@@ -269,26 +269,28 @@
                 <div class="jc-frame">
                   <div class="jc-corner jc-corner-tl" aria-hidden="true">
                     <div class="joker-stack">
-                      <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
+                      <span>S</span><span>P</span><span>E</span><span>N</span><span>C</span><span>E</span><span>R</span>
                     </div>
-                    <svg class="joker-star" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <svg class="joker-star" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                       <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
                     </svg>
                   </div>
 
                   <div class="joker-star-tr" aria-hidden="true">
-                    <svg class="joker-star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <svg class="joker-star" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                       <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
                     </svg>
                   </div>
 
-                  <svg class="jc-signature" id="joker-signature" viewBox="0 0 200 115" fill="none" aria-label="JM Signature">
-                    <path d="M18 37 C46 25, 96 15, 118 14" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
-                    <path d="M72 22 C61 48, 48 76, 30 93 C19 102, 10 97, 17 84 C32 63, 66 44, 92 34" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M95 82 C104 58, 114 33, 121 22 C117 45, 112 63, 114 73 C124 57, 136 37, 146 26 C140 50, 135 70, 137 78 C147 67, 157 54, 167 51 C164 62, 163 72, 174 69 C181 67, 188 61, 194 57" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M10 89 C58 72, 118 64, 188 71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.78"/>
-                    <circle cx="177" cy="82" r="2.6" fill="currentColor"/>
-                  </svg>
+                  <picture>
+                    <source srcset="/assets/signature.webp" type="image/webp" />
+                    <img
+                      src="/assets/signature.png"
+                      alt="John Spencer Milano signature"
+                      class="jc-signature-img"
+                      loading="eager"
+                    />
+                  </picture>
 
                   <div class="jc-photo" id="joker-portrait-layer">
                     <picture>
@@ -299,15 +301,15 @@
 
                   <div class="jc-corner jc-corner-br" aria-hidden="true">
                     <div class="joker-stack">
-                      <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
+                      <span>M</span><span>I</span><span>L</span><span>A</span><span>N</span><span>O</span>
                     </div>
-                    <svg class="joker-star" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                    <svg class="joker-star" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                       <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
                     </svg>
                   </div>
 
                   <footer class="jc-footer">
-                    <svg class="joker-star joker-star-bl" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <svg class="joker-star joker-star-bl" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
                       <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
                     </svg>
                     <div class="jc-nameplate">
@@ -321,10 +323,9 @@
                   </footer>
                 </div>
 
-                <!-- Card-Face WebGL Paper-Relief Lighting + Wear + Shine -->
+                <!-- Static Card-Face WebGL Paper-Relief Lighting + Patina Wear -->
                 <canvas id="card-light-canvas" aria-hidden="true"></canvas>
                 <span class="jc-wear" aria-hidden="true"></span>
-                <span class="jc-shine" aria-hidden="true"></span>
               </div>
             </article>
           </div>
@@ -434,7 +435,7 @@
       </section>
 
       <!-- ===============================================================
-           PAGE 04 / PROJECTS — HORIZONTAL DECK (LIVE + CODE REPOS)
+           PAGE 04 / PROJECTS — EDITORIAL SPLIT STAGE + SELECTOR STRIP
            =============================================================== -->
       <section class="page" id="projects" data-label="PROJECTS">
         <div class="page-inner reveal">
@@ -445,7 +446,7 @@
               <span class="kicker-label">SELECTED WORKS</span>
             </div>
             <div class="section-header-rule" aria-hidden="true"></div>
-            <span class="section-meta">LIVE ON VERCEL · HOSTINGER · GITHUB PAGES + CODE REPOS</span>
+            <span class="section-meta">STATIC APP PREVIEWS · NICHE · HOW IT WORKS · LIVE LINKS</span>
           </div>
 
           <div class="projects-top-bar">
@@ -454,20 +455,25 @@
             <div class="projects-controls">
               <div class="project-filters" id="project-filters" role="tablist" aria-label="Filter projects">
                 <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ALL</button>
+                <button type="button" class="filter-btn" data-filter="live" role="tab" aria-selected="false">LIVE</button>
                 <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">WEB</button>
                 <button type="button" class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">MOBILE</button>
                 <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">SYSTEMS</button>
               </div>
 
-              <div class="deck-nav" aria-label="Scroll projects deck">
-                <button type="button" class="deck-arrow" id="deck-prev" aria-label="Previous projects">←</button>
+              <div class="deck-nav" aria-label="Step through projects">
+                <button type="button" class="deck-arrow" id="deck-prev" aria-label="Previous project">←</button>
                 <span class="deck-counter" id="deck-counter">01 / 10</span>
-                <button type="button" class="deck-arrow" id="deck-next" aria-label="Next projects">→</button>
+                <button type="button" class="deck-arrow" id="deck-next" aria-label="Next project">→</button>
               </div>
             </div>
           </div>
 
-          <div class="projects-deck" id="projects-deck" tabindex="0" aria-label="Projects horizontal deck"></div>
+          <!-- Split Stage: Large Static Screenshot Left + Niche & How It Works Right -->
+          <div class="project-stage" id="project-stage"></div>
+
+          <!-- Clickable Bottom Project Selector Strip -->
+          <div class="project-strip" id="project-strip" role="tablist" aria-label="Choose a project to showcase"></div>
         </div>
       </section>
 
@@ -623,7 +629,6 @@
   <script src="/js/paper-shader.js" defer></script>
   <script src="/js/pager.js" defer></script>
   <script src="/js/nav.js" defer></script>
-  <script src="/js/card3d.js" defer></script>
   <script src="/js/hero-light.js" defer></script>
   <script src="/js/main.js" defer></script>
 </body>

@@ -3,13 +3,13 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 10,
-      "includeFiles": "data/**"
+      "includeFiles": "public/data/**"
     }
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.py"
+      "destination": "/api/index"
     },
     {
       "source": "/cv",

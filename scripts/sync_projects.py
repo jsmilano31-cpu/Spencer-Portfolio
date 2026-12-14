@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "data" / "projects.config.json"
-PORTFOLIO_PATH = ROOT / "data" / "portfolio.json"
+PORTFOLIO_PATH = ROOT / "public" / "data" / "portfolio.json"
 SHOTS_DIR = ROOT / "public" / "assets" / "projects"
 EDGE_BIN = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 
@@ -102,7 +102,9 @@ def main() -> None:
             thumbnail = ""
             if live_url:
                 shot_path = SHOTS_DIR / f"{item['id']}.webp"
-                if capture_live_screenshot(live_url, shot_path, prof):
+                if shot_path.exists() and "--resnap" not in __import__("sys").argv:
+                    thumbnail = f"/assets/projects/{shot_path.name}"
+                elif capture_live_screenshot(live_url, shot_path, prof):
                     thumbnail = f"/assets/projects/{shot_path.name}"
 
             stack = item.get("stackOverride") or meta.get("languages", [])[:5]
@@ -114,12 +116,14 @@ def main() -> None:
                     "title": item["title"],
                     "category": item["category"],
                     "categoryLabel": item["categoryLabel"],
+                    "niche": item.get("niche", item["categoryLabel"]),
                     "host": item.get("host", "CODE"),
                     "featured": bool(item.get("featured", False)),
                     "privateRepo": is_private,
                     "year": year,
                     "tagline": item["tagline"],
                     "summary": item["summary"],
+                    "howItWorks": item.get("howItWorks", []),
                     "impact": item.get("impact", ""),
                     "role": item.get("role", "Developer"),
                     "stack": stack,
