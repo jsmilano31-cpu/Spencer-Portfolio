@@ -163,7 +163,7 @@
         </div>
 
         <div class="menu-meta-links" id="menu-meta-links">
-          <a href="mailto:johnspencer.milano@example.com" id="menu-email">johnspencer.milano@example.com</a>
+          <a href="mailto:jsmilano31@gmail.com" id="menu-email">jsmilano31@gmail.com</a>
         </div>
       </div>
     </div>
@@ -507,7 +507,7 @@
       </section>
 
       <!-- ===============================================================
-           PAGE 06 / CONTACT (+ INLINE COLOPHON)
+           PAGE 06 / CONTACT — EDITORIAL CALLING CARD + BRAND-LOGO GRID
            =============================================================== -->
       <section class="page" id="contact" data-label="CONTACT">
         <div class="page-inner reveal">
@@ -515,7 +515,7 @@
             <div class="section-kicker">
               <span class="kicker-slash">/</span>
               <span class="kicker-num">06</span>
-              <span class="kicker-label">GET IN TOUCH</span>
+              <span class="kicker-label">CONTACT &amp; CHANNELS</span>
             </div>
             <div class="section-header-rule" aria-hidden="true"></div>
             <span class="availability-pill paper-sheet" id="contact-availability">
@@ -524,62 +524,69 @@
             </span>
           </div>
 
-          <div class="contact-grid">
-            <div class="contact-info">
-              <h2 class="section-title">LET'S BUILD SOMETHING <span class="text-accent">WORTH REMEMBERING.</span></h2>
+          <div class="contact-spread">
+            <!-- Left: Editorial Headline + Direct Email Calling Card -->
+            <div class="contact-lead-col">
+              <h2 class="contact-display-title">
+                <span class="headline-line ink-fill">LET'S WORK</span>
+                <span class="headline-line ink-fill-accent">TOGETHER.</span>
+              </h2>
               <p class="contact-desc">
-                Have a software role, freelance build, or creative technical challenge in mind? Send a message directly through the live Python FastAPI endpoint.
+                Open to software engineering roles, full-stack builds, and creative web collaborations. Reach out directly by email or connect on any platform.
               </p>
 
-              <div class="direct-email-card paper-sheet">
-                <span class="direct-label">DIRECT EMAIL</span>
-                <div class="direct-email-row">
-                  <a href="mailto:johnspencer.milano@example.com" class="direct-email-link" id="contact-email-link">
-                    johnspencer.milano@example.com
-                  </a>
-                  <button type="button" class="btn-copy" id="copy-email-btn">COPY</button>
+              <article class="email-calling-card">
+                <div class="calling-card-top">
+                  <span class="calling-icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+                      <path d="m3.5 6 8.5 6.5L20.5 6"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="calling-kicker">DIRECT EMAIL</span>
+                    <span class="calling-loc">PHILIPPINES · GMT+8</span>
+                  </div>
                 </div>
-              </div>
 
-              <div class="social-links-list" id="contact-socials"></div>
+                <a href="mailto:jsmilano31@gmail.com" class="calling-email-address" id="contact-email-link">
+                  jsmilano31@gmail.com
+                </a>
+
+                <div class="calling-actions">
+                  <a href="mailto:jsmilano31@gmail.com" class="calling-btn-primary" id="email-mailto-btn">
+                    <span>EMAIL ME</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jsmilano31@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="calling-btn-secondary"
+                    id="email-gmail-btn"
+                  >
+                    <span>OPEN IN GMAIL</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="calling-btn-copy" id="copy-email-btn">COPY</button>
+                </div>
+
+                <img
+                  src="/assets/signature.webp"
+                  alt=""
+                  aria-hidden="true"
+                  class="calling-signature-mark"
+                  loading="lazy"
+                />
+              </article>
             </div>
 
-            <form class="contact-form paper-sheet" id="contact-form" novalidate>
-              <div class="form-row-2">
-                <label class="field">
-                  <span class="field-label">01 / YOUR NAME</span>
-                  <input type="text" name="name" required minlength="2" placeholder="Jane Doe" autocomplete="name" />
-                </label>
-                <label class="field">
-                  <span class="field-label">02 / EMAIL ADDRESS</span>
-                  <input type="email" name="email" required placeholder="jane@company.com" autocomplete="email" />
-                </label>
-              </div>
-
-              <label class="field">
-                <span class="field-label">03 / SUBJECT</span>
-                <input type="text" name="subject" placeholder="Developer Role / Project Collaboration" />
-              </label>
-
-              <label class="field">
-                <span class="field-label">04 / MESSAGE</span>
-                <textarea name="message" rows="3" required minlength="10" placeholder="Tell me about the project, timeline, or opportunity..."></textarea>
-              </label>
-
-              <div class="form-footer">
-                <button type="submit" class="btn-primary" id="contact-submit-btn">
-                  <span>SEND MESSAGE</span>
-                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 10h12M11 5l5 5-5 5"/>
-                  </svg>
-                </button>
-                <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
-              </div>
-            </form>
+            <!-- Right: 2x2 Brand-Logo Social Grid -->
+            <div class="social-logo-grid" id="contact-socials" aria-label="Direct contact and social links"></div>
           </div>
 
           <footer class="contact-colophon">
-            <span>JM. / <span id="footer-year">2026</span> · HTML, CSS, JS, WEBGL &amp; PYTHON FASTAPI</span>
+            <span>JM. / <span id="footer-year">2026</span> · JOHN SPENCER R. MILANO</span>
             <div class="contact-colophon-links">
               <a href="/cv">WEB CV</a>
               <a href="/api/resume.pdf" download>PDF RESUME</a>

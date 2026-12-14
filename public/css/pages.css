@@ -467,7 +467,7 @@ html.is-free-scroll .page {
 }
 
 /* ==========================================================================
-   PAGE 06 — CONTACT & INLINE EDITORIAL COLOPHON
+   PAGE 06 — EDITORIAL CALLING CARD & BRAND-LOGO SOCIAL GRID
    ========================================================================== */
 .availability-pill {
   display: inline-flex;
@@ -488,176 +488,288 @@ html.is-free-scroll .page {
   box-shadow: 0 0 0 3px rgba(35, 134, 54, 0.22);
 }
 
-.contact-grid {
+.contact-spread {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(20px, 3.6vw, 52px);
-  align-items: start;
+  align-items: stretch;
+}
+
+.contact-lead-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 2dvh, 20px);
+}
+
+.contact-display-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, min(4.2vw, 7.2dvh), 4.1rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
 .contact-desc {
   color: var(--ink-muted);
-  margin: 0 0 clamp(12px, 1.8dvh, 18px);
-  font-size: 0.9rem;
+  margin: 0;
+  font-size: clamp(0.86rem, 1vw, 0.95rem);
+  max-width: 470px;
+  line-height: 1.5;
+  border-left: 2.5px solid var(--accent);
+  padding-left: 14px;
 }
 
-.direct-email-card {
-  padding: 14px 16px;
-  border-radius: 8px;
-  margin-bottom: 14px;
+/* Dark Obsidian Calling Card Focal Point */
+.email-calling-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  padding: clamp(18px, 2.6dvh, 28px) clamp(20px, 2.4vw, 30px);
+  background:
+    radial-gradient(circle at 90% 15%, rgba(154, 28, 22, 0.36) 0%, transparent 56%),
+    linear-gradient(155deg, #171514 0%, #0e0d0c 100%);
+  color: #f4efe6;
+  border: 1px solid rgba(255, 250, 240, 0.14);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.8dvh, 18px);
 }
 
-.direct-label {
+[data-theme='dark'] .email-calling-card {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(200, 43, 34, 0.32) 0%, transparent 58%),
+    linear-gradient(155deg, #211e1c 0%, #141211 100%);
+  border-color: rgba(244, 239, 230, 0.2);
+}
+
+.calling-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calling-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px -4px rgba(154, 28, 22, 0.55);
+}
+
+.calling-kicker {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #e2645a;
+}
+
+.calling-loc {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: rgba(244, 239, 230, 0.56);
+  margin-top: 2px;
+}
+
+.calling-email-address {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-sans);
+  font-size: clamp(1.12rem, min(1.8vw, 2.8dvh), 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #faf6ef;
+  word-break: break-all;
+  transition: color 0.2s ease;
+}
+
+.calling-email-address:hover {
+  color: #f39a94;
+}
+
+.calling-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calling-btn-primary,
+.calling-btn-secondary,
+.calling-btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  transition: transform 0.2s var(--ease-editorial), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.calling-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+.calling-btn-primary:hover {
+  background: #b8241b;
+  border-color: #b8241b;
+  transform: translateY(-1px);
+}
+
+.calling-btn-secondary {
+  background: rgba(255, 250, 240, 0.08);
+  color: #f4efe6;
+  border: 1px solid rgba(255, 250, 240, 0.22);
+}
+
+.calling-btn-secondary:hover {
+  background: #f4efe6;
+  color: #121212;
+  border-color: #f4efe6;
+  transform: translateY(-1px);
+}
+
+.calling-btn-copy {
+  background: transparent;
+  color: rgba(244, 239, 230, 0.8);
+  border: 1px solid rgba(255, 250, 240, 0.22);
+}
+
+.calling-btn-copy:hover {
+  border-color: #f4efe6;
+  color: #fff;
+}
+
+.calling-signature-mark {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  width: clamp(92px, 10vw, 134px);
+  height: auto;
+  filter: invert(1);
+  opacity: 0.14;
+  pointer-events: none;
+  transform: rotate(-6deg);
+}
+
+/* 2x2 Tactile Brand-Logo Social Grid */
+.social-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.8dvh, 18px);
+}
+
+.social-tile {
+  border-radius: 10px;
+  padding: clamp(16px, 2.2dvh, 24px) clamp(16px, 1.8vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(14px, 2.2dvh, 24px);
+  position: relative;
+  transition: transform 0.26s var(--ease-editorial), border-color 0.24s ease, box-shadow 0.26s ease;
+}
+
+.social-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.social-tile-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.social-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.24s var(--ease-editorial);
+}
+
+.social-tile:hover .social-icon-badge {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.social-tile-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.social-tile-arrow {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  transition: transform 0.22s var(--ease-editorial), color 0.2s ease;
+}
+
+.social-tile:hover .social-tile-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+.social-tile-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 4px;
 }
 
-.direct-email-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+.social-tile-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.3vw, 1.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink-strong);
+  margin-bottom: 4px;
 }
 
-.direct-email-link {
-  font-size: 0.94rem;
-  font-weight: 700;
-  word-break: break-all;
-}
-
-.btn-copy {
+.social-tile-handle {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  padding: 5px 10px;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  transition: all 0.2s ease;
-}
-
-.btn-copy:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.social-links-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.social-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  border-radius: 6px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.social-row:hover {
-  border-color: var(--accent);
-  transform: translateX(4px);
-}
-
-.social-row-label {
-  font-weight: 600;
-  font-size: 0.86rem;
-}
-
-.social-row-handle {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--ink-muted);
-}
-
-.contact-form {
-  border-radius: 8px;
-  padding: clamp(16px, 2.2dvh, 26px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(10px, 1.5dvh, 14px);
-}
-
-.form-row-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.field-label {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--ink-muted);
-}
-
-.field input,
-.field textarea {
-  width: 100%;
-  padding: 9px 12px;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  color: var(--ink);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.field textarea {
-  resize: vertical;
-  max-height: 120px;
-}
-
-.field input:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-.form-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.form-status {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.form-status.is-success {
-  color: #1f7a38;
-}
-
-[data-theme='dark'] .form-status.is-success {
-  color: #56d364;
-}
-
-.form-status.is-error {
-  color: var(--accent);
+  word-break: break-word;
 }
 
 /* Inline Editorial Footer Strip inside Page 06 */
 .contact-colophon {
-  margin-top: clamp(12px, 2dvh, 22px);
+  margin-top: clamp(14px, 2.2dvh, 24px);
   padding-top: 12px;
   border-top: 1px solid var(--rule);
   display: flex;
@@ -686,7 +798,7 @@ html.is-free-scroll .page {
   .about-grid,
   .exp-grid,
   .skills-layout,
-  .contact-grid {
+  .contact-spread {
     grid-template-columns: 1fr;
     gap: 16px;
   }
@@ -721,6 +833,10 @@ html.is-free-scroll .page {
     margin-bottom: 10px;
   }
 
+  .contact-display-title {
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+
   .about-body,
   .principles-list li:nth-child(3) {
     display: none;
@@ -740,12 +856,21 @@ html.is-free-scroll .page {
     padding: 2px 5px;
   }
 
-  .form-row-2 {
-    grid-template-columns: 1fr;
+  .social-logo-grid {
     gap: 8px;
   }
 
-  .social-links-list {
+  .social-tile {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .social-icon-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .social-tile-sub {
     display: none;
   }
 

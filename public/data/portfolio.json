@@ -15,24 +15,37 @@
     "heroBio": "I'm John Spencer, an IT developer exploring the intersection of technology, design, and problem-solving.",
     "location": "Philippines",
     "availability": "Available for Full-Time & Freelance Roles",
-    "email": "johnspencer.milano@example.com",
+    "email": "jsmilano31@gmail.com",
     "phone": "+63 912 345 6789",
-    "website": "https://jm-portfolio.vercel.app",
+    "website": "https://spencer-portfolio-pink.vercel.app",
     "socials": [
       {
+        "icon": "email",
+        "label": "Email / Gmail",
+        "sublabel": "Direct Inbox",
+        "handle": "jsmilano31@gmail.com",
+        "url": "mailto:jsmilano31@gmail.com"
+      },
+      {
+        "icon": "github",
         "label": "GitHub",
+        "sublabel": "Code & Projects",
         "handle": "@jsmilano31-cpu",
         "url": "https://github.com/jsmilano31-cpu"
       },
       {
+        "icon": "linkedin",
         "label": "LinkedIn",
+        "sublabel": "Professional Network",
         "handle": "in/john-spencer-milano",
         "url": "https://linkedin.com/"
       },
       {
-        "label": "X / Twitter",
-        "handle": "@jm_builds",
-        "url": "https://x.com/"
+        "icon": "facebook",
+        "label": "Facebook / Messenger",
+        "sublabel": "Direct Chat",
+        "handle": "John Spencer Milano",
+        "url": "https://facebook.com/"
       }
     ]
   },
