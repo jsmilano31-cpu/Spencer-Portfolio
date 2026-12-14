@@ -27,6 +27,11 @@
       }
     })();
   </script>
+  <!-- Vercel Web Analytics (Official Plain HTML integration) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <!-- L0: Procedural WebGL Paper, Vignette, Cursor Light & Film Grain -->
@@ -633,10 +638,13 @@
     </div>
   </div>
 
-  <script src="/js/paper-shader.js" defer></script>
-  <script src="/js/pager.js" defer></script>
-  <script src="/js/nav.js" defer></script>
-  <script src="/js/hero-light.js" defer></script>
-  <script src="/js/main.js" defer></script>
+  <!-- MVC Frontend Scripts: Models -> Views -> Controllers -->
+  <script src="/js/models/portfolio-model.js" defer></script>
+  <script src="/js/views/paper-shader.js" defer></script>
+  <script src="/js/views/hero-light.js" defer></script>
+  <script src="/js/views/portfolio-view.js" defer></script>
+  <script src="/js/controllers/pager-controller.js" defer></script>
+  <script src="/js/controllers/nav-controller.js" defer></script>
+  <script src="/js/controllers/portfolio-controller.js" defer></script>
 </body>
 </html>

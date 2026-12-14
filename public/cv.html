@@ -21,6 +21,11 @@
       }
     })();
   </script>
+  <!-- Vercel Web Analytics (Official Plain HTML integration) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="cv-page">
   <canvas id="paper-canvas" class="no-print" aria-hidden="true"></canvas>
@@ -108,7 +113,10 @@
     </article>
   </main>
 
-  <script src="/js/paper-shader.js" defer></script>
-  <script src="/js/cv.js" defer></script>
+  <!-- MVC Frontend Scripts -->
+  <script src="/js/models/portfolio-model.js" defer></script>
+  <script src="/js/views/paper-shader.js" defer></script>
+  <script src="/js/views/cv-view.js" defer></script>
+  <script src="/js/controllers/cv-controller.js" defer></script>
 </body>
 </html>

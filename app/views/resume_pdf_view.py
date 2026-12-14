@@ -1,7 +1,7 @@
-"""ATS-friendly editorial PDF resume generator powered by ReportLab.
+"""ATS-friendly editorial PDF Resume View powered by ReportLab.
 
-Generates the PDF entirely in memory (BytesIO) from `data/portfolio.json`
-so it runs cleanly on Vercel's read-only Python serverless filesystem.
+Renders the PDF entirely in memory (BytesIO) from portfolio model data so it
+runs cleanly on Vercel's read-only Python serverless filesystem.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from io import BytesIO
 from typing import Any
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
@@ -38,9 +38,12 @@ def _esc(text: str) -> str:
     )
 
 
-def generate_resume_pdf(data: dict[str, Any]) -> bytes:
-    """Build a crisp, ATS-readable PDF resume from portfolio JSON."""
+def render_resume_pdf(data: dict[str, Any]) -> bytes:
+    """Build a crisp, ATS-readable PDF resume from portfolio model data."""
     buf = BytesIO()
+    identity = data.get("identity", {})
+    about = data.get("about", {})
+
     doc = SimpleDocTemplate(
         buf,
         pagesize=letter,
@@ -48,13 +51,12 @@ def generate_resume_pdf(data: dict[str, Any]) -> bytes:
         rightMargin=0.62 * inch,
         topMargin=0.55 * inch,
         bottomMargin=0.52 * inch,
-        title=f"{data['identity']['fullName']} — Resume / CV",
-        author=data["identity"]["fullName"],
-        subject=f"{data['identity']['role']} Curriculum Vitae",
+        title=f"{identity.get('fullName', 'Developer')} — Resume / CV",
+        author=identity.get("fullName", "Developer"),
+        subject=f"{identity.get('role', 'Developer')} Curriculum Vitae",
     )
 
     base = getSampleStyleSheet()
-
     styles = {
         "name": ParagraphStyle(
             "Name",
@@ -149,11 +151,8 @@ def generate_resume_pdf(data: dict[str, Any]) -> bytes:
         ),
     }
 
-    identity = data.get("identity", {})
-    about = data.get("about", {})
     story: list[Any] = []
 
-    # Header Block
     story.append(Paragraph(_esc(identity.get("fullName", "").upper()), styles["name"]))
     story.append(
         Paragraph(
@@ -163,16 +162,17 @@ def generate_resume_pdf(data: dict[str, Any]) -> bytes:
     )
 
     socials_text = "  |  ".join(
-        f"{s['label']}: {s['handle']}" for s in identity.get("socials", [])[:2]
-    )
+        f"{s['label']}: {s['handle']}"
+        for s in identity.get("socials", [])
+        if str(s.get("icon", "")).lower() != "email"
+    )[:110]
     contact_parts = [
         identity.get("email", ""),
         identity.get("phone", ""),
         identity.get("website", "").replace("https://", ""),
         socials_text,
     ]
-    contact_line = "  •  ".join(p for p in contact_parts if p)
-    story.append(Paragraph(_esc(contact_line), styles["contact"]))
+    story.append(Paragraph(_esc("  •  ".join(p for p in contact_parts if p)), styles["contact"]))
     story.append(Spacer(1, 6))
     story.append(HRFlowable(width="100%", thickness=1.5, color=INK, spaceAfter=2))
     story.append(HRFlowable(width="24%", thickness=2.0, color=CRIMSON, hAlign="LEFT", spaceAfter=6))
@@ -207,24 +207,18 @@ def generate_resume_pdf(data: dict[str, Any]) -> bytes:
     add_section_heading("02 / Technical Skills")
     for group in data.get("skills", []):
         items_str = ", ".join(group.get("items", []))
-        story.append(
-            Paragraph(
-                f"<b>{_esc(group.get('group', ''))}:</b> {_esc(items_str)}",
-                styles["skill_row"],
-            )
-        )
+        story.append(Paragraph(f"<b>{_esc(group.get('group', ''))}:</b> {_esc(items_str)}", styles["skill_row"]))
 
     # 03 EXPERIENCE
     add_section_heading("03 / Experience")
     for exp in data.get("experience", []):
         add_split_row(exp.get("role", ""), exp.get("period", ""))
-        sub = f"{exp.get('organization', '')} — {exp.get('location', '')}"
-        story.append(Paragraph(_esc(sub), styles["item_sub"]))
+        story.append(Paragraph(_esc(f"{exp.get('organization', '')} — {exp.get('location', '')}"), styles["item_sub"]))
         for bullet in exp.get("bullets", []):
             story.append(Paragraph(f"▪  {_esc(bullet)}", styles["bullet"]))
         story.append(Spacer(1, 4))
 
-    # 04 SELECTED PROJECTS (Top 3 featured live projects)
+    # 04 SELECTED PROJECTS
     add_section_heading("04 / Selected Projects")
     featured_projects = [p for p in data.get("projects", []) if p.get("featured")] or data.get("projects", [])
     for proj in featured_projects[:3]:

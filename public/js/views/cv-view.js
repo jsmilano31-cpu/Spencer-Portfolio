@@ -1,6 +1,6 @@
 /**
- * Interactive Web CV Renderer (`/cv`)
- * Fetches the single source of truth from `/api/portfolio`.
+ * Frontend View (`CVView`)
+ * Pure DOM rendering for the dedicated `/cv` printable sheet.
  */
 (function () {
   function esc(str) {
@@ -11,39 +11,20 @@
       .replace(/"/g, '&quot;');
   }
 
-  const themeBtn = document.getElementById('cv-theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = current === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('jm-theme', next);
-    });
-  }
-
-  const printBtn = document.getElementById('cv-print-btn');
-  if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
-  }
-
-  async function initCV() {
-    try {
-      let res = await fetch('/data/portfolio.json');
-      if (!res.ok) res = await fetch('/api/portfolio');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const id = data.identity || {};
-
+  window.CVView = {
+    render(data) {
+      const id = data?.identity || {};
       document.title = `CV — ${id.fullName || 'Developer'}`;
       document.getElementById('cv-name').textContent = (id.fullName || '').toUpperCase();
       document.getElementById('cv-role').textContent = `${(id.role || '').toUpperCase()} · ${id.location || ''}`;
 
-      const contactMeta = document.getElementById('cv-contact-meta');
       const socialLinks = (id.socials || [])
+        .filter((s) => String(s.icon || '').toLowerCase() !== 'email')
         .slice(0, 2)
         .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}: ${esc(s.handle)}</a>`)
         .join('');
-      contactMeta.innerHTML = `
+
+      document.getElementById('cv-contact-meta').innerHTML = `
         <a href="mailto:${esc(id.email)}">${esc(id.email)}</a>
         <span>${esc(id.phone)}</span>
         ${socialLinks}
@@ -71,16 +52,15 @@
               <span class="cv-entry-period">${esc(exp.period)}</span>
             </div>
             <p class="cv-entry-sub">${esc(exp.organization)} — ${esc(exp.location)}</p>
-            <ul class="cv-bullets">
-              ${(exp.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('')}
-            </ul>
+            <ul class="cv-bullets">${(exp.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
           </div>
         `
         )
         .join('');
 
-      const cvProjects = (data.projects || []).filter((p) => p.featured).slice(0, 5);
-      document.getElementById('cv-projects').innerHTML = (cvProjects.length ? cvProjects : (data.projects || []).slice(0, 4))
+      const featured = (data.projects || []).filter((p) => p.featured).slice(0, 5);
+      const list = featured.length ? featured : (data.projects || []).slice(0, 4);
+      document.getElementById('cv-projects').innerHTML = list
         .map(
           (p) => `
           <div class="cv-entry">
@@ -126,10 +106,6 @@
         `
         )
         .join('');
-    } catch (err) {
-      console.error('Failed to render CV:', err);
-    }
-  }
-
-  initCV();
+    },
+  };
 })();

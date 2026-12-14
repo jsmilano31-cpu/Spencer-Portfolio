@@ -1,9 +1,10 @@
-"""Vercel serverless route: GET /api/resume & /api/resume.pdf"""
+"""Vercel serverless route shim: GET /api/resume & /api/resume.pdf"""
 from fastapi import FastAPI, Query
-from api.index import get_resume_pdf
+from app.controllers import portfolio_controller
 
 app = FastAPI()
 
+
 @app.get("/{rest:path}")
 async def handler(rest: str = "", inline: bool = Query(default=False)):
-    return await get_resume_pdf(inline=inline)
+    return portfolio_controller.get_resume_pdf(inline=inline)

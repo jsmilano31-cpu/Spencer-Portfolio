@@ -3,7 +3,7 @@
   "functions": {
     "api/*.py": {
       "maxDuration": 10,
-      "includeFiles": "public/data/**"
+      "includeFiles": "{app/**,public/data/**}"
     }
   },
   "rewrites": [

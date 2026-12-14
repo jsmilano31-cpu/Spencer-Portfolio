@@ -1,9 +1,10 @@
-"""Vercel serverless route: GET /api/health"""
+"""Vercel serverless route shim: GET /api/health"""
 from fastapi import FastAPI
-from api.index import health_check
+from app.controllers import portfolio_controller
 
 app = FastAPI()
 
+
 @app.get("/{rest:path}")
 async def handler(rest: str = ""):
-    return await health_check()
+    return portfolio_controller.get_health()
