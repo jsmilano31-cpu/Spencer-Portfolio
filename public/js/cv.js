@@ -78,18 +78,19 @@
         )
         .join('');
 
-      document.getElementById('cv-projects').innerHTML = (data.projects || [])
+      const cvProjects = (data.projects || []).filter((p) => p.featured).slice(0, 5);
+      document.getElementById('cv-projects').innerHTML = (cvProjects.length ? cvProjects : (data.projects || []).slice(0, 4))
         .map(
           (p) => `
           <div class="cv-entry">
             <div class="cv-entry-head">
-              <h3 class="cv-entry-title">${esc(p.title)}</h3>
-              <span class="cv-entry-period">${esc(p.year)} · ${esc(p.categoryLabel)}</span>
+              <h3 class="cv-entry-title">${esc(p.title)}${p.liveUrl ? ` — <a href="${esc(p.liveUrl)}" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--accent);font-weight:500;">${esc(p.liveUrl.replace(/^https?:\/\//, ''))} ↗</a>` : ''}</h3>
+              <span class="cv-entry-period">${esc(p.year)} · ${esc(p.host || p.categoryLabel)}</span>
             </div>
             <p class="cv-entry-sub">${esc(p.tagline)} — Stack: ${esc((p.stack || []).join(', '))}</p>
             <ul class="cv-bullets">
               <li>${esc(p.summary)}</li>
-              <li><strong>Impact:</strong> ${esc(p.impact)}</li>
+              ${p.impact ? `<li><strong>Impact:</strong> ${esc(p.impact)}</li>` : ''}
             </ul>
           </div>
         `

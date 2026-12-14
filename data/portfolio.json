@@ -21,8 +21,8 @@
     "socials": [
       {
         "label": "GitHub",
-        "handle": "@johnspencer-dev",
-        "url": "https://github.com/"
+        "handle": "@jsmilano31-cpu",
+        "url": "https://github.com/jsmilano31-cpu"
       },
       {
         "label": "LinkedIn",
@@ -78,106 +78,342 @@
   },
   "projects": [
     {
-      "id": "kinetix-ops",
+      "id": "campustrack",
       "index": "01",
-      "title": "Kinetix Ops Platform",
-      "category": "full-stack",
-      "categoryLabel": "FULL-STACK",
+      "title": "CampusTrack — RFID Attendance",
+      "category": "systems",
+      "categoryLabel": "SYSTEMS",
+      "host": "HOSTINGER",
+      "featured": true,
+      "privateRepo": false,
       "year": "2026",
-      "tagline": "Real-time IT operations & incident telemetry dashboard",
-      "summary": "A unified operations workspace built with FastAPI, WebSockets, and a vanilla JavaScript canvas telemetry engine for tracking service uptime, error budgets, and automated alert routing.",
-      "impact": "Cut incident triage latency by 42% across 18 monitored microservices.",
-      "role": "Lead Full-Stack Developer",
-      "stack": ["Python", "FastAPI", "JavaScript", "PostgreSQL", "Docker"],
-      "highlights": [
-        "Engineered async Python event ingestion handling 1,200+ webhook alerts/min with zero dropped payloads.",
-        "Built a zero-dependency frontend rendering live service topology maps at 60 FPS.",
-        "Implemented automated SLA summary reports exported directly to PDF."
+      "tagline": "Full-stack campus RFID attendance web platform & Kotlin Android companion",
+      "summary": "Production campus attendance ecosystem combining a PHP/JavaScript web portal hosted on Hostinger with a native Kotlin Android client, Python utilities, and Firebase usage analytics.",
+      "impact": "Live in production on Hostinger powering real-time student & staff attendance workflows.",
+      "role": "Full-Stack & Mobile Developer",
+      "stack": [
+        "PHP",
+        "JavaScript",
+        "Python",
+        "Kotlin",
+        "Firebase",
+        "Hostinger"
       ],
-      "liveUrl": "https://example.com/kinetix-ops",
-      "repoUrl": "https://github.com/"
+      "highlights": [
+        "Built the web portal (Rfid) deployed live on Hostinger at jsmkj.space with authenticated role-based dashboards.",
+        "Engineered the native Kotlin Android app (rfidmobile) with privacy-controlled Firebase Analytics.",
+        "Integrated RFID scanning pipelines, reporting exports, and multi-device synchronization."
+      ],
+      "liveUrl": "https://jsmkj.space",
+      "repoUrl": "https://github.com/jsmilano31-cpu/Rfid",
+      "thumbnail": "/assets/projects/campustrack.webp"
     },
     {
-      "id": "folio-studio",
+      "id": "courtyard-house",
       "index": "02",
-      "title": "Monolith Type & Editorial Engine",
-      "category": "experiences",
-      "categoryLabel": "EXPERIENCES",
+      "title": "Courtyard House",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "VERCEL",
+      "featured": true,
+      "privateRepo": false,
       "year": "2026",
-      "tagline": "Interactive Swiss-grid publishing toolkit for creative developers",
-      "summary": "An editorial web publishing system pairing brutalist print typography with hardware-accelerated 3D card physics, adaptive paper-grain shaders, and instant static-to-PDF layout syncing.",
-      "impact": "Achieved 100/100 Lighthouse Performance & Accessibility scores.",
-      "role": "Creative Technologist & UI Engineer",
-      "stack": ["HTML5", "CSS3", "JavaScript", "SVG Filters", "Vercel"],
-      "highlights": [
-        "Designed an accessible light/dark editorial token architecture with persistent theme preferences.",
-        "Crafted smooth requestAnimationFrame 3D perspective physics with prefers-reduced-motion fallback.",
-        "Zero external frontend framework overhead—under 25KB gzipped JS + CSS."
+      "tagline": "Cinematic architectural presentation with interactive plans & 3D massing study",
+      "summary": "An eight-chapter architectural web experience blending scroll-controlled film sequences, design narratives, interactive floor plans, interior galleries, and a 3D massing study.",
+      "impact": "Delivers film-grade spatial storytelling in a fast, responsive Next.js build.",
+      "role": "Creative & Frontend Developer",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "CSS",
+        "3D Massing",
+        "Vercel"
       ],
-      "liveUrl": "https://example.com/monolith-editorial",
-      "repoUrl": "https://github.com/"
+      "highlights": [
+        "Structured eight narrative chapters uniting scroll-driven architectural motion with interactive plan views.",
+        "Built responsive exterior, interior, and material galleries optimized for crisp visual fidelity.",
+        "Deployed seamlessly on Vercel with clean TypeScript architecture."
+      ],
+      "liveUrl": "https://cinematic-architecture-showcase.vercel.app",
+      "repoUrl": "https://github.com/jsmilano31-cpu/cinematic-architecture-showcase",
+      "thumbnail": "/assets/projects/courtyard-house.webp"
     },
     {
-      "id": "pulse-etl",
+      "id": "the-residence",
       "index": "03",
-      "title": "PulseDoc Automation Suite",
-      "category": "python",
-      "categoryLabel": "PYTHON",
-      "year": "2025",
-      "tagline": "Serverless Python document parser & ATS resume compiler",
-      "summary": "A Python serverless pipeline that ingests structured JSON/YAML schemas, validates content rules via Pydantic, and outputs print-ready, ATS-compliant PDF documents on demand.",
-      "impact": "Eliminated 6+ hours/week of manual document formatting for teams.",
-      "role": "Backend & Automation Engineer",
-      "stack": ["Python", "FastAPI", "ReportLab", "Pydantic", "Vercel Serverless"],
-      "highlights": [
-        "Generates sub-150ms in-memory PDFs without temporary disk I/O for serverless environments.",
-        "Includes strict schema validation and automated regression checks for typography overflow.",
-        "Supports dynamic branding presets while maintaining 100% machine-readable text extraction."
+      "title": "The Residence",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "VERCEL",
+      "featured": true,
+      "privateRepo": true,
+      "year": "2026",
+      "tagline": "Client architectural presentation featuring 48 renders & interactive floor plans",
+      "summary": "A bespoke static Next.js architectural showcase crafted for a client presentation, weaving 48 high-resolution renders and dual floor plans with GSAP motion choreography.",
+      "impact": "Zero-backend static export delivering instant navigation across 48 full-bleed architectural views.",
+      "role": "Frontend & Motion Engineer",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "GSAP",
+        "Vercel"
       ],
-      "liveUrl": "https://example.com/pulsedoc",
-      "repoUrl": "https://github.com/"
+      "highlights": [
+        "Choreographed smooth GSAP editorial reveals across 48 client-supplied renders and 2 floor plans.",
+        "Engineered as a static Next.js export with strict linting, typechecking, and automated export checks.",
+        "Source repository kept private to protect client deliverables."
+      ],
+      "liveUrl": "https://archi-beta-three.vercel.app",
+      "repoUrl": "",
+      "thumbnail": "/assets/projects/the-residence.webp"
     },
     {
-      "id": "verge-commerce",
+      "id": "katana-ink-steel",
       "index": "04",
-      "title": "Verge Minimal Storefront",
-      "category": "full-stack",
-      "categoryLabel": "FULL-STACK",
-      "year": "2025",
-      "tagline": "High-conversion headless storefront with custom checkout API",
-      "summary": "A tactile, magazine-inspired commerce storefront engineered for rapid page transitions, inventory synchronization via Python REST endpoints, and frictionless mobile checkout.",
-      "impact": "Improved mobile conversion speed by 38% and sub-second first contentful paint.",
-      "role": "Full-Stack Developer",
-      "stack": ["JavaScript", "CSS Grid", "Python", "REST API", "SQLite"],
-      "highlights": [
-        "Built real-time cart persistence, optimistic UI updates, and clean server-side validation.",
-        "Created an editorial lookbook grid responsive from 360px mobile to ultrawide monitors.",
-        "Integrated automated order receipt generation and inventory webhook alerts."
+      "title": "Katana — Ink & Steel",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "VERCEL",
+      "featured": true,
+      "privateRepo": false,
+      "year": "2026",
+      "tagline": "3D WebGL scroll-triggered cinematic blade showcase",
+      "summary": "A six-movement 3D interactive showcase powered by Vite, TypeScript, Three.js, and GSAP ScrollTrigger featuring a silver-turquoise light pulse, layered mist, and dynamic camera choreography.",
+      "impact": "Smooth 60 FPS scroll-coupled Three.js lighting and atmospheric mist in the browser.",
+      "role": "Creative Technologist",
+      "stack": [
+        "Vite",
+        "TypeScript",
+        "Three.js",
+        "GSAP",
+        "Vercel"
       ],
-      "liveUrl": "https://example.com/verge-store",
-      "repoUrl": "https://github.com/"
+      "highlights": [
+        "Choreographed six native-scroll movements: Presence, The draw, The edge, Stillness, Through the mist, and Your perspective.",
+        "Built reactive turquoise-silver lighting pulses and layered mist following the emerging 3D blade.",
+        "Optimized asset loading and responsive viewport framing on Vercel."
+      ],
+      "liveUrl": "https://katana-frames.vercel.app",
+      "repoUrl": "https://github.com/jsmilano31-cpu/Katana_frames",
+      "thumbnail": "/assets/projects/katana-ink-steel.webp"
+    },
+    {
+      "id": "book-of-life",
+      "index": "05",
+      "title": "The Book of Life",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "GITHUB PAGES",
+      "featured": true,
+      "privateRepo": false,
+      "year": "2026",
+      "tagline": "Interactive story-driven JavaScript web experience",
+      "summary": "A visual web experience built with vanilla JavaScript, HTML, and CSS designed to bring narrative chapters to life through tactile page transitions and custom styling.",
+      "impact": "Lightweight static showcase published directly on GitHub Pages.",
+      "role": "Frontend Developer",
+      "stack": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "GitHub Pages"
+      ],
+      "highlights": [
+        "Crafted custom interactive page flows with zero heavy framework dependencies.",
+        "Published cleanly via GitHub Pages for fast global static delivery."
+      ],
+      "liveUrl": "https://jsmilano31-cpu.github.io/Book-Of-Life/",
+      "repoUrl": "https://github.com/jsmilano31-cpu/Book-Of-Life",
+      "thumbnail": "/assets/projects/book-of-life.webp"
+    },
+    {
+      "id": "ipark",
+      "index": "06",
+      "title": "IPark System",
+      "category": "systems",
+      "categoryLabel": "SYSTEMS",
+      "host": "CODE",
+      "featured": false,
+      "privateRepo": false,
+      "year": "2026",
+      "tagline": "Full PHP & MySQLi parking slot reservation & admin management system",
+      "summary": "A complete parking management platform with user booking flows, live slot tracking, reservation queues, messaging, and an administrative control dashboard backed by MySQLi.",
+      "impact": "25 PHP modules cleanly migrated from PDO to MySQLi with zero syntax errors and full schema support.",
+      "role": "Backend & Full-Stack Developer",
+      "stack": [
+        "PHP",
+        "MySQLi",
+        "CSS3",
+        "Admin Dashboard"
+      ],
+      "highlights": [
+        "Migrated 25 PHP backend files cleanly to MySQLi with structured ipark_ database schemas.",
+        "Built complete admin dashboards covering slots, reservations, users, and support messages."
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/jsmilano31-cpu/xyipark",
+      "thumbnail": ""
+    },
+    {
+      "id": "citi-alerts-ph",
+      "index": "07",
+      "title": "Citi-Alerts PH",
+      "category": "mobile",
+      "categoryLabel": "MOBILE",
+      "host": "CODE",
+      "featured": false,
+      "privateRepo": false,
+      "year": "2026",
+      "tagline": "Civic incident & community alert Android application with PHP backend",
+      "summary": "A mobile-first civic alerting system built in Java and PHP enabling communities to broadcast, track, and respond to local safety incidents in real time.",
+      "impact": "Bridges native Android reporting with a lightweight PHP server backend.",
+      "role": "Mobile & Backend Developer",
+      "stack": [
+        "Java",
+        "Android",
+        "PHP",
+        "REST"
+      ],
+      "highlights": [
+        "Engineered native Java Android screens for rapid civic alert submission and feed updates.",
+        "Implemented PHP server endpoints for incident ingestion and dispatch."
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/jsmilano31-cpu/Citi-Alerts-PH",
+      "thumbnail": ""
+    },
+    {
+      "id": "aqua-alert",
+      "index": "08",
+      "title": "Aqua Alert",
+      "category": "mobile",
+      "categoryLabel": "MOBILE",
+      "host": "CODE",
+      "featured": false,
+      "privateRepo": false,
+      "year": "2026",
+      "tagline": "Kotlin Android water-safety & OpenStreetMap monitoring prototype",
+      "summary": "An Android Studio UI prototype written in Kotlin using XML layouts, Fragments, and interactive OpenStreetMap views via osmdroid for localized flood and water-level awareness.",
+      "impact": "Demonstrates clean Android Fragment navigation and native mapping integration.",
+      "role": "Android UI Developer",
+      "stack": [
+        "Kotlin",
+        "Android XML",
+        "Fragments",
+        "osmdroid"
+      ],
+      "highlights": [
+        "Integrated live interactive OpenStreetMap map views via osmdroid inside Kotlin Fragments.",
+        "Designed a clean authentication and alert-monitoring mobile interface."
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/jsmilano31-cpu/Aqua-Alert",
+      "thumbnail": ""
+    },
+    {
+      "id": "spider-cinema",
+      "index": "09",
+      "title": "Spider-Man Cinematic Site",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "CODE",
+      "featured": false,
+      "privateRepo": false,
+      "year": "2026",
+      "tagline": "Dependency-free scroll-driven movie UI concept with 8-stage suit breakdown",
+      "summary": "A pure HTML, CSS, and JavaScript cinematic movie concept featuring a full-screen animated hero, scroll-driven intro sequence, and a sticky 8-stage interactive suit breakdown.",
+      "impact": "Delivers rich scroll choreography with zero third-party JavaScript libraries.",
+      "role": "UI & Animation Developer",
+      "stack": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Scroll UI"
+      ],
+      "highlights": [
+        "Built an 8-stage sticky interactive suit breakdown powered purely by vanilla JS and CSS.",
+        "Collaborated in a trio web-animation build focused on crisp visual timing."
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/jsmilano31-cpu/Spider",
+      "thumbnail": ""
+    },
+    {
+      "id": "stark-hand-tracking",
+      "index": "10",
+      "title": "Stark Hand Tracking",
+      "category": "systems",
+      "categoryLabel": "SYSTEMS",
+      "host": "CODE",
+      "featured": false,
+      "privateRepo": false,
+      "year": "2026",
+      "tagline": "Real-time Python computer-vision hand-tracking experiment",
+      "summary": "A Python computer-vision prototype exploring real-time hand landmark tracking and gesture-driven spatial interactions inspired by HUD interfaces.",
+      "impact": "Explores low-latency gesture recognition pipelines in Python.",
+      "role": "Python Developer",
+      "stack": [
+        "Python",
+        "Computer Vision",
+        "Hand Tracking"
+      ],
+      "highlights": [
+        "Implemented real-time webcam hand-landmark detection and gesture tracking in Python.",
+        "Experimented with responsive visual feedback overlays driven by hand coordinates."
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/jsmilano31-cpu/Python-Stark-Project",
+      "thumbnail": ""
     }
   ],
   "skills": [
     {
       "index": "01",
       "group": "Core Languages",
-      "items": ["Python", "JavaScript (ES2024)", "HTML5", "CSS3", "SQL", "TypeScript"]
+      "items": [
+        "Python",
+        "JavaScript (ES2024)",
+        "HTML5",
+        "CSS3",
+        "SQL",
+        "TypeScript"
+      ]
     },
     {
       "index": "02",
       "group": "Frontend & Digital Craft",
-      "items": ["Responsive Grid & Layout", "CSS Custom Properties", "Interactive UI Motion", "SVG & Canvas Graphics", "Web Accessibility (WCAG)", "Design Systems"]
+      "items": [
+        "Responsive Grid & Layout",
+        "CSS Custom Properties",
+        "Interactive UI Motion",
+        "SVG & Canvas Graphics",
+        "Web Accessibility (WCAG)",
+        "Design Systems"
+      ]
     },
     {
       "index": "03",
       "group": "Backend & Python Systems",
-      "items": ["FastAPI", "REST API Architecture", "Pydantic Validation", "ReportLab PDF Generation", "Pillow Image Processing", "PostgreSQL / SQLite"]
+      "items": [
+        "FastAPI",
+        "REST API Architecture",
+        "Pydantic Validation",
+        "ReportLab PDF Generation",
+        "Pillow Image Processing",
+        "PostgreSQL / SQLite"
+      ]
     },
     {
       "index": "04",
       "group": "Infrastructure & Workflow",
-      "items": ["Vercel Serverless", "Git & GitHub Actions", "Linux / CLI Tooling", "Docker Basics", "API Testing & QA", "Performance Optimization"]
+      "items": [
+        "Vercel Serverless",
+        "Git & GitHub Actions",
+        "Linux / CLI Tooling",
+        "Docker Basics",
+        "API Testing & QA",
+        "Performance Optimization"
+      ]
     }
   ],
   "experience": [

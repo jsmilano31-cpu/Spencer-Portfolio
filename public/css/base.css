@@ -51,13 +51,54 @@ html.no-webgl[data-theme='dark'] body {
 }
 
 /* Ensure page content sits cleanly between L0 (#paper-canvas) and L9 (.paper-grain) */
-.site-header,
-main,
-.site-footer,
+#page-viewport,
+.corner-chrome,
 .cv-toolbar,
 .cv-sheet-wrap {
   position: relative;
   z-index: 2;
+}
+
+/* Shared Light / Dark Pill Toggle (used in index corner chrome & /cv toolbar) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f5f3ef;
+  color: #151515;
+  border: 1px solid rgba(18, 18, 18, 0.18);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .theme-toggle {
+  background: #232120;
+  color: #f4efe6;
+  border-color: rgba(244, 239, 230, 0.22);
+}
+
+.theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.36;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+[data-theme='light'] .theme-icon-sun {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+[data-theme='dark'] .theme-icon-moon {
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 img {

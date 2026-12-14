@@ -142,13 +142,13 @@ def build_assets(source_path: Path) -> None:
     src = ImageOps.exif_transpose(Image.open(ORIGINAL_PATH)).convert("RGB")
     w, h = src.size
 
-    # 1. Joker Card portrait crop — head in upper third, arms/chair reach frame edges,
-    #    cutting right at the bottom of the chair seat so there is zero white gap below
+    # 1. Joker Card portrait crop — starts just above the hair and cuts cleanly at
+    #    the chair seat so the head sits high in the upper third and arms reach edges
     card_box = (
-        int(w * 0.19),
-        int(h * 0.042),
-        int(w * 0.82),
-        int(h * 0.548),
+        int(w * 0.21),
+        int(h * 0.068),
+        int(w * 0.80),
+        int(h * 0.544),
     )
     card_crop = src.crop(card_box)
     card_cutout = _remove_studio_backdrop(card_crop)

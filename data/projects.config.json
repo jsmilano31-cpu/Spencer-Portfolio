@@ -1,0 +1,210 @@
+{
+  "githubUser": "jsmilano31-cpu",
+  "projects": [
+    {
+      "id": "campustrack",
+      "repo": "Rfid",
+      "extraRepos": ["rfidmobile"],
+      "privateRepo": false,
+      "featured": true,
+      "title": "CampusTrack — RFID Attendance",
+      "category": "systems",
+      "categoryLabel": "SYSTEMS",
+      "host": "HOSTINGER",
+      "liveUrl": "https://jsmkj.space",
+      "tagline": "Full-stack campus RFID attendance web platform & Kotlin Android companion",
+      "summary": "Production campus attendance ecosystem combining a PHP/JavaScript web portal hosted on Hostinger with a native Kotlin Android client, Python utilities, and Firebase usage analytics.",
+      "impact": "Live in production on Hostinger powering real-time student & staff attendance workflows.",
+      "role": "Full-Stack & Mobile Developer",
+      "stackOverride": ["PHP", "JavaScript", "Python", "Kotlin", "Firebase", "Hostinger"],
+      "highlights": [
+        "Built the web portal (Rfid) deployed live on Hostinger at jsmkj.space with authenticated role-based dashboards.",
+        "Engineered the native Kotlin Android app (rfidmobile) with privacy-controlled Firebase Analytics.",
+        "Integrated RFID scanning pipelines, reporting exports, and multi-device synchronization."
+      ]
+    },
+    {
+      "id": "courtyard-house",
+      "repo": "cinematic-architecture-showcase",
+      "privateRepo": false,
+      "featured": true,
+      "title": "Courtyard House",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "VERCEL",
+      "liveUrl": "https://cinematic-architecture-showcase.vercel.app",
+      "tagline": "Cinematic architectural presentation with interactive plans & 3D massing study",
+      "summary": "An eight-chapter architectural web experience blending scroll-controlled film sequences, design narratives, interactive floor plans, interior galleries, and a 3D massing study.",
+      "impact": "Delivers film-grade spatial storytelling in a fast, responsive Next.js build.",
+      "role": "Creative & Frontend Developer",
+      "stackOverride": ["Next.js", "TypeScript", "CSS", "3D Massing", "Vercel"],
+      "highlights": [
+        "Structured eight narrative chapters uniting scroll-driven architectural motion with interactive plan views.",
+        "Built responsive exterior, interior, and material galleries optimized for crisp visual fidelity.",
+        "Deployed seamlessly on Vercel with clean TypeScript architecture."
+      ]
+    },
+    {
+      "id": "the-residence",
+      "repo": "Archi1",
+      "privateRepo": true,
+      "featured": true,
+      "title": "The Residence",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "VERCEL",
+      "liveUrl": "https://archi-beta-three.vercel.app",
+      "tagline": "Client architectural presentation featuring 48 renders & interactive floor plans",
+      "summary": "A bespoke static Next.js architectural showcase crafted for a client presentation, weaving 48 high-resolution renders and dual floor plans with GSAP motion choreography.",
+      "impact": "Zero-backend static export delivering instant navigation across 48 full-bleed architectural views.",
+      "role": "Frontend & Motion Engineer",
+      "stackOverride": ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Vercel"],
+      "highlights": [
+        "Choreographed smooth GSAP editorial reveals across 48 client-supplied renders and 2 floor plans.",
+        "Engineered as a static Next.js export with strict linting, typechecking, and automated export checks.",
+        "Source repository kept private to protect client deliverables."
+      ]
+    },
+    {
+      "id": "katana-ink-steel",
+      "repo": "Katana_frames",
+      "privateRepo": false,
+      "featured": true,
+      "title": "Katana — Ink & Steel",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "VERCEL",
+      "liveUrl": "https://katana-frames.vercel.app",
+      "tagline": "3D WebGL scroll-triggered cinematic blade showcase",
+      "summary": "A six-movement 3D interactive showcase powered by Vite, TypeScript, Three.js, and GSAP ScrollTrigger featuring a silver-turquoise light pulse, layered mist, and dynamic camera choreography.",
+      "impact": "Smooth 60 FPS scroll-coupled Three.js lighting and atmospheric mist in the browser.",
+      "role": "Creative Technologist",
+      "stackOverride": ["Vite", "TypeScript", "Three.js", "GSAP", "Vercel"],
+      "highlights": [
+        "Choreographed six native-scroll movements: Presence, The draw, The edge, Stillness, Through the mist, and Your perspective.",
+        "Built reactive turquoise-silver lighting pulses and layered mist following the emerging 3D blade.",
+        "Optimized asset loading and responsive viewport framing on Vercel."
+      ]
+    },
+    {
+      "id": "book-of-life",
+      "repo": "Book-Of-Life",
+      "privateRepo": false,
+      "featured": true,
+      "title": "The Book of Life",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "GITHUB PAGES",
+      "liveUrl": "https://jsmilano31-cpu.github.io/Book-Of-Life/",
+      "tagline": "Interactive story-driven JavaScript web experience",
+      "summary": "A visual web experience built with vanilla JavaScript, HTML, and CSS designed to bring narrative chapters to life through tactile page transitions and custom styling.",
+      "impact": "Lightweight static showcase published directly on GitHub Pages.",
+      "role": "Frontend Developer",
+      "stackOverride": ["JavaScript", "HTML5", "CSS3", "GitHub Pages"],
+      "highlights": [
+        "Crafted custom interactive page flows with zero heavy framework dependencies.",
+        "Published cleanly via GitHub Pages for fast global static delivery."
+      ]
+    },
+    {
+      "id": "ipark",
+      "repo": "xyipark",
+      "privateRepo": false,
+      "featured": false,
+      "title": "IPark System",
+      "category": "systems",
+      "categoryLabel": "SYSTEMS",
+      "host": "CODE",
+      "liveUrl": "",
+      "tagline": "Full PHP & MySQLi parking slot reservation & admin management system",
+      "summary": "A complete parking management platform with user booking flows, live slot tracking, reservation queues, messaging, and an administrative control dashboard backed by MySQLi.",
+      "impact": "25 PHP modules cleanly migrated from PDO to MySQLi with zero syntax errors and full schema support.",
+      "role": "Backend & Full-Stack Developer",
+      "stackOverride": ["PHP", "MySQLi", "CSS3", "Admin Dashboard"],
+      "highlights": [
+        "Migrated 25 PHP backend files cleanly to MySQLi with structured ipark_ database schemas.",
+        "Built complete admin dashboards covering slots, reservations, users, and support messages."
+      ]
+    },
+    {
+      "id": "citi-alerts-ph",
+      "repo": "Citi-Alerts-PH",
+      "privateRepo": false,
+      "featured": false,
+      "title": "Citi-Alerts PH",
+      "category": "mobile",
+      "categoryLabel": "MOBILE",
+      "host": "CODE",
+      "liveUrl": "",
+      "tagline": "Civic incident & community alert Android application with PHP backend",
+      "summary": "A mobile-first civic alerting system built in Java and PHP enabling communities to broadcast, track, and respond to local safety incidents in real time.",
+      "impact": "Bridges native Android reporting with a lightweight PHP server backend.",
+      "role": "Mobile & Backend Developer",
+      "stackOverride": ["Java", "Android", "PHP", "REST"],
+      "highlights": [
+        "Engineered native Java Android screens for rapid civic alert submission and feed updates.",
+        "Implemented PHP server endpoints for incident ingestion and dispatch."
+      ]
+    },
+    {
+      "id": "aqua-alert",
+      "repo": "Aqua-Alert",
+      "privateRepo": false,
+      "featured": false,
+      "title": "Aqua Alert",
+      "category": "mobile",
+      "categoryLabel": "MOBILE",
+      "host": "CODE",
+      "liveUrl": "",
+      "tagline": "Kotlin Android water-safety & OpenStreetMap monitoring prototype",
+      "summary": "An Android Studio UI prototype written in Kotlin using XML layouts, Fragments, and interactive OpenStreetMap views via osmdroid for localized flood and water-level awareness.",
+      "impact": "Demonstrates clean Android Fragment navigation and native mapping integration.",
+      "role": "Android UI Developer",
+      "stackOverride": ["Kotlin", "Android XML", "Fragments", "osmdroid"],
+      "highlights": [
+        "Integrated live interactive OpenStreetMap map views via osmdroid inside Kotlin Fragments.",
+        "Designed a clean authentication and alert-monitoring mobile interface."
+      ]
+    },
+    {
+      "id": "spider-cinema",
+      "repo": "Spider",
+      "privateRepo": false,
+      "featured": false,
+      "title": "Spider-Man Cinematic Site",
+      "category": "web",
+      "categoryLabel": "WEB",
+      "host": "CODE",
+      "liveUrl": "",
+      "tagline": "Dependency-free scroll-driven movie UI concept with 8-stage suit breakdown",
+      "summary": "A pure HTML, CSS, and JavaScript cinematic movie concept featuring a full-screen animated hero, scroll-driven intro sequence, and a sticky 8-stage interactive suit breakdown.",
+      "impact": "Delivers rich scroll choreography with zero third-party JavaScript libraries.",
+      "role": "UI & Animation Developer",
+      "stackOverride": ["HTML5", "CSS3", "JavaScript", "Scroll UI"],
+      "highlights": [
+        "Built an 8-stage sticky interactive suit breakdown powered purely by vanilla JS and CSS.",
+        "Collaborated in a trio web-animation build focused on crisp visual timing."
+      ]
+    },
+    {
+      "id": "stark-hand-tracking",
+      "repo": "Python-Stark-Project",
+      "privateRepo": false,
+      "featured": false,
+      "title": "Stark Hand Tracking",
+      "category": "systems",
+      "categoryLabel": "SYSTEMS",
+      "host": "CODE",
+      "liveUrl": "",
+      "tagline": "Real-time Python computer-vision hand-tracking experiment",
+      "summary": "A Python computer-vision prototype exploring real-time hand landmark tracking and gesture-driven spatial interactions inspired by HUD interfaces.",
+      "impact": "Explores low-latency gesture recognition pipelines in Python.",
+      "role": "Python Developer",
+      "stackOverride": ["Python", "Computer Vision", "Hand Tracking"],
+      "highlights": [
+        "Implemented real-time webcam hand-landmark detection and gesture tracking in Python.",
+        "Experimented with responsive visual feedback overlays driven by hand coordinates."
+      ]
+    }
+  ]
+}

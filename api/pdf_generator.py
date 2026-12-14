@@ -224,13 +224,22 @@ def generate_resume_pdf(data: dict[str, Any]) -> bytes:
             story.append(Paragraph(f"▪  {_esc(bullet)}", styles["bullet"]))
         story.append(Spacer(1, 4))
 
-    # 04 SELECTED PROJECTS
+    # 04 SELECTED PROJECTS (Top 3 featured live projects)
     add_section_heading("04 / Selected Projects")
-    for proj in data.get("projects", [])[:3]:
+    featured_projects = [p for p in data.get("projects", []) if p.get("featured")] or data.get("projects", [])
+    for proj in featured_projects[:3]:
         stack_str = ", ".join(proj.get("stack", []))
-        add_split_row(proj.get("title", ""), f"{proj.get('year', '')}  |  {proj.get('categoryLabel', '')}")
-        story.append(Paragraph(f"<i>{_esc(proj.get('tagline', ''))}</i> — Tech: {_esc(stack_str)}", styles["item_sub"]))
-        story.append(Paragraph(f"▪  {_esc(proj.get('summary', ''))} <b>Impact:</b> {_esc(proj.get('impact', ''))}", styles["bullet"]))
+        host_tag = proj.get("host") or proj.get("categoryLabel", "")
+        add_split_row(proj.get("title", ""), f"{proj.get('year', '')}  |  {host_tag}")
+        live_part = f"  •  {proj['liveUrl'].replace('https://', '')}" if proj.get("liveUrl") else ""
+        story.append(
+            Paragraph(
+                f"<i>{_esc(proj.get('tagline', ''))}</i> — Tech: {_esc(stack_str)}{_esc(live_part)}",
+                styles["item_sub"],
+            )
+        )
+        impact_str = f" <b>Impact:</b> {_esc(proj['impact'])}" if proj.get("impact") else ""
+        story.append(Paragraph(f"▪  {_esc(proj.get('summary', ''))}{impact_str}", styles["bullet"]))
         story.append(Spacer(1, 3))
 
     # 05 EDUCATION & CERTIFICATIONS

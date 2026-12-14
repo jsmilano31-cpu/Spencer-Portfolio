@@ -39,19 +39,19 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-/* Distressed Print Ink Fill for Display Headline */
+/* Distressed Print Ink Fill for Display Headline — narrow razor-sharp highlight streak */
 .ink-fill {
   background-image:
     linear-gradient(
-      98deg,
+      96deg,
       transparent 0%,
-      transparent 35%,
-      rgba(255, 250, 240, 0.42) 41%,
-      rgba(255, 250, 240, 0.12) 45%,
-      transparent 52%
+      transparent 39.5%,
+      rgba(255, 250, 240, 0.72) 41%,
+      rgba(255, 250, 240, 0.18) 42.4%,
+      transparent 44%
     ),
     var(--tex-grunge),
-    linear-gradient(180deg, var(--ink-strong) 0%, #1d1b19 100%);
+    linear-gradient(180deg, var(--ink-strong) 0%, #1a1816 100%);
   background-size: 100% 100%, 340px 340px, 100% 100%;
   background-blend-mode: screen, multiply, normal;
   -webkit-background-clip: text;
@@ -62,11 +62,11 @@
 [data-theme='dark'] .ink-fill {
   background-image:
     linear-gradient(
-      98deg,
+      96deg,
       transparent 0%,
-      transparent 35%,
-      rgba(255, 255, 255, 0.35) 41%,
-      transparent 50%
+      transparent 39.5%,
+      rgba(255, 255, 255, 0.55) 41%,
+      transparent 43.5%
     ),
     linear-gradient(180deg, #faf7f0 0%, #dcd4c6 100%);
   background-blend-mode: screen, normal;
@@ -75,15 +75,15 @@
 .ink-fill-accent {
   background-image:
     linear-gradient(
-      98deg,
+      96deg,
       transparent 0%,
-      transparent 44%,
-      rgba(255, 214, 200, 0.46) 50%,
-      rgba(255, 214, 200, 0.1) 54%,
-      transparent 61%
+      transparent 63.5%,
+      rgba(255, 224, 212, 0.76) 65%,
+      rgba(255, 224, 212, 0.16) 66.5%,
+      transparent 68%
     ),
     var(--tex-grunge),
-    linear-gradient(180deg, #b0221a 0%, var(--accent-deep) 100%);
+    linear-gradient(180deg, #aa1f17 0%, var(--accent-deep) 100%);
   background-size: 100% 100%, 340px 340px, 100% 100%;
   background-blend-mode: screen, multiply, normal;
   -webkit-background-clip: text;

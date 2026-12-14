@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JM. — John Spencer R. Milano | Creative Developer</title>
-  <meta name="description" content="Portfolio and Curriculum Vitae of John Spencer R. Milano — Creative & IT Developer building digital experiences, software systems, and Python web applications." />
+  <meta name="description" content="Full-page editorial portfolio and Curriculum Vitae of John Spencer R. Milano — Creative & IT Developer." />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/textures.css" />
-  <link rel="stylesheet" href="/css/header.css" />
+  <link rel="stylesheet" href="/css/nav.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
   <link rel="stylesheet" href="/css/hero.css" />
   <link rel="stylesheet" href="/css/joker-card.css" />
-  <link rel="stylesheet" href="/css/sections.css" />
+  <link rel="stylesheet" href="/css/projects.css" />
   <link rel="stylesheet" href="/css/modals.css" />
   <script>
     (function () {
@@ -28,512 +29,563 @@
   </script>
 </head>
 <body>
-  <!-- L0: Procedural WebGL Paper, Vignette, Cursor Light & Animated Film Grain -->
+  <!-- L0: Procedural WebGL Paper, Vignette, Cursor Light & Film Grain -->
   <canvas id="paper-canvas" aria-hidden="true"></canvas>
 
   <!-- L9: Unified Top Print Grain Pass -->
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Top Editorial Header -->
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a href="#home" class="brand-mark" aria-label="JM Home">
-        <span class="brand-letters">JM</span><span class="brand-dot">.</span>
-      </a>
+  <!-- =================================================================
+       MINIMALIST CORNER CHROME (Replaces Traditional Top Header)
+       ================================================================= -->
+  <div class="corner-chrome">
+    <!-- Top-Left Brand Monogram -->
+    <a href="#home" class="corner-brand" aria-label="Go to Home page">
+      <span class="brand-letters">JM</span><span class="brand-dot">.</span>
+    </a>
 
-      <div class="header-rule" aria-hidden="true"></div>
+    <!-- Top-Right Compact Pill: Theme Toggle + MENU -->
+    <div class="corner-controls">
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Toggle light and dark theme"
+        title="Switch Light / Dark Mode"
+      >
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" fill="currentColor"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+        </span>
+      </button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link is-active" data-section="home">
-          <span class="nav-slash">/</span><span class="nav-num">01</span><span class="nav-label">HOME</span>
+      <button
+        type="button"
+        class="menu-trigger"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="menu-overlay"
+      >
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+        <span>MENU</span>
+      </button>
+    </div>
+
+    <!-- Right-Edge 6-Tick Page Rail -->
+    <nav class="page-rail" aria-label="Page navigation">
+      <button type="button" class="rail-tick is-active" data-page-index="0" aria-label="Page 1: Home">
+        <span class="rail-tooltip">01 / HOME</span>
+        <span class="rail-line"></span>
+      </button>
+      <button type="button" class="rail-tick" data-page-index="1" aria-label="Page 2: About">
+        <span class="rail-tooltip">02 / ABOUT</span>
+        <span class="rail-line"></span>
+      </button>
+      <button type="button" class="rail-tick" data-page-index="2" aria-label="Page 3: Experience and CV">
+        <span class="rail-tooltip">03 / EXPERIENCE</span>
+        <span class="rail-line"></span>
+      </button>
+      <button type="button" class="rail-tick" data-page-index="3" aria-label="Page 4: Projects">
+        <span class="rail-tooltip">04 / PROJECTS</span>
+        <span class="rail-line"></span>
+      </button>
+      <button type="button" class="rail-tick" data-page-index="4" aria-label="Page 5: Skills">
+        <span class="rail-tooltip">05 / SKILLS</span>
+        <span class="rail-line"></span>
+      </button>
+      <button type="button" class="rail-tick" data-page-index="5" aria-label="Page 6: Contact">
+        <span class="rail-tooltip">06 / CONTACT</span>
+        <span class="rail-line"></span>
+      </button>
+    </nav>
+
+    <!-- Bottom-Left Scroll / Next Cue -->
+    <button type="button" class="corner-scroll-hint" id="corner-scroll-hint" aria-label="Go to next page">
+      <span class="mouse-icon" aria-hidden="true"><span class="mouse-wheel"></span></span>
+      <span class="scroll-label">SCROLL TO EXPLORE</span>
+      <span class="scroll-rule" aria-hidden="true"></span>
+    </button>
+
+    <!-- Bottom-Right Live Counter -->
+    <div class="corner-counter" aria-live="polite" aria-atomic="true">
+      <span class="counter-num" id="counter-num">01 / 06</span>
+      <span class="counter-sep" aria-hidden="true"></span>
+      <span class="counter-label" id="counter-label">HOME</span>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       FULL-SCREEN MENU OVERLAY
+       ================================================================= -->
+  <div class="menu-overlay" id="menu-overlay" hidden role="dialog" aria-modal="true" aria-label="Site navigation menu">
+    <div class="menu-overlay-top">
+      <span class="menu-kicker">JM. / PORTFOLIO INDEX</span>
+      <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">ESC ✕</button>
+    </div>
+
+    <div class="menu-overlay-body">
+      <nav class="menu-links-col" aria-label="Menu pages">
+        <a href="#home" class="menu-page-link is-active" data-page-index="0">
+          <span class="menu-link-num">01</span><span class="menu-link-text">HOME</span>
         </a>
-        <a href="#about" class="nav-link" data-section="about">
-          <span class="nav-slash">/</span><span class="nav-num">02</span><span class="nav-label">ABOUT</span>
+        <a href="#about" class="menu-page-link" data-page-index="1">
+          <span class="menu-link-num">02</span><span class="menu-link-text">ABOUT</span>
         </a>
-        <a href="#projects" class="nav-link" data-section="projects">
-          <span class="nav-slash">/</span><span class="nav-num">03</span><span class="nav-label">PROJECTS</span>
+        <a href="#experience" class="menu-page-link" data-page-index="2">
+          <span class="menu-link-num">03</span><span class="menu-link-text">EXPERIENCE &amp; CV</span>
         </a>
-        <a href="#skills" class="nav-link" data-section="skills">
-          <span class="nav-slash">/</span><span class="nav-num">04</span><span class="nav-label">SKILLS</span>
+        <a href="#projects" class="menu-page-link" data-page-index="3">
+          <span class="menu-link-num">04</span><span class="menu-link-text">PROJECTS</span>
         </a>
-        <a href="#contact" class="nav-link" data-section="contact">
-          <span class="nav-slash">/</span><span class="nav-num">05</span><span class="nav-label">CONTACT</span>
+        <a href="#skills" class="menu-page-link" data-page-index="4">
+          <span class="menu-link-num">05</span><span class="menu-link-text">SKILLS</span>
+        </a>
+        <a href="#contact" class="menu-page-link" data-page-index="5">
+          <span class="menu-link-num">06</span><span class="menu-link-text">CONTACT</span>
         </a>
       </nav>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle light and dark theme"
-          title="Switch Light / Dark Mode"
-        >
-          <span class="theme-icon theme-icon-sun" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="4" fill="currentColor"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-          </span>
-          <span class="theme-icon theme-icon-moon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
-            </svg>
-          </span>
-        </button>
+      <div class="menu-meta-col">
+        <div class="menu-cv-card paper-sheet">
+          <h3>/ CURRICULUM VITAE</h3>
+          <p>Download the ATS-friendly Python-generated PDF resume or open the dedicated printable Web CV.</p>
+          <div class="cv-action-buttons">
+            <a href="/api/resume.pdf" class="btn-primary" download>DOWNLOAD PDF ↓</a>
+            <a href="/cv" class="btn-outline">OPEN /CV ↗</a>
+          </div>
+        </div>
 
-        <button type="button" class="btn-resume" id="open-resume-modal">
-          <span>RESUME</span>
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/>
-          </svg>
-        </button>
-
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
+        <div class="menu-meta-links" id="menu-meta-links">
+          <a href="mailto:johnspencer.milano@example.com" id="menu-email">johnspencer.milano@example.com</a>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <a href="#home" class="mobile-nav-link">/ 01 HOME</a>
-      <a href="#about" class="mobile-nav-link">/ 02 ABOUT</a>
-      <a href="#projects" class="mobile-nav-link">/ 03 PROJECTS</a>
-      <a href="#skills" class="mobile-nav-link">/ 04 SKILLS</a>
-      <a href="#contact" class="mobile-nav-link">/ 05 CONTACT</a>
-      <div class="mobile-nav-actions">
-        <a href="/cv" class="btn-outline">OPEN WEB CV</a>
-        <a href="/api/resume.pdf" class="btn-primary">DOWNLOAD PDF ↓</a>
-      </div>
+    <div class="menu-overlay-foot">
+      <span>USE ↑ ↓ KEYS, SCROLL WHEEL, OR SWIPE TO NAVIGATE</span>
+      <span id="menu-year">JM. / 2026</span>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <!-- =========================================================
-         01 / HERO SECTION — LAYERED EDITORIAL COMPOSITION
-         ========================================================= -->
-    <section class="hero-section" id="home">
-      <div class="hero-backdrop" aria-hidden="true">
-        <!-- L1: Baked Torn Paper Sheets -->
-        <div class="hero-sheets">
-          <img class="sheet sheet-br" src="/assets/textures/torn-sheet-a.webp" alt="" loading="eager" />
-          <img class="sheet sheet-strip" src="/assets/textures/torn-strip-b.webp" alt="" loading="eager" />
-        </div>
-
-        <!-- L2: Distressed Black Ink Bars & Stripes -->
-        <div class="hero-bars grunge-mask">
-          <span class="bar bar-tall"></span>
-          <span class="bar bar-h1"></span>
-          <span class="bar bar-h2"></span>
-          <span class="bar bar-stripes"></span>
-          <span class="bar bar-block-br"></span>
-        </div>
-
-        <!-- L3: Top-Right Soft Monochrome Close-Up Bleed (starts right of nav) -->
-        <figure class="hero-closeup">
-          <picture>
-            <source srcset="/assets/portrait-bg.webp" type="image/webp" />
-            <img src="/assets/portrait-bg.jpg" alt="" loading="eager" />
-          </picture>
-        </figure>
-
-        <!-- L4: Distressed Baked Crimson Print Circle -->
-        <img
-          class="hero-crimson"
-          id="parallax-crimson"
-          src="/assets/textures/crimson-circle.webp"
-          alt=""
-          loading="eager"
-        />
-
-        <!-- L5: Hairline Editorial Geometry, Orbit & Compass Star -->
-        <svg class="hero-geometry" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-          <circle cx="652" cy="340" r="56" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
-          <line x1="486" y1="652" x2="646" y2="735" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.15"/>
-          <line x1="678" y1="210" x2="678" y2="695" stroke="currentColor" stroke-opacity="0.18" stroke-width="0.9"/>
-          <path d="M726 112 L726 218" stroke="currentColor" stroke-opacity="0.24" stroke-width="0.9"/>
-          <g id="parallax-star" transform="translate(592 312)">
-            <path d="M0 -25 C1 -5 5 -1 25 0 C5 1 1 5 0 25 C-1 5 -5 1 -25 0 C-5 -1 -1 -5 0 -25 Z" fill="currentColor"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Main Hero Grid -->
-      <div class="hero-grid">
-        <!-- L7: Left Column — Distressed Ink Display Typography & CTAs -->
-        <div class="hero-copy">
-          <p class="hero-eyebrow" id="hero-eyebrow">CREATIVE DEVELOPER</p>
-
-          <h1 class="hero-headline" id="hero-headline" aria-label="I Build Digital Experiences That Matter.">
-            <span class="headline-line ink-fill">I BUILD</span>
-            <span class="headline-line ink-fill">DIGITAL</span>
-            <span class="headline-line ink-fill">EXPERIENCES</span>
-            <span class="headline-line ink-fill-accent">THAT MATTER.</span>
-          </h1>
-
-          <div class="hero-bio-block">
-            <p class="hero-bio" id="hero-bio">
-              I'm <span class="bio-highlight">John Spencer</span>, an IT developer exploring the intersection of technology, design, and problem-solving.
-            </p>
+  <!-- =================================================================
+       6-PAGE FULL-SCREEN SNAP DECK
+       ================================================================= -->
+  <div id="page-viewport">
+    <main id="page-track">
+      <!-- ===============================================================
+           PAGE 01 / HOME — HERO WITH WEBGL SHADOW & CARD LIGHTING SHADERS
+           =============================================================== -->
+      <section class="page hero-section is-active" id="home" data-label="HOME">
+        <div class="hero-backdrop" aria-hidden="true">
+          <!-- L1: Torn Paper Sheets -->
+          <div class="hero-sheets">
+            <img class="sheet sheet-br" src="/assets/textures/torn-sheet-a.webp" alt="" loading="eager" />
+            <img class="sheet sheet-strip" src="/assets/textures/torn-strip-b.webp" alt="" loading="eager" />
           </div>
 
-          <div class="hero-cta-row">
-            <a href="#projects" class="btn-primary">
-              <span>EXPLORE MY WORK</span>
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11 5l5 5-5 5"/>
-              </svg>
-            </a>
-            <a href="#contact" class="btn-text-link">LET'S CONNECT</a>
+          <!-- L2: Distressed Ink Bars & Stripes -->
+          <div class="hero-bars grunge-mask">
+            <span class="bar bar-tall"></span>
+            <span class="bar bar-h1"></span>
+            <span class="bar bar-h2"></span>
+            <span class="bar bar-stripes"></span>
+            <span class="bar bar-block-br"></span>
           </div>
-        </div>
 
-        <!-- L6: Center-Right — Interactive 3D Aged Joker Playing Card -->
-        <div class="hero-card-stage" id="joker-card-scene">
-          <article class="joker-card" id="joker-card" aria-label="John Spencer R. Milano — Creative Developer Playing Card">
-            <!-- Dynamic Tilt-Offset Shadow -->
-            <span class="jc-shadow" id="joker-card-shadow" aria-hidden="true"></span>
+          <!-- L3: Top-Right Monochrome Close-Up Bleed -->
+          <figure class="hero-closeup">
+            <picture>
+              <source srcset="/assets/portrait-bg.webp" type="image/webp" />
+              <img src="/assets/portrait-bg.jpg" alt="" loading="eager" />
+            </picture>
+          </figure>
 
-            <!-- Aged Card Stock Face -->
-            <div class="jc-face">
-              <div class="jc-frame">
-                <!-- Top-Left Tight Stacked Serif JOKER + Crimson Star -->
-                <div class="jc-corner jc-corner-tl" aria-hidden="true">
-                  <div class="joker-stack">
-                    <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
-                  </div>
-                  <svg class="joker-star" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                  </svg>
-                </div>
+          <!-- L4: Distressed Baked Crimson Circle -->
+          <img
+            class="hero-crimson"
+            id="parallax-crimson"
+            src="/assets/textures/crimson-circle.webp"
+            alt=""
+            loading="eager"
+          />
 
-                <!-- Top-Right Crimson Star -->
-                <div class="joker-star-tr" aria-hidden="true">
-                  <svg class="joker-star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                  </svg>
-                </div>
-
-                <!-- Bold Calligraphic JM. Signature (~1.6x scale, varied stroke) -->
-                <svg
-                  class="jc-signature"
-                  id="joker-signature"
-                  viewBox="0 0 200 115"
-                  fill="none"
-                  aria-label="JM Signature"
-                >
-                  <path
-                    d="M18 37 C46 25, 96 15, 118 14"
-                    stroke="currentColor"
-                    stroke-width="3.6"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M72 22 C61 48, 48 76, 30 93 C19 102, 10 97, 17 84 C32 63, 66 44, 92 34"
-                    stroke="currentColor"
-                    stroke-width="4.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M95 82 C104 58, 114 33, 121 22 C117 45, 112 63, 114 73 C124 57, 136 37, 146 26 C140 50, 135 70, 137 78 C147 67, 157 54, 167 51 C164 62, 163 72, 174 69 C181 67, 188 61, 194 57"
-                    stroke="currentColor"
-                    stroke-width="3.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M10 89 C58 72, 118 64, 188 71"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-opacity="0.78"
-                  />
-                  <circle cx="177" cy="82" r="2.6" fill="currentColor"/>
-                </svg>
-
-                <!-- Full-Bleed Portrait integrated into the Card Paper -->
-                <div class="jc-photo" id="joker-portrait-layer">
-                  <picture>
-                    <source srcset="/assets/portrait-card.webp" type="image/webp" />
-                    <img
-                      src="/assets/portrait-card.png"
-                      alt="Portrait of John Spencer R. Milano leaning on a wooden chair"
-                      loading="eager"
-                    />
-                  </picture>
-                </div>
-
-                <!-- Bottom-Right Inverted Stacked JOKER + Crimson Star -->
-                <div class="jc-corner jc-corner-br" aria-hidden="true">
-                  <div class="joker-stack">
-                    <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
-                  </div>
-                  <svg class="joker-star" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
-                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                  </svg>
-                </div>
-
-                <!-- Bottom Card Nameplate -->
-                <footer class="jc-footer">
-                  <svg class="joker-star joker-star-bl" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
-                  </svg>
-                  <div class="jc-nameplate">
-                    <span class="joker-name-rule" aria-hidden="true"></span>
-                    <div class="joker-name-text">
-                      <span class="joker-full-name" id="card-full-name">JOHN SPENCER R. MILANO</span>
-                      <span class="joker-role" id="card-role">CREATIVE DEVELOPER</span>
-                    </div>
-                    <span class="joker-name-rule joker-name-rule-accent" aria-hidden="true"></span>
-                  </div>
-                </footer>
-              </div>
-
-              <!-- Surface Scratches & Specular Shine -->
-              <span class="jc-wear" aria-hidden="true"></span>
-              <span class="jc-shine" aria-hidden="true"></span>
-            </div>
-          </article>
-        </div>
-
-        <!-- L8: Far-Right Column — Numbered Disciplines Index -->
-        <aside class="hero-disciplines" aria-label="Core Disciplines">
-          <ol class="discipline-list" id="discipline-list">
-            <li class="discipline-item">
-              <span class="discipline-num">01</span>
-              <span class="discipline-slash">/</span>
-              <span class="discipline-title">SOFTWARE<br />DEVELOPMENT</span>
-            </li>
-            <li class="discipline-item">
-              <span class="discipline-num">02</span>
-              <span class="discipline-slash">/</span>
-              <span class="discipline-title">DIGITAL<br />EXPERIENCES</span>
-            </li>
-            <li class="discipline-item">
-              <span class="discipline-num">03</span>
-              <span class="discipline-slash">/</span>
-              <span class="discipline-title">SYSTEMS &amp;<br />TECHNOLOGY</span>
-            </li>
-          </ol>
-        </aside>
-      </div>
-
-      <!-- L8: Hero Bottom Strip -->
-      <div class="hero-bottom-bar">
-        <a href="#about" class="scroll-cue">
-          <span class="mouse-icon" aria-hidden="true"><span class="mouse-wheel"></span></span>
-          <span class="scroll-label">SCROLL TO EXPLORE</span>
-          <span class="scroll-rule" aria-hidden="true"></span>
-        </a>
-
-        <div class="hero-stamp">
-          <svg class="crosshair-icon" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-            <circle cx="14" cy="14" r="6" stroke-opacity="0.65"/>
-            <line x1="14" y1="0" x2="14" y2="28" stroke-opacity="0.5"/>
-            <line x1="0" y1="14" x2="28" y2="14" stroke-opacity="0.5"/>
+          <!-- L5: Hairline Editorial Geometry -->
+          <svg class="hero-geometry" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <circle cx="652" cy="340" r="56" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+            <line x1="486" y1="652" x2="646" y2="735" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.15"/>
+            <line x1="678" y1="210" x2="678" y2="695" stroke="currentColor" stroke-opacity="0.18" stroke-width="0.9"/>
+            <path d="M726 112 L726 218" stroke="currentColor" stroke-opacity="0.24" stroke-width="0.9"/>
+            <g id="parallax-star" transform="translate(592 312)">
+              <path d="M0 -25 C1 -5 5 -1 25 0 C5 1 1 5 0 25 C-1 5 -5 1 -25 0 C-5 -1 -1 -5 0 -25 Z" fill="currentColor"/>
+            </g>
           </svg>
-          <span class="stamp-rule" aria-hidden="true"></span>
-          <span class="stamp-text" id="hero-stamp-text">JM. / 2026</span>
-          <span class="stamp-tail" aria-hidden="true"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         02 / ABOUT & EXPERIENCE SNAPSHOT
-         ========================================================= -->
-    <section class="editorial-section" id="about">
-      <div class="section-shell">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="kicker-slash">/</span>
-            <span class="kicker-num">02</span>
-            <span class="kicker-label">ABOUT &amp; BACKGROUND</span>
-          </div>
-          <div class="section-header-rule" aria-hidden="true"></div>
-          <a href="/cv" class="section-action-link">OPEN FULL INTERACTIVE CV →</a>
         </div>
 
-        <div class="about-grid">
-          <div class="about-narrative">
-            <h2 class="section-title">ENGINEERING WITH <span class="text-accent">EDITORIAL PRECISION.</span></h2>
-            <p class="about-lead" id="about-summary"></p>
-            <p class="about-body" id="about-extended"></p>
+        <!-- WebGL Directional SDF Cast Shadow Canvas (ABOVE circle/bars, BELOW card) -->
+        <canvas id="hero-shadow-canvas" aria-hidden="true"></canvas>
 
-            <ul class="principles-list" id="about-principles"></ul>
+        <div class="hero-grid">
+          <!-- Left Column: Typography & CTA -->
+          <div class="hero-copy">
+            <p class="hero-eyebrow" id="hero-eyebrow">CREATIVE DEVELOPER</p>
 
-            <div class="about-stats" id="about-stats"></div>
-          </div>
+            <h1 class="hero-headline" id="hero-headline" aria-label="I Build Digital Experiences That Matter.">
+              <span class="headline-line ink-fill">I BUILD</span>
+              <span class="headline-line ink-fill">DIGITAL</span>
+              <span class="headline-line ink-fill">EXPERIENCES</span>
+              <span class="headline-line ink-fill-accent">THAT MATTER.</span>
+            </h1>
 
-          <div class="about-timeline-col">
-            <div class="editorial-panel paper-sheet">
-              <div class="panel-header">
-                <span class="panel-tag">CAREER &amp; EDUCATION TIMELINE</span>
-                <a href="/api/resume.pdf" class="panel-mini-link">PDF ↓</a>
-              </div>
-              <div class="timeline-list" id="about-timeline"></div>
-              <div class="panel-footer">
-                <a href="/cv" class="btn-outline btn-full">VIEW COMPLETE CURRICULUM VITAE →</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         03 / SELECTED PROJECTS
-         ========================================================= -->
-    <section class="editorial-section section-tinted" id="projects">
-      <div class="section-shell">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="kicker-slash">/</span>
-            <span class="kicker-num">03</span>
-            <span class="kicker-label">SELECTED WORKS</span>
-          </div>
-          <div class="section-header-rule" aria-hidden="true"></div>
-          <div class="project-filters" id="project-filters" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ALL</button>
-            <button type="button" class="filter-btn" data-filter="full-stack" role="tab" aria-selected="false">FULL-STACK</button>
-            <button type="button" class="filter-btn" data-filter="python" role="tab" aria-selected="false">PYTHON</button>
-            <button type="button" class="filter-btn" data-filter="experiences" role="tab" aria-selected="false">EXPERIENCES</button>
-          </div>
-        </div>
-
-        <div class="projects-intro">
-          <h2 class="section-title">SYSTEMS &amp; INTERFACES <span class="text-accent">BUILT TO LAST.</span></h2>
-        </div>
-
-        <div class="projects-grid" id="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         04 / TECHNICAL SKILLS MATRIX
-         ========================================================= -->
-    <section class="editorial-section" id="skills">
-      <div class="section-shell">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="kicker-slash">/</span>
-            <span class="kicker-num">04</span>
-            <span class="kicker-label">CAPABILITIES &amp; STACK</span>
-          </div>
-          <div class="section-header-rule" aria-hidden="true"></div>
-          <span class="section-meta">HTML · CSS · JAVASCRIPT · PYTHON · VERCEL</span>
-        </div>
-
-        <div class="skills-layout">
-          <div class="skills-intro">
-            <h2 class="section-title">TOOLS OF <span class="text-accent">THE CRAFT.</span></h2>
-            <p class="skills-lead">
-              A focused, production-tested toolkit spanning clean semantic frontends, Python FastAPI services, automated PDF pipelines, and cloud deployment.
-            </p>
-            <div class="discipline-cards" id="discipline-cards"></div>
-          </div>
-
-          <div class="skills-matrix" id="skills-matrix"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         05 / CONTACT SPREAD
-         ========================================================= -->
-    <section class="editorial-section section-tinted" id="contact">
-      <div class="section-shell">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="kicker-slash">/</span>
-            <span class="kicker-num">05</span>
-            <span class="kicker-label">GET IN TOUCH</span>
-          </div>
-          <div class="section-header-rule" aria-hidden="true"></div>
-          <span class="availability-pill paper-sheet" id="contact-availability">
-            <span class="status-dot"></span>
-            <span id="availability-text">Available for Full-Time &amp; Freelance Roles</span>
-          </span>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info">
-            <h2 class="section-title">LET'S BUILD SOMETHING <span class="text-accent">WORTH REMEMBERING.</span></h2>
-            <p class="contact-desc">
-              Have a software role, freelance project, or creative technical challenge in mind? Drop a note directly—powered by a live Python FastAPI endpoint.
-            </p>
-
-            <div class="direct-email-card paper-sheet">
-              <span class="direct-label">DIRECT EMAIL</span>
-              <div class="direct-email-row">
-                <a href="mailto:johnspencer.milano@example.com" class="direct-email-link" id="contact-email-link">
-                  johnspencer.milano@example.com
-                </a>
-                <button type="button" class="btn-copy" id="copy-email-btn">COPY</button>
-              </div>
+            <div class="hero-bio-block">
+              <p class="hero-bio" id="hero-bio">
+                I'm <span class="bio-highlight">John Spencer</span>, an IT developer exploring the intersection of technology, design, and problem-solving.
+              </p>
             </div>
 
-            <div class="social-links-list" id="contact-socials"></div>
-          </div>
-
-          <form class="contact-form paper-sheet" id="contact-form" novalidate>
-            <div class="form-row-2">
-              <label class="field">
-                <span class="field-label">01 / YOUR NAME</span>
-                <input type="text" name="name" required minlength="2" placeholder="Jane Doe" autocomplete="name" />
-              </label>
-              <label class="field">
-                <span class="field-label">02 / EMAIL ADDRESS</span>
-                <input type="email" name="email" required placeholder="jane@company.com" autocomplete="email" />
-              </label>
-            </div>
-
-            <label class="field">
-              <span class="field-label">03 / SUBJECT</span>
-              <input type="text" name="subject" placeholder="Developer Role / Project Collaboration" />
-            </label>
-
-            <label class="field">
-              <span class="field-label">04 / MESSAGE</span>
-              <textarea name="message" rows="5" required minlength="10" placeholder="Tell me about the project, timeline, or opportunity..."></textarea>
-            </label>
-
-            <div class="form-footer">
-              <button type="submit" class="btn-primary" id="contact-submit-btn">
-                <span>SEND MESSAGE</span>
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn-primary">
+                <span>EXPLORE MY WORK</span>
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 10h12M11 5l5 5-5 5"/>
                 </svg>
-              </button>
-              <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+              </a>
+              <a href="#contact" class="btn-text-link">LET'S CONNECT</a>
             </div>
-          </form>
+          </div>
+
+          <!-- Center-Right: Interactive 3D Aged Joker Playing Card -->
+          <div class="hero-card-stage" id="joker-card-scene">
+            <article class="joker-card" id="joker-card" aria-label="John Spencer R. Milano — Creative Developer Playing Card">
+              <span class="jc-shadow" id="joker-card-shadow" aria-hidden="true"></span>
+
+              <div class="jc-face">
+                <div class="jc-frame">
+                  <div class="jc-corner jc-corner-tl" aria-hidden="true">
+                    <div class="joker-stack">
+                      <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
+                    </div>
+                    <svg class="joker-star" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                      <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                    </svg>
+                  </div>
+
+                  <div class="joker-star-tr" aria-hidden="true">
+                    <svg class="joker-star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                    </svg>
+                  </div>
+
+                  <svg class="jc-signature" id="joker-signature" viewBox="0 0 200 115" fill="none" aria-label="JM Signature">
+                    <path d="M18 37 C46 25, 96 15, 118 14" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M72 22 C61 48, 48 76, 30 93 C19 102, 10 97, 17 84 C32 63, 66 44, 92 34" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M95 82 C104 58, 114 33, 121 22 C117 45, 112 63, 114 73 C124 57, 136 37, 146 26 C140 50, 135 70, 137 78 C147 67, 157 54, 167 51 C164 62, 163 72, 174 69 C181 67, 188 61, 194 57" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 89 C58 72, 118 64, 188 71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.78"/>
+                    <circle cx="177" cy="82" r="2.6" fill="currentColor"/>
+                  </svg>
+
+                  <div class="jc-photo" id="joker-portrait-layer">
+                    <picture>
+                      <source srcset="/assets/portrait-card.webp" type="image/webp" />
+                      <img src="/assets/portrait-card.png" alt="Portrait of John Spencer R. Milano leaning on a wooden chair" loading="eager" />
+                    </picture>
+                  </div>
+
+                  <div class="jc-corner jc-corner-br" aria-hidden="true">
+                    <div class="joker-stack">
+                      <span>J</span><span>O</span><span>K</span><span>E</span><span>R</span>
+                    </div>
+                    <svg class="joker-star" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                      <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                    </svg>
+                  </div>
+
+                  <footer class="jc-footer">
+                    <svg class="joker-star joker-star-bl" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                      <path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/>
+                    </svg>
+                    <div class="jc-nameplate">
+                      <span class="joker-name-rule" aria-hidden="true"></span>
+                      <div class="joker-name-text">
+                        <span class="joker-full-name" id="card-full-name">JOHN SPENCER R. MILANO</span>
+                        <span class="joker-role" id="card-role">CREATIVE DEVELOPER</span>
+                      </div>
+                      <span class="joker-name-rule joker-name-rule-accent" aria-hidden="true"></span>
+                    </div>
+                  </footer>
+                </div>
+
+                <!-- Card-Face WebGL Paper-Relief Lighting + Wear + Shine -->
+                <canvas id="card-light-canvas" aria-hidden="true"></canvas>
+                <span class="jc-wear" aria-hidden="true"></span>
+                <span class="jc-shine" aria-hidden="true"></span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Far-Right Disciplines Index -->
+          <aside class="hero-disciplines" aria-label="Core Disciplines">
+            <ol class="discipline-list" id="discipline-list">
+              <li class="discipline-item">
+                <span class="discipline-num">01</span>
+                <span class="discipline-slash">/</span>
+                <span class="discipline-title">SOFTWARE<br />DEVELOPMENT</span>
+              </li>
+              <li class="discipline-item">
+                <span class="discipline-num">02</span>
+                <span class="discipline-slash">/</span>
+                <span class="discipline-title">DIGITAL<br />EXPERIENCES</span>
+              </li>
+              <li class="discipline-item">
+                <span class="discipline-num">03</span>
+                <span class="discipline-slash">/</span>
+                <span class="discipline-title">SYSTEMS &amp;<br />TECHNOLOGY</span>
+              </li>
+            </ol>
+          </aside>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!-- Editorial Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="brand-letters">JM</span><span class="brand-dot">.</span>
-        <span class="footer-sep">/</span>
-        <span id="footer-year">2026</span>
-      </div>
-      <p class="footer-note">Designed &amp; engineered with HTML, CSS, JavaScript, WebGL &amp; Python FastAPI.</p>
-      <div class="footer-links">
-        <a href="/cv">WEB CV</a>
-        <a href="/api/resume.pdf">PDF RESUME</a>
-        <a href="#home">BACK TO TOP ↑</a>
-      </div>
-    </div>
-  </footer>
+      <!-- ===============================================================
+           PAGE 02 / ABOUT
+           =============================================================== -->
+      <section class="page" id="about" data-label="ABOUT">
+        <div class="page-inner reveal">
+          <div class="section-header">
+            <div class="section-kicker">
+              <span class="kicker-slash">/</span>
+              <span class="kicker-num">02</span>
+              <span class="kicker-label">ABOUT &amp; PHILOSOPHY</span>
+            </div>
+            <div class="section-header-rule" aria-hidden="true"></div>
+            <a href="#experience" class="section-action-link">EXPERIENCE &amp; CV ↓</a>
+          </div>
 
-  <!-- MODAL: RESUME QUICK PREVIEW & DOWNLOAD -->
+          <div class="about-grid">
+            <div class="about-narrative">
+              <h2 class="section-title">ENGINEERING WITH <span class="text-accent">EDITORIAL PRECISION.</span></h2>
+              <p class="about-lead" id="about-summary"></p>
+              <p class="about-body" id="about-extended"></p>
+              <ul class="principles-list" id="about-principles"></ul>
+              <div class="about-stats" id="about-stats"></div>
+            </div>
+
+            <div class="about-focus-panel paper-sheet">
+              <div class="panel-header">
+                <span class="panel-tag">CORE FOCUS AREAS</span>
+                <span class="panel-mini-link">JM. / 2026</span>
+              </div>
+              <div class="discipline-cards" id="about-disciplines"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 03 / EXPERIENCE & CV
+           =============================================================== -->
+      <section class="page page-tinted" id="experience" data-label="EXPERIENCE">
+        <div class="page-inner reveal">
+          <div class="section-header">
+            <div class="section-kicker">
+              <span class="kicker-slash">/</span>
+              <span class="kicker-num">03</span>
+              <span class="kicker-label">EXPERIENCE &amp; CURRICULUM VITAE</span>
+            </div>
+            <div class="section-header-rule" aria-hidden="true"></div>
+            <a href="/cv" class="section-action-link">DEDICATED PRINTABLE /CV ↗</a>
+          </div>
+
+          <div class="exp-grid">
+            <div class="editorial-panel paper-sheet">
+              <div class="panel-header">
+                <span class="panel-tag">CAREER TIMELINE</span>
+                <span class="panel-mini-link">03 ROLES</span>
+              </div>
+              <div class="timeline-list" id="exp-timeline"></div>
+            </div>
+
+            <div class="exp-side-col">
+              <div class="editorial-panel paper-sheet">
+                <div class="panel-header">
+                  <span class="panel-tag">EDUCATION &amp; CERTIFICATIONS</span>
+                </div>
+                <div class="timeline-list" id="exp-education" style="margin-bottom:14px;"></div>
+                <div class="cert-list" id="exp-certifications"></div>
+              </div>
+
+              <div class="cv-action-card paper-sheet">
+                <span class="panel-tag">ATS RESUME &amp; QUICK PREVIEW</span>
+                <div class="cv-action-buttons">
+                  <a href="/api/resume.pdf" class="btn-primary" download>DOWNLOAD PDF ↓</a>
+                  <a href="/cv" class="btn-outline">OPEN /CV ↗</a>
+                  <button type="button" class="btn-outline" id="open-resume-modal">QUICK PREVIEW</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 04 / PROJECTS — HORIZONTAL DECK (LIVE + CODE REPOS)
+           =============================================================== -->
+      <section class="page" id="projects" data-label="PROJECTS">
+        <div class="page-inner reveal">
+          <div class="section-header">
+            <div class="section-kicker">
+              <span class="kicker-slash">/</span>
+              <span class="kicker-num">04</span>
+              <span class="kicker-label">SELECTED WORKS</span>
+            </div>
+            <div class="section-header-rule" aria-hidden="true"></div>
+            <span class="section-meta">LIVE ON VERCEL · HOSTINGER · GITHUB PAGES + CODE REPOS</span>
+          </div>
+
+          <div class="projects-top-bar">
+            <h2 class="section-title">SHIPPED <span class="text-accent">PROJECTS.</span></h2>
+
+            <div class="projects-controls">
+              <div class="project-filters" id="project-filters" role="tablist" aria-label="Filter projects">
+                <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ALL</button>
+                <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">WEB</button>
+                <button type="button" class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">MOBILE</button>
+                <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">SYSTEMS</button>
+              </div>
+
+              <div class="deck-nav" aria-label="Scroll projects deck">
+                <button type="button" class="deck-arrow" id="deck-prev" aria-label="Previous projects">←</button>
+                <span class="deck-counter" id="deck-counter">01 / 10</span>
+                <button type="button" class="deck-arrow" id="deck-next" aria-label="Next projects">→</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="projects-deck" id="projects-deck" tabindex="0" aria-label="Projects horizontal deck"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 05 / SKILLS
+           =============================================================== -->
+      <section class="page page-tinted" id="skills" data-label="SKILLS">
+        <div class="page-inner reveal">
+          <div class="section-header">
+            <div class="section-kicker">
+              <span class="kicker-slash">/</span>
+              <span class="kicker-num">05</span>
+              <span class="kicker-label">CAPABILITIES &amp; STACK</span>
+            </div>
+            <div class="section-header-rule" aria-hidden="true"></div>
+            <span class="section-meta">HTML · CSS · JAVASCRIPT · PYTHON · PHP · KOTLIN · VERCEL</span>
+          </div>
+
+          <div class="skills-layout">
+            <div class="skills-intro">
+              <h2 class="section-title">TOOLS OF <span class="text-accent">THE CRAFT.</span></h2>
+              <p class="skills-lead">
+                A production-tested toolkit spanning editorial web interfaces, Python FastAPI &amp; PHP backends, native Android clients, and cloud deployments.
+              </p>
+              <div class="discipline-cards" id="discipline-cards"></div>
+            </div>
+
+            <div class="skills-matrix" id="skills-matrix"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 06 / CONTACT (+ INLINE COLOPHON)
+           =============================================================== -->
+      <section class="page" id="contact" data-label="CONTACT">
+        <div class="page-inner reveal">
+          <div class="section-header">
+            <div class="section-kicker">
+              <span class="kicker-slash">/</span>
+              <span class="kicker-num">06</span>
+              <span class="kicker-label">GET IN TOUCH</span>
+            </div>
+            <div class="section-header-rule" aria-hidden="true"></div>
+            <span class="availability-pill paper-sheet" id="contact-availability">
+              <span class="status-dot"></span>
+              <span id="availability-text">Available for Full-Time &amp; Freelance Roles</span>
+            </span>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info">
+              <h2 class="section-title">LET'S BUILD SOMETHING <span class="text-accent">WORTH REMEMBERING.</span></h2>
+              <p class="contact-desc">
+                Have a software role, freelance build, or creative technical challenge in mind? Send a message directly through the live Python FastAPI endpoint.
+              </p>
+
+              <div class="direct-email-card paper-sheet">
+                <span class="direct-label">DIRECT EMAIL</span>
+                <div class="direct-email-row">
+                  <a href="mailto:johnspencer.milano@example.com" class="direct-email-link" id="contact-email-link">
+                    johnspencer.milano@example.com
+                  </a>
+                  <button type="button" class="btn-copy" id="copy-email-btn">COPY</button>
+                </div>
+              </div>
+
+              <div class="social-links-list" id="contact-socials"></div>
+            </div>
+
+            <form class="contact-form paper-sheet" id="contact-form" novalidate>
+              <div class="form-row-2">
+                <label class="field">
+                  <span class="field-label">01 / YOUR NAME</span>
+                  <input type="text" name="name" required minlength="2" placeholder="Jane Doe" autocomplete="name" />
+                </label>
+                <label class="field">
+                  <span class="field-label">02 / EMAIL ADDRESS</span>
+                  <input type="email" name="email" required placeholder="jane@company.com" autocomplete="email" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">03 / SUBJECT</span>
+                <input type="text" name="subject" placeholder="Developer Role / Project Collaboration" />
+              </label>
+
+              <label class="field">
+                <span class="field-label">04 / MESSAGE</span>
+                <textarea name="message" rows="3" required minlength="10" placeholder="Tell me about the project, timeline, or opportunity..."></textarea>
+              </label>
+
+              <div class="form-footer">
+                <button type="submit" class="btn-primary" id="contact-submit-btn">
+                  <span>SEND MESSAGE</span>
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10h12M11 5l5 5-5 5"/>
+                  </svg>
+                </button>
+                <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <footer class="contact-colophon">
+            <span>JM. / <span id="footer-year">2026</span> · HTML, CSS, JS, WEBGL &amp; PYTHON FASTAPI</span>
+            <div class="contact-colophon-links">
+              <a href="/cv">WEB CV</a>
+              <a href="/api/resume.pdf" download>PDF RESUME</a>
+              <a href="#home">BACK TO TOP ↑</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: RESUME QUICK PREVIEW -->
   <div class="modal-backdrop" id="resume-modal" hidden role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
     <div class="modal-dialog modal-resume paper-sheet">
       <div class="modal-top">
@@ -545,12 +597,7 @@
       </div>
 
       <div class="modal-actions-bar">
-        <a href="/api/resume.pdf" class="btn-primary" download>
-          <span>DOWNLOAD ATS PDF</span>
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/>
-          </svg>
-        </a>
+        <a href="/api/resume.pdf" class="btn-primary" download>DOWNLOAD ATS PDF ↓</a>
         <a href="/cv" class="btn-outline">OPEN FULL INTERACTIVE CV →</a>
         <a href="/api/resume.pdf?inline=1" target="_blank" rel="noopener" class="btn-ghost">PREVIEW RAW PDF ↗</a>
       </div>
@@ -564,7 +611,7 @@
     <div class="modal-dialog modal-project paper-sheet">
       <div class="modal-top">
         <div>
-          <span class="modal-kicker" id="project-modal-kicker">/ 01 FULL-STACK</span>
+          <span class="modal-kicker" id="project-modal-kicker">/ 01 WEB</span>
           <h3 class="modal-title" id="project-modal-title">Project Title</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close project modal">✕</button>
@@ -574,7 +621,10 @@
   </div>
 
   <script src="/js/paper-shader.js" defer></script>
+  <script src="/js/pager.js" defer></script>
+  <script src="/js/nav.js" defer></script>
   <script src="/js/card3d.js" defer></script>
+  <script src="/js/hero-light.js" defer></script>
   <script src="/js/main.js" defer></script>
 </body>
 </html>

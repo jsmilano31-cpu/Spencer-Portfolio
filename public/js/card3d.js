@@ -1,11 +1,9 @@
 /**
- * Interactive 3D Tilt, Dynamic Offset Shadow & Layered Parallax for the Joker Card.
- * Preserves the signature ~8.5deg editorial resting tilt while driving:
- *   - 3D rotateX / rotateY card tilt
- *   - Opposite-shifting physical drop shadow (.jc-shadow)
- *   - Specular lighting coordinates (--lx, --ly, --ry)
- *   - Multi-depth portrait, signature, crimson circle & compass star parallax
- *   - Shared normalized pointer state on window.JMPointer for paper-shader.js
+ * Interactive 3D Tilt & Layered Parallax for the Vintage Joker Playing Card.
+ * Shares live geometry, rotation, tilt & lift on `window.JMCard` so
+ * `hero-light.js` can project an exact directional WebGL shadow onto the
+ * crimson circle, bars, and paper behind the card, and pauses cleanly when
+ * the Hero page is not active.
  */
 (function () {
   const scene = document.getElementById('joker-card-scene');
@@ -13,10 +11,21 @@
   if (!scene || !card) return;
 
   window.JMPointer = window.JMPointer || { x: 0.5, y: 0.5, active: false };
+  window.JMCard = window.JMCard || {
+    cx: 0,
+    cy: 0,
+    w: 360,
+    h: 520,
+    rot: (8.5 * Math.PI) / 180,
+    rx: 0,
+    ry: 0,
+    lift: 22,
+    radius: 20,
+    dirty: true,
+    animating: false,
+  };
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
-
   const shadowLayer = document.getElementById('joker-card-shadow');
   const portraitLayer = document.getElementById('joker-portrait-layer');
   const signatureLayer = document.getElementById('joker-signature');
@@ -24,7 +33,15 @@
   const compassStar = document.getElementById('parallax-star');
 
   const isMobileViewport = () => window.innerWidth <= 900;
-  const baseRotateZ = () => (isMobileViewport() ? 4.5 : 8.5);
+  const baseRotateZ = () => (isMobileViewport() ? 4.0 : 8.5);
+  const degToRad = (d) => (d * Math.PI) / 180;
+
+  let heroActive = true;
+
+  if (prefersReducedMotion) {
+    window.JMCard.rot = degToRad(baseRotateZ());
+    return;
+  }
 
   const state = {
     targetRX: 0,
@@ -44,11 +61,27 @@
   }
 
   function startLoop() {
-    if (state.rafId !== null) return;
+    if (!heroActive || state.rafId !== null) return;
+    window.JMCard.animating = true;
     state.rafId = requestAnimationFrame(tick);
   }
 
+  function syncShaderState(rzDeg, liftPx) {
+    window.JMCard.rot = degToRad(rzDeg);
+    window.JMCard.rx = degToRad(state.currentRX);
+    window.JMCard.ry = degToRad(state.currentRY);
+    window.JMCard.lift = 22 + Math.abs(liftPx) * 1.4;
+    window.JMCard.dirty = true;
+    if (window.JMHeroLight) window.JMHeroLight.tick();
+  }
+
   function tick() {
+    if (!heroActive) {
+      state.rafId = null;
+      window.JMCard.animating = false;
+      return;
+    }
+
     const ease = state.hovering ? 0.14 : 0.08;
     state.currentRX += (state.targetRX - state.currentRX) * ease;
     state.currentRY += (state.targetRY - state.currentRY) * ease;
@@ -56,7 +89,7 @@
     state.currentPY += (state.targetPY - state.currentPY) * ease;
 
     const rz = baseRotateZ() - state.currentRY * 0.12;
-    const lift = state.hovering ? -7 : 0;
+    const lift = state.hovering ? -8 : 0;
 
     card.style.transform =
       `translate3d(0, ${lift.toFixed(2)}px, 0) ` +
@@ -65,34 +98,34 @@
       `rotateY(${state.currentRY.toFixed(2)}deg)`;
 
     card.style.setProperty('--ry', state.currentRY.toFixed(2));
+    syncShaderState(rz, lift);
 
-    // Move cast shadow opposite to tilt so lifting an edge pushes the shadow away
+    // Fallback CSS shadow movement when WebGL hero shader is absent
     if (shadowLayer) {
-      const sx = 14 - state.currentRY * 2.1;
-      const sy = 28 + state.currentRX * 2.1 + (state.hovering ? 10 : 0);
-      const scale = state.hovering ? 0.96 : 0.98;
-      shadowLayer.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, -36px) scale(${scale})`;
+      const sx = -20 - state.currentRY * 2.2;
+      const sy = 26 + state.currentRX * 2.2 + (state.hovering ? 10 : 0);
+      shadowLayer.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, -36px) scale(0.98)`;
     }
 
     if (portraitLayer) {
       portraitLayer.style.transform =
-        `translate3d(${(state.currentPX * 7).toFixed(2)}px, ${(state.currentPY * 5).toFixed(2)}px, 14px)`;
+        `translate3d(${(state.currentPX * 6).toFixed(2)}px, ${(state.currentPY * 4.5).toFixed(2)}px, 14px)`;
     }
 
     if (signatureLayer) {
       signatureLayer.style.transform =
-        `translate3d(${(state.currentPX * 13).toFixed(2)}px, ${(state.currentPY * 9).toFixed(2)}px, 28px) rotate(-4deg)`;
+        `translate3d(${(state.currentPX * 12).toFixed(2)}px, ${(state.currentPY * 8).toFixed(2)}px, 28px) rotate(-4deg)`;
     }
 
     if (crimsonCircle) {
       crimsonCircle.style.transform =
-        `translate3d(${(-state.currentPX * 16).toFixed(2)}px, ${(-state.currentPY * 14).toFixed(2)}px, 0)`;
+        `translate3d(${(-state.currentPX * 14).toFixed(2)}px, ${(-state.currentPY * 12).toFixed(2)}px, 0)`;
     }
 
     if (compassStar) {
       compassStar.setAttribute(
         'transform',
-        `translate(${(592 - state.currentPX * 10).toFixed(1)} ${(312 - state.currentPY * 10).toFixed(1)})`
+        `translate(${(592 - state.currentPX * 9).toFixed(1)} ${(312 - state.currentPY * 9).toFixed(1)})`
       );
     }
 
@@ -110,9 +143,8 @@
       state.currentPY = 0;
       card.style.transform = `rotateZ(${baseRotateZ()}deg)`;
       card.style.setProperty('--ry', '0');
-      if (shadowLayer) {
-        shadowLayer.style.transform = 'translate3d(14px, 28px, -36px) scale(0.98)';
-      }
+      syncShaderState(baseRotateZ(), 0);
+      window.JMCard.animating = false;
       state.rafId = null;
       return;
     }
@@ -127,6 +159,7 @@
   }
 
   function handlePointerMove(e) {
+    if (!heroActive) return;
     updateGlobalPointer(e);
     const rect = card.getBoundingClientRect();
     const nx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
@@ -157,10 +190,10 @@
   scene.addEventListener('pointermove', handlePointerMove);
   scene.addEventListener('pointerleave', handlePointerLeave);
 
-  // Subtle ambient hero parallax when moving cursor across the hero section
   const hero = document.getElementById('home');
   if (hero) {
     hero.addEventListener('pointermove', (e) => {
+      if (!heroActive) return;
       updateGlobalPointer(e);
       if (state.hovering) return;
       const rect = hero.getBoundingClientRect();
@@ -176,9 +209,19 @@
     hero.addEventListener('pointerleave', handlePointerLeave);
   }
 
+  document.addEventListener('pagechange', (e) => {
+    heroActive = e.detail?.id === 'home';
+    if (!heroActive && state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = null;
+      window.JMCard.animating = false;
+    }
+  });
+
   window.addEventListener('resize', () => {
     if (!state.hovering) {
       card.style.transform = `rotateZ(${baseRotateZ()}deg)`;
+      syncShaderState(baseRotateZ(), 0);
     }
   });
 })();

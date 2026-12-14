@@ -1,17 +1,16 @@
 /**
  * JM. Portfolio Interactive Controller
- * Hydrates content from `/api/portfolio`, handles theme toggling, scroll-spy,
- * project filtering, modals, resume preview, and `/api/contact` form submissions.
+ * Hydrates all 6 full-screen pages from `/api/portfolio`, renders the horizontal
+ * Projects Deck (live Vercel/Hostinger/GitHub Pages screenshots + code-only covers),
+ * handles theme toggle, modals, email copy, and `/api/contact` submissions.
  */
 (function () {
   let portfolioData = null;
   let activeFilter = 'all';
+  let filteredProjects = [];
 
   const els = {
-    header: document.getElementById('site-header'),
     themeToggle: document.getElementById('theme-toggle'),
-    mobileMenuBtn: document.getElementById('mobile-menu-btn'),
-    mobileNav: document.getElementById('mobile-nav'),
     openResumeBtn: document.getElementById('open-resume-modal'),
     resumeModal: document.getElementById('resume-modal'),
     resumeModalBody: document.getElementById('resume-modal-body'),
@@ -20,8 +19,11 @@
     projectModalKicker: document.getElementById('project-modal-kicker'),
     projectModalTitle: document.getElementById('project-modal-title'),
     projectModalBody: document.getElementById('project-modal-body'),
-    projectsGrid: document.getElementById('projects-grid'),
+    projectsDeck: document.getElementById('projects-deck'),
     projectFilters: document.getElementById('project-filters'),
+    deckPrev: document.getElementById('deck-prev'),
+    deckNext: document.getElementById('deck-next'),
+    deckCounter: document.getElementById('deck-counter'),
     contactForm: document.getElementById('contact-form'),
     contactStatus: document.getElementById('contact-status'),
     contactSubmitBtn: document.getElementById('contact-submit-btn'),
@@ -34,6 +36,14 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function hostBadgeClass(host) {
+    const h = String(host || '').toLowerCase();
+    if (h.includes('hostinger')) return 'is-hostinger';
+    if (h.includes('vercel')) return 'is-vercel';
+    if (h.includes('github')) return 'is-github-pages';
+    return '';
   }
 
   /* ========================================================================
@@ -50,70 +60,7 @@
   }
 
   /* ========================================================================
-     Measure --nav-right so the top-right dark close-up panel & tall bar
-     always begin cleanly to the right of `05 CONTACT` (zero contrast overlap)
-     ======================================================================== */
-  function syncNavBoundary() {
-    const nav = document.getElementById('main-nav');
-    if (!nav || window.innerWidth <= 1120) return;
-    const rect = nav.getBoundingClientRect();
-    if (rect.width > 0) {
-      document.documentElement.style.setProperty('--nav-right', `${Math.ceil(rect.right)}px`);
-    }
-  }
-
-  /* ========================================================================
-     Header Scroll State, Scroll-Spy & Mobile Drawer
-     ======================================================================== */
-  function initNavigation() {
-    syncNavBoundary();
-    window.addEventListener('resize', syncNavBoundary, { passive: true });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncNavBoundary);
-    }
-    const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link'));
-    const sections = navLinks
-      .map((link) => document.getElementById(link.dataset.section))
-      .filter(Boolean);
-
-    function onScroll() {
-      if (els.header) {
-        els.header.classList.toggle('is-scrolled', window.scrollY > 24);
-      }
-
-      const scrollPos = window.scrollY + window.innerHeight * 0.34;
-      let currentId = 'home';
-      for (const sec of sections) {
-        if (sec.offsetTop <= scrollPos) {
-          currentId = sec.id;
-        }
-      }
-      navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.dataset.section === currentId);
-      });
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    if (els.mobileMenuBtn && els.mobileNav) {
-      els.mobileMenuBtn.addEventListener('click', () => {
-        const isOpen = !els.mobileNav.hidden;
-        els.mobileNav.hidden = isOpen;
-        els.mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
-      });
-
-      els.mobileNav.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => {
-          els.mobileNav.hidden = true;
-          els.mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-  }
-
-  /* ========================================================================
-     Render Portfolio Sections from `/api/portfolio`
+     Hydrate Identity, About, Experience/CV, Skills & Menu
      ======================================================================== */
   function renderIdentity(data) {
     const id = data.identity;
@@ -128,20 +75,17 @@
     const cardRole = document.getElementById('card-role');
     if (cardRole) cardRole.textContent = id.role.toUpperCase();
 
-    const stamp = document.getElementById('hero-stamp-text');
-    if (stamp) stamp.textContent = `${id.monogram}. / ${id.year}`;
-
     const footerYear = document.getElementById('footer-year');
     if (footerYear) footerYear.textContent = id.year;
+
+    const menuYear = document.getElementById('menu-year');
+    if (menuYear) menuYear.textContent = `${id.monogram}. / ${id.year}`;
 
     const bioEl = document.getElementById('hero-bio');
     if (bioEl && id.heroBio && id.shortName) {
       const safeBio = escapeHtml(id.heroBio);
       const safeName = escapeHtml(id.shortName);
-      bioEl.innerHTML = safeBio.replace(
-        safeName,
-        `<span class="bio-highlight">${safeName}</span>`
-      );
+      bioEl.innerHTML = safeBio.replace(safeName, `<span class="bio-highlight">${safeName}</span>`);
     }
 
     const avail = document.getElementById('availability-text');
@@ -166,125 +110,245 @@
         )
         .join('');
     }
+
+    const menuMeta = document.getElementById('menu-meta-links');
+    if (menuMeta && Array.isArray(id.socials)) {
+      menuMeta.innerHTML = [
+        `<a href="mailto:${escapeHtml(id.email)}">${escapeHtml(id.email)}</a>`,
+        ...id.socials.map(
+          (s) =>
+            `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)} — ${escapeHtml(s.handle)} ↗</a>`
+        ),
+      ].join('');
+    }
   }
 
-  function renderAbout(data) {
+  function renderAboutAndExperience(data) {
     const about = data.about;
-    if (!about) return;
+    if (about) {
+      const summaryEl = document.getElementById('about-summary');
+      if (summaryEl) summaryEl.textContent = about.summary;
 
-    const summaryEl = document.getElementById('about-summary');
-    if (summaryEl) summaryEl.textContent = about.summary;
+      const extEl = document.getElementById('about-extended');
+      if (extEl) extEl.textContent = about.extended;
 
-    const extEl = document.getElementById('about-extended');
-    if (extEl) extEl.textContent = about.extended;
+      const principlesEl = document.getElementById('about-principles');
+      if (principlesEl && Array.isArray(about.principles)) {
+        principlesEl.innerHTML = about.principles.map((p) => `<li>${escapeHtml(p)}</li>`).join('');
+      }
 
-    const principlesEl = document.getElementById('about-principles');
-    if (principlesEl && Array.isArray(about.principles)) {
-      principlesEl.innerHTML = about.principles
-        .map((p) => `<li>${escapeHtml(p)}</li>`)
-        .join('');
+      const statsEl = document.getElementById('about-stats');
+      if (statsEl && Array.isArray(about.stats)) {
+        statsEl.innerHTML = about.stats
+          .map(
+            (st) => `
+            <div class="stat-box">
+              <span class="stat-value">${escapeHtml(st.value)}</span>
+              <span class="stat-label">${escapeHtml(st.label)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
     }
 
-    const statsEl = document.getElementById('about-stats');
-    if (statsEl && Array.isArray(about.stats)) {
-      statsEl.innerHTML = about.stats
-        .map(
-          (st) => `
-          <div class="stat-box">
-            <span class="stat-value">${escapeHtml(st.value)}</span>
-            <span class="stat-label">${escapeHtml(st.label)}</span>
-          </div>
-        `
-        )
-        .join('');
-    }
+    // Discipline cards inside About & Skills
+    const discHtml = (data.disciplines || [])
+      .map(
+        (d) => `
+        <div class="discipline-mini-card paper-sheet">
+          <strong><span>${escapeHtml(d.index)} /</span>${escapeHtml(d.title)}</strong>
+          <p>${escapeHtml(d.description)}</p>
+        </div>
+      `
+      )
+      .join('');
 
-    const timelineEl = document.getElementById('about-timeline');
-    if (timelineEl) {
-      const expItems = (data.experience || []).slice(0, 2).map((e) => ({
-        period: e.period,
-        title: e.role,
-        org: `${e.organization} · ${e.location}`,
-        summary: e.summary,
-      }));
-      const eduItems = (data.education || []).slice(0, 1).map((ed) => ({
-        period: ed.period,
-        title: ed.degree,
-        org: `${ed.institution} · ${ed.location}`,
-        summary: ed.details,
-      }));
-      timelineEl.innerHTML = [...expItems, ...eduItems]
+    const aboutDisc = document.getElementById('about-disciplines');
+    if (aboutDisc) aboutDisc.innerHTML = discHtml;
+
+    const skillsDisc = document.getElementById('discipline-cards');
+    if (skillsDisc) skillsDisc.innerHTML = discHtml;
+
+    // Page 03: Experience & CV
+    const expTimeline = document.getElementById('exp-timeline');
+    if (expTimeline) {
+      expTimeline.innerHTML = (data.experience || [])
         .map(
-          (item) => `
+          (e) => `
           <article class="timeline-item">
-            <span class="timeline-period">${escapeHtml(item.period)}</span>
-            <h3 class="timeline-role">${escapeHtml(item.title)}</h3>
-            <p class="timeline-org">${escapeHtml(item.org)}</p>
-            <p class="timeline-summary">${escapeHtml(item.summary)}</p>
+            <span class="timeline-period">${escapeHtml(e.period)}</span>
+            <h3 class="timeline-role">${escapeHtml(e.role)}</h3>
+            <p class="timeline-org">${escapeHtml(e.organization)} · ${escapeHtml(e.location)}</p>
+            <p class="timeline-summary">${escapeHtml(e.summary)}</p>
           </article>
         `
         )
         .join('');
     }
-  }
 
-  function renderProjects(filter = 'all') {
-    if (!portfolioData || !els.projectsGrid) return;
-    const allProjects = portfolioData.projects || [];
-    const list =
-      filter === 'all'
-        ? allProjects
-        : allProjects.filter((p) => p.category === filter);
-
-    els.projectsGrid.innerHTML = list
-      .map(
-        (p) => `
-        <article class="project-card paper-sheet" data-project-id="${escapeHtml(p.id)}">
-          <div class="project-card-top">
-            <span class="project-idx">/ ${escapeHtml(p.index)}</span>
-            <span class="project-meta-tag">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.year)}</span>
-          </div>
-          <h3 class="project-title">${escapeHtml(p.title)}</h3>
-          <p class="project-tagline">${escapeHtml(p.tagline)}</p>
-          <p class="project-summary">${escapeHtml(p.summary)}</p>
-          <p class="project-impact">${escapeHtml(p.impact)}</p>
-          <div class="tag-row">
-            ${(p.stack || []).map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-          <div class="project-card-actions">
-            <button type="button" class="project-detail-btn" data-open-project="${escapeHtml(p.id)}">
-              READ CASE STUDY →
-            </button>
-            <div class="project-ext-links">
-              <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">CODE ↗</a>
-              <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">LIVE ↗</a>
-            </div>
-          </div>
-        </article>
-      `
-      )
-      .join('');
-
-    els.projectsGrid.querySelectorAll('[data-open-project]').forEach((btn) => {
-      btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
-    });
-  }
-
-  function renderSkills(data) {
-    const discWrap = document.getElementById('discipline-cards');
-    if (discWrap && Array.isArray(data.disciplines)) {
-      discWrap.innerHTML = data.disciplines
+    const expEdu = document.getElementById('exp-education');
+    if (expEdu) {
+      expEdu.innerHTML = (data.education || [])
         .map(
-          (d) => `
-          <div class="discipline-mini-card paper-sheet">
-            <strong><span>${escapeHtml(d.index)} /</span>${escapeHtml(d.title)}</strong>
-            <p>${escapeHtml(d.description)}</p>
-          </div>
+          (ed) => `
+          <article class="timeline-item">
+            <span class="timeline-period">${escapeHtml(ed.period)}</span>
+            <h3 class="timeline-role">${escapeHtml(ed.degree)}</h3>
+            <p class="timeline-org">${escapeHtml(ed.institution)} · ${escapeHtml(ed.location)}</p>
+          </article>
         `
         )
         .join('');
     }
 
+    const expCerts = document.getElementById('exp-certifications');
+    if (expCerts) {
+      expCerts.innerHTML = (data.certifications || [])
+        .map(
+          (c) => `
+          <div class="cert-item">
+            <span>${escapeHtml(c.title)}</span>
+            <span class="cert-year">${escapeHtml(c.year)}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+  }
+
+  /* ========================================================================
+     Page 04: Horizontal Projects Deck
+     ======================================================================== */
+  function updateDeckUI() {
+    if (!els.projectsDeck || !filteredProjects.length) return;
+    const deck = els.projectsDeck;
+    const firstCard = deck.querySelector('.project-card');
+    const step = firstCard ? firstCard.offsetWidth + 20 : 320;
+    const activeCardIdx = Math.min(
+      filteredProjects.length - 1,
+      Math.max(0, Math.round(deck.scrollLeft / Math.max(step, 1)))
+    );
+
+    if (els.deckCounter) {
+      const pad = (n) => String(n).padStart(2, '0');
+      els.deckCounter.textContent = `${pad(activeCardIdx + 1)} / ${pad(filteredProjects.length)}`;
+    }
+    if (els.deckPrev) els.deckPrev.disabled = deck.scrollLeft <= 4;
+    if (els.deckNext) {
+      els.deckNext.disabled = deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 8;
+    }
+  }
+
+  function scrollDeckBy(dir) {
+    if (!els.projectsDeck) return;
+    const firstCard = els.projectsDeck.querySelector('.project-card');
+    const step = firstCard ? firstCard.offsetWidth + 20 : 340;
+    els.projectsDeck.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+
+  function renderProjects(filter = 'all') {
+    if (!portfolioData || !els.projectsDeck) return;
+    const allProjects = portfolioData.projects || [];
+    filteredProjects =
+      filter === 'all' ? allProjects : allProjects.filter((p) => p.category === filter);
+
+    els.projectsDeck.innerHTML = filteredProjects
+      .map((p) => {
+        const hasShot = Boolean(p.thumbnail);
+        const host = p.host || (p.liveUrl ? 'LIVE' : 'CODE');
+        const coverHtml = hasShot
+          ? `<div class="project-cover">
+               <img src="${escapeHtml(p.thumbnail)}" alt="Screenshot of ${escapeHtml(p.title)}" loading="lazy" />
+               <div class="cover-badges">
+                 <span class="host-badge ${hostBadgeClass(host)}">${escapeHtml(host)}</span>
+                 ${p.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
+               </div>
+             </div>`
+          : `<div class="project-cover project-cover-typo">
+               <div class="cover-badges">
+                 <span class="host-badge">${escapeHtml(host)}</span>
+                 ${p.privateRepo ? '<span class="private-badge">🔒 PRIVATE REPO</span>' : ''}
+               </div>
+               <div class="typo-big-idx">${escapeHtml(p.index)}</div>
+               <div>
+                 <div class="typo-cover-title">${escapeHtml(p.title)}</div>
+                 <div class="typo-cover-sub">${escapeHtml((p.stack || []).slice(0, 3).join(' · '))}</div>
+               </div>
+             </div>`;
+
+        const links = [];
+        if (p.liveUrl) {
+          links.push(
+            `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">LIVE ↗</a>`
+          );
+        }
+        if (!p.privateRepo && p.repoUrl) {
+          links.push(
+            `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">CODE ↗</a>`
+          );
+        } else if (p.privateRepo) {
+          links.push(`<span class="project-private-note">CODE PRIVATE</span>`);
+        }
+
+        return `
+          <article class="project-card paper-sheet" data-project-id="${escapeHtml(p.id)}">
+            ${coverHtml}
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-idx">/ ${escapeHtml(p.index)}</span>
+                <span>${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.year)}</span>
+              </div>
+              <h3 class="project-title">${escapeHtml(p.title)}</h3>
+              <p class="project-tagline">${escapeHtml(p.tagline)}</p>
+              <div class="tag-row">
+                ${(p.stack || [])
+                  .slice(0, 4)
+                  .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
+                  .join('')}
+              </div>
+              <div class="project-card-actions">
+                <button type="button" class="project-detail-btn" data-open-project="${escapeHtml(p.id)}">
+                  DETAILS →
+                </button>
+                <div class="project-ext-links">${links.join('')}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    els.projectsDeck.scrollTo({ left: 0, behavior: 'auto' });
+    els.projectsDeck.querySelectorAll('[data-open-project]').forEach((btn) => {
+      btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
+    });
+    requestAnimationFrame(updateDeckUI);
+  }
+
+  function initProjectsDeck() {
+    if (els.deckPrev) els.deckPrev.addEventListener('click', () => scrollDeckBy(-1));
+    if (els.deckNext) els.deckNext.addEventListener('click', () => scrollDeckBy(1));
+    if (els.projectsDeck) {
+      els.projectsDeck.addEventListener('scroll', updateDeckUI, { passive: true });
+    }
+
+    // Left / Right arrow keys scroll the deck while on the Projects page
+    window.addEventListener('keydown', (e) => {
+      if (!window.JMPager || window.JMPager.getIndex() !== 3) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollDeckBy(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollDeckBy(-1);
+      }
+    });
+  }
+
+  function renderSkills(data) {
     const matrixEl = document.getElementById('skills-matrix');
     if (matrixEl && Array.isArray(data.skills)) {
       matrixEl.innerHTML = data.skills
@@ -365,14 +429,12 @@
   function openModal(modalEl) {
     if (!modalEl) return;
     modalEl.hidden = false;
-    document.body.style.overflow = 'hidden';
   }
 
   function closeAllModals() {
     [els.resumeModal, els.projectModal].forEach((m) => {
       if (m) m.hidden = true;
     });
-    document.body.style.overflow = '';
   }
 
   function openProjectModal(projectId) {
@@ -380,24 +442,44 @@
     const project = (portfolioData.projects || []).find((p) => p.id === projectId);
     if (!project) return;
 
-    els.projectModalKicker.textContent = `/ ${project.index} ${project.categoryLabel} · ${project.year}`;
+    const host = project.host || 'CODE';
+    els.projectModalKicker.textContent = `/ ${project.index} ${project.categoryLabel} · ${host} · ${project.year}`;
     els.projectModalTitle.textContent = project.title;
+
+    const actionBtns = [];
+    if (project.liveUrl) {
+      actionBtns.push(
+        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">LAUNCH LIVE SITE ↗</a>`
+      );
+    }
+    if (!project.privateRepo && project.repoUrl) {
+      actionBtns.push(
+        `<a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline">VIEW SOURCE CODE ↗</a>`
+      );
+    } else if (project.privateRepo) {
+      actionBtns.push(`<span class="private-badge" style="padding:8px 12px;">🔒 PRIVATE REPOSITORY</span>`);
+    }
+
     els.projectModalBody.innerHTML = `
-      <p class="project-tagline">${escapeHtml(project.tagline)}</p>
-      <p class="project-summary">${escapeHtml(project.summary)}</p>
-      <p class="project-impact">${escapeHtml(project.impact)}</p>
+      ${
+        project.thumbnail
+          ? `<img src="${escapeHtml(project.thumbnail)}" alt="${escapeHtml(project.title)} preview" style="width:100%;border-radius:6px;border:1px solid var(--rule-strong);" />`
+          : ''
+      }
+      <p class="project-tagline" style="-webkit-line-clamp:unset;font-weight:600;color:var(--ink);">${escapeHtml(project.tagline)}</p>
+      <p class="project-summary" style="margin:0;color:var(--ink-muted);font-size:0.9rem;">${escapeHtml(project.summary)}</p>
+      ${project.impact ? `<p class="project-impact" style="margin:0;padding:10px 12px;background:var(--accent-glow);border-left:2.5px solid var(--accent);font-size:0.84rem;font-weight:600;">${escapeHtml(project.impact)}</p>` : ''}
       <div>
-        <strong style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.12em;color:var(--accent);">KEY ENGINEERING HIGHLIGHTS</strong>
-        <ul style="margin-top:10px;">
+        <strong style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.12em;color:var(--accent);">KEY HIGHLIGHTS</strong>
+        <ul style="margin-top:8px;">
           ${(project.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
         </ul>
       </div>
       <div class="tag-row">
         ${(project.stack || []).map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join('')}
       </div>
-      <div class="modal-actions-bar" style="margin-bottom:0;padding-top:8px;">
-        <a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">LAUNCH LIVE DEMO ↗</a>
-        <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline">VIEW SOURCE CODE ↗</a>
+      <div class="modal-actions-bar" style="margin-bottom:0;padding-top:6px;align-items:center;">
+        ${actionBtns.join('')}
       </div>
     `;
     openModal(els.projectModal);
@@ -469,7 +551,7 @@
       };
 
       if (payload.name.length < 2 || payload.message.length < 10) {
-        els.contactStatus.textContent = 'Please provide your name and a message of at least 10 characters.';
+        els.contactStatus.textContent = 'Please enter your name and a message of at least 10 characters.';
         els.contactStatus.className = 'form-status is-error';
         return;
       }
@@ -509,7 +591,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       portfolioData = await res.json();
       renderIdentity(portfolioData);
-      renderAbout(portfolioData);
+      renderAboutAndExperience(portfolioData);
       renderProjects(activeFilter);
       renderSkills(portfolioData);
       renderResumeModal(portfolioData);
@@ -519,8 +601,8 @@
   }
 
   initTheme();
-  initNavigation();
   initModalsAndFilters();
+  initProjectsDeck();
   initContact();
   loadPortfolio();
 })();
