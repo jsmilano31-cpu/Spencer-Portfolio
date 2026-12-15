@@ -130,7 +130,6 @@
       setText('card-full-name', id.fullName.toUpperCase());
       setText('card-role', id.role.toUpperCase());
       setText('footer-year', id.year);
-      setText('menu-year', `${id.monogram}. / ${id.year}`);
       setText('availability-text', id.availability);
 
       const bioEl = document.getElementById('hero-bio');

@@ -1,57 +1,95 @@
 /**
  * Frontend Controller (`nav-controller.js`)
  * Minimalist corner navigation, right-edge page rail, live counter, and
- * non-blocking Dark Obsidian Silhouette MENU dropdown.
+ * Gooey Plus (+) liquid icon reveal menu with hover blob sync.
  */
 (function () {
-  const menuWrap = document.getElementById('corner-menu-wrap');
+  const gooeyNav = document.getElementById('gooey-nav');
   const menuBtn = document.getElementById('menu-toggle');
-  const menuDropdown = document.getElementById('menu-dropdown');
+  const gooeyItems = Array.from(document.querySelectorAll('.gooey-item'));
+  const gooeyPageItems = Array.from(document.querySelectorAll('.gooey-item[data-page-index]'));
   const railButtons = Array.from(document.querySelectorAll('.rail-tick'));
-  const menuLinks = Array.from(document.querySelectorAll('.menu-page-link'));
   const counterNum = document.getElementById('counter-num');
   const counterLabel = document.getElementById('counter-label');
   const scrollHint = document.getElementById('corner-scroll-hint');
 
+  const blobMap = new Map();
+  document.querySelectorAll('.gooey-sat-blob[data-blob]').forEach((blob) => {
+    blobMap.set(blob.dataset.blob, blob);
+  });
+
   let isOpen = false;
 
-  function openDropdown() {
-    if (!menuDropdown || isOpen) return;
-    isOpen = true;
-    menuDropdown.hidden = false;
-    requestAnimationFrame(() => menuDropdown.classList.add('is-open'));
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+  function clearBlobHovers() {
+    blobMap.forEach((b) => b.classList.remove('is-hovered'));
   }
 
-  function closeDropdown() {
-    if (!menuDropdown || !isOpen) return;
+  function openMenu() {
+    if (!gooeyNav || isOpen) return;
+    isOpen = true;
+    gooeyNav.classList.add('is-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    gooeyItems.forEach((item) => item.setAttribute('tabindex', '0'));
+  }
+
+  function closeMenu() {
+    if (!gooeyNav || !isOpen) return;
     isOpen = false;
-    menuDropdown.classList.remove('is-open');
+    gooeyNav.classList.remove('is-open');
+    clearBlobHovers();
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    setTimeout(() => {
-      if (!isOpen) menuDropdown.hidden = true;
-    }, 220);
+    gooeyItems.forEach((item) => item.setAttribute('tabindex', '-1'));
   }
 
   if (menuBtn) {
     menuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (isOpen) closeDropdown();
-      else openDropdown();
+      if (isOpen) closeMenu();
+      else openMenu();
     });
+
+    menuBtn.addEventListener('mouseenter', () => gooeyNav && gooeyNav.classList.add('is-hub-hovered'));
+    menuBtn.addEventListener('mouseleave', () => gooeyNav && gooeyNav.classList.remove('is-hub-hovered'));
   }
 
-  // Click anywhere outside the dropdown closes it cleanly
+  // Synchronize crisp icon hover/focus with its underlying SVG-filtered liquid blob
+  gooeyItems.forEach((item) => {
+    const blob = blobMap.get(item.dataset.blob);
+    if (blob) {
+      const enter = () => blob.classList.add('is-hovered');
+      const leave = () => blob.classList.remove('is-hovered');
+      item.addEventListener('mouseenter', enter);
+      item.addEventListener('mouseleave', leave);
+      item.addEventListener('focus', enter);
+      item.addEventListener('blur', leave);
+    }
+
+    item.addEventListener('click', (e) => {
+      const rawIdx = item.dataset.pageIndex;
+      closeMenu();
+      if (rawIdx !== undefined && window.JMPager) {
+        const idx = Number(rawIdx);
+        if (!Number.isNaN(idx)) {
+          e.preventDefault();
+          window.JMPager.go(idx);
+        }
+      }
+    });
+  });
+
+  // Click anywhere outside the gooey orbs closes cleanly
   document.addEventListener('click', (e) => {
-    if (!isOpen || !menuWrap) return;
-    if (!menuWrap.contains(e.target)) {
-      closeDropdown();
+    if (!isOpen || !gooeyNav) return;
+    const hitTrigger = menuBtn && menuBtn.contains(e.target);
+    const hitItem = gooeyItems.some((el) => el.contains(e.target));
+    if (!hitTrigger && !hitItem) {
+      closeMenu();
     }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) {
-      closeDropdown();
+      closeMenu();
       if (menuBtn) menuBtn.focus();
     }
   });
@@ -61,18 +99,6 @@
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.pageIndex);
       if (!Number.isNaN(idx) && window.JMPager) {
-        window.JMPager.go(idx);
-      }
-    });
-  });
-
-  // Dropdown page links snap to target page & close dropdown
-  menuLinks.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const idx = Number(link.dataset.pageIndex);
-      closeDropdown();
-      if (!Number.isNaN(idx) && window.JMPager) {
-        e.preventDefault();
         window.JMPager.go(idx);
       }
     });
@@ -101,8 +127,10 @@
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
 
-    menuLinks.forEach((link, i) => {
-      link.classList.toggle('is-active', i === index);
+    gooeyPageItems.forEach((link) => {
+      const active = Number(link.dataset.pageIndex) === index;
+      link.classList.toggle('is-active', active);
+      link.setAttribute('aria-current', active ? 'page' : 'false');
     });
 
     if (scrollHint) {
@@ -118,7 +146,7 @@
   document.addEventListener('pagechange', (e) => {
     const { index, total, label } = e.detail;
     syncNavState(index, total, label);
-    closeDropdown();
+    closeMenu();
   });
 
   if (window.JMPager) {

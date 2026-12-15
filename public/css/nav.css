@@ -1,6 +1,9 @@
 /* ==========================================================================
-   MINIMALIST CORNER NAVIGATION + COMPACT DARK OBSIDIAN SILHOUETTE DROPDOWN
-   Light-mode only; dropdown floats cleanly beneath MENU without covering page.
+   MINIMALIST CORNER NAVIGATION + GOOEY PLUS (+) LIQUID ICON REVEAL MENU
+   Two synchronized layers:
+     1. `.gooey-blobs`  — SVG metaball filter (`#gooey-ink`) for liquid stretch
+     2. `.gooey-items`  — Unfiltered crisp vector icons + hover label tooltips
+   Fans leftward along top-right corridor on desktop; vertical on mobile <=580px.
    ========================================================================== */
 
 .corner-chrome {
@@ -13,6 +16,14 @@
 .corner-chrome a,
 .corner-chrome button {
   pointer-events: auto;
+}
+
+.gooey-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /* Top-Left: JM. Monogram Mark */
@@ -37,217 +48,252 @@
   color: var(--accent);
 }
 
-/* Top-Right: Menu Trigger + Anchored Floating Silhouette Dropdown */
-.corner-menu-wrap {
+/* ==========================================================================
+   TOP-RIGHT: GOOEY PLUS (+) LIQUID ICON REVEAL
+   ========================================================================== */
+.gooey-nav {
+  --hub: 44px;
+  --sat: 40px;
+  --step: 49px;
+  --pad: 28px;
+  --d: 1;
+  --m: 1;
   position: fixed;
-  top: clamp(12px, 1.9dvh, 22px);
+  top: clamp(12px, 1.8dvh, 22px);
   right: clamp(18px, 2.8vw, 38px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  pointer-events: auto;
+  width: var(--hub);
+  height: var(--hub);
+  z-index: 70;
+  pointer-events: none;
 }
 
-.menu-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 15px;
-  border-radius: 999px;
-  background: #141312;
-  color: #f4f0e8;
-  border: 1px solid rgba(255, 250, 240, 0.18);
-  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.42);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-editorial);
+/* Layer 1: SVG Gooey Metaball Blobs */
+.gooey-blobs {
+  position: absolute;
+  top: calc(var(--pad) * -1);
+  right: calc(var(--pad) * -1);
+  width: calc(var(--step) * 7 + var(--hub) + var(--pad) * 2 + 24px);
+  height: calc(var(--hub) + var(--pad) * 2);
+  filter: url(#gooey-ink);
+  pointer-events: none;
 }
 
-.menu-trigger:hover,
-.menu-trigger[aria-expanded='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-.menu-bars {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 3.5px;
-  width: 13px;
-}
-
-.menu-bars span {
-  display: block;
-  height: 1.5px;
-  width: 100%;
-  background: currentColor;
-  transition: transform 0.22s var(--ease-editorial), opacity 0.2s ease;
-}
-
-.menu-trigger[aria-expanded='true'] .menu-bars span:first-child {
-  transform: translateY(2.5px) rotate(45deg);
-}
-
-.menu-trigger[aria-expanded='true'] .menu-bars span:last-child {
-  transform: translateY(-2.5px) rotate(-45deg);
-}
-
-/* Compact Dark Obsidian Silhouette Dropdown Card (non-blocking) */
-.menu-dropdown {
-  margin-top: 10px;
-  width: min(278px, calc(100vw - 28px));
-  border-radius: 10px;
-  padding: 12px 12px 14px;
-  background:
-    radial-gradient(circle at 92% 8%, rgba(154, 28, 22, 0.34) 0%, transparent 56%),
-    rgba(19, 17, 16, 0.96);
-  color: #f4efe6;
-  border: 1px solid rgba(255, 250, 240, 0.14);
-  border-top: 2px solid var(--accent);
-  box-shadow:
-    0 24px 52px -12px rgba(0, 0, 0, 0.56),
-    0 6px 18px -4px rgba(0, 0, 0, 0.34);
-  backdrop-filter: blur(12px);
-  opacity: 0;
-  transform: translateY(-8px) scale(0.98);
-  transform-origin: top right;
-  transition: opacity 0.2s ease, transform 0.24s var(--ease-editorial);
-}
-
-.menu-dropdown[hidden] {
-  display: none;
-}
-
-.menu-dropdown.is-open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.menu-dropdown-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2px 8px 8px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 250, 240, 0.1);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-  color: rgba(244, 239, 230, 0.54);
-}
-
-.menu-dropdown-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.menu-page-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 5px;
-  color: rgba(244, 239, 230, 0.84);
-  transition: background-color 0.16s ease, color 0.16s ease, transform 0.18s var(--ease-editorial);
-}
-
-.menu-page-link-left {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.menu-link-num {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: #e06158;
-}
-
-.menu-link-text {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.menu-active-dot {
-  width: 6px;
-  height: 6px;
+.gooey-blob {
+  position: absolute;
   border-radius: 50%;
+  background: #141312;
+  will-change: transform, background-color;
+}
+
+.gooey-hub-blob {
+  top: var(--pad);
+  right: var(--pad);
+  width: var(--hub);
+  height: var(--hub);
+  transition:
+    transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.24s ease;
+}
+
+.gooey-nav.is-open .gooey-hub-blob,
+.gooey-nav.is-hub-hovered .gooey-hub-blob {
   background: var(--accent);
-  opacity: 0;
-  transition: opacity 0.2s ease;
 }
 
-.menu-page-link:hover {
-  background: rgba(255, 250, 240, 0.08);
-  color: #fff;
-  transform: translateX(3px);
+.gooey-nav.is-open .gooey-hub-blob {
+  transform: scale(0.95);
 }
 
-.menu-page-link.is-active {
-  background: rgba(154, 28, 22, 0.22);
-  color: #fff;
+.gooey-sat-blob {
+  top: calc(var(--pad) + (var(--hub) - var(--sat)) * 0.5);
+  right: calc(var(--pad) + (var(--hub) - var(--sat)) * 0.5);
+  width: var(--sat);
+  height: var(--sat);
+  transform: translate3d(0, 0, 0) scale(0.55);
+  transition:
+    transform 0.44s cubic-bezier(0.5, -0.1, 0.75, 0.6) calc((7 - var(--d)) * 22ms),
+    background-color 0.2s ease;
 }
 
-.menu-page-link.is-active .menu-active-dot {
-  opacity: 1;
+.gooey-nav.is-open .gooey-sat-blob {
+  transform: translate3d(calc(var(--d) * var(--step) * -1), 0, 0) scale(1);
+  transition:
+    transform 0.56s cubic-bezier(0.34, 1.44, 0.64, 1) calc((var(--d) - 1) * 32ms),
+    background-color 0.2s ease;
 }
 
-.menu-dropdown-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 250, 240, 0.1);
+.gooey-nav.is-open .gooey-sat-blob.is-hovered {
+  background: var(--accent);
+  transform: translate3d(calc(var(--d) * var(--step) * -1), 0, 0) scale(1.14);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.18s ease;
 }
 
-.menu-action-btn {
+/* Layer 2: Crisp Unfiltered Icon Buttons & Hover Labels */
+.gooey-items {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gooey-item {
+  position: absolute;
+  top: calc((var(--hub) - var(--sat)) * 0.5);
+  right: calc((var(--hub) - var(--sat)) * 0.5);
+  width: var(--sat);
+  height: var(--sat);
+  border-radius: 50%;
+  color: #f4efe6;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 8px 8px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-align: center;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(0.55);
+  transition:
+    transform 0.44s cubic-bezier(0.5, -0.1, 0.75, 0.6) calc((7 - var(--d)) * 22ms),
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
 }
 
-.menu-action-pdf {
-  background: var(--accent);
+.gooey-nav.is-open .gooey-item {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(calc(var(--d) * var(--step) * -1), 0, 0) scale(1);
+  transition:
+    transform 0.56s cubic-bezier(0.34, 1.44, 0.64, 1) calc((var(--d) - 1) * 32ms),
+    opacity 0.24s ease calc((var(--d) - 1) * 28ms + 70ms),
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.gooey-nav.is-open .gooey-item:hover,
+.gooey-nav.is-open .gooey-item:focus-visible {
   color: #fff;
-  border: 1px solid var(--accent);
+  transform: translate3d(calc(var(--d) * var(--step) * -1), 0, 0) scale(1.14);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.18s ease;
+  z-index: 4;
 }
 
-.menu-action-pdf:hover {
-  background: #b9241b;
+/* Active Page Crisp Halo Ring */
+.gooey-nav.is-open .gooey-item.is-active {
+  box-shadow: 0 0 0 2px var(--accent), 0 8px 18px -6px rgba(154, 28, 22, 0.55);
 }
 
-.menu-action-cv {
-  background: rgba(255, 250, 240, 0.07);
+.gooey-nav.is-open .gooey-item-cv {
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 230, 0.28);
+}
+
+/* Main Plus (+) Hub Trigger */
+.gooey-trigger {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--hub);
+  height: var(--hub);
+  border-radius: 50%;
+  background: transparent;
   color: #f4efe6;
-  border: 1px solid rgba(255, 250, 240, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: auto;
+  box-shadow:
+    inset 0 0 0 1.25px rgba(244, 239, 230, 0.26),
+    0 10px 24px -6px rgba(0, 0, 0, 0.48);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
 }
 
-.menu-action-cv:hover {
-  background: #f4efe6;
-  color: #121212;
+.gooey-trigger:hover {
+  transform: scale(1.06);
 }
 
-/* Right-Edge Page Rail (01–06 Ticks with Hover Labels) */
+.gooey-plus {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gooey-plus span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.gooey-plus span:last-child {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.gooey-nav.is-open .gooey-plus {
+  transform: rotate(135deg);
+}
+
+/* Floating Hover Name Tooltip Pills (Crisp & Unfiltered!) */
+.gooey-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, -5px) scale(0.94);
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #141312;
+  color: #faf6ef;
+  border: 1px solid rgba(255, 250, 240, 0.16);
+  border-top: 1.5px solid var(--accent);
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.48);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-editorial);
+}
+
+.gooey-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: #141312;
+  border-top: 1.5px solid var(--accent);
+  border-left: 1.5px solid var(--accent);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.gooey-nav.is-open .gooey-item:hover .gooey-tooltip,
+.gooey-nav.is-open .gooey-item:focus-visible .gooey-tooltip,
+.gooey-nav:not(.is-open) .gooey-trigger:hover .gooey-tooltip-hub,
+.gooey-nav:not(.is-open) .gooey-trigger:focus-visible .gooey-tooltip-hub {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Prevent hub "MENU" tooltip from lingering once menu is open */
+.gooey-nav.is-open .gooey-tooltip-hub {
+  opacity: 0 !important;
+}
+
+/* ==========================================================================
+   RIGHT-EDGE PAGE RAIL (01–06 Ticks with Hover Labels)
+   ========================================================================== */
 .page-rail {
   position: fixed;
   right: clamp(10px, 1.2vw, 22px);
@@ -314,7 +360,9 @@
   transform: translateX(0);
 }
 
-/* Bottom-Left: Minimal Scroll / Next Cue */
+/* ==========================================================================
+   BOTTOM CORNER CUES (Scroll Hint + Live Counter)
+   ========================================================================== */
 .corner-scroll-hint {
   position: fixed;
   bottom: clamp(12px, 1.8dvh, 22px);
@@ -368,7 +416,6 @@
   background: var(--rule-strong);
 }
 
-/* Bottom-Right: Live Editorial Page Counter (01 / 06 · HOME) */
 .corner-counter {
   position: fixed;
   bottom: clamp(12px, 1.8dvh, 22px);
@@ -397,6 +444,21 @@
   color: var(--ink);
 }
 
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .gooey-blobs {
+    filter: none;
+  }
+
+  .gooey-sat-blob,
+  .gooey-item,
+  .gooey-plus {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Tablet */
 @media (max-width: 820px) {
   .page-rail,
   .scroll-rule {
@@ -404,15 +466,62 @@
   }
 }
 
-@media (max-width: 560px) {
+/* Narrow Mobile: Vertical Downward Gooey Cascade + Left-Side Tooltips */
+@media (max-width: 580px) {
   .corner-brand {
     top: 12px;
     left: 14px;
   }
 
-  .corner-menu-wrap {
+  .gooey-nav {
+    --hub: 42px;
+    --sat: 38px;
+    --step: 46px;
     top: 10px;
     right: 12px;
+  }
+
+  .gooey-blobs {
+    width: calc(var(--hub) + var(--pad) * 2);
+    height: calc(var(--step) * 7 + var(--hub) + var(--pad) * 2 + 24px);
+  }
+
+  .gooey-sat-blob,
+  .gooey-item {
+    transition-delay: calc((7 - var(--m)) * 20ms);
+  }
+
+  .gooey-nav.is-open .gooey-sat-blob,
+  .gooey-nav.is-open .gooey-item {
+    transform: translate3d(0, calc(var(--m) * var(--step)), 0) scale(1);
+    transition-delay: calc((var(--m) - 1) * 30ms);
+  }
+
+  .gooey-nav.is-open .gooey-sat-blob.is-hovered,
+  .gooey-nav.is-open .gooey-item:hover,
+  .gooey-nav.is-open .gooey-item:focus-visible {
+    transform: translate3d(0, calc(var(--m) * var(--step)), 0) scale(1.12);
+    transition-delay: 0ms;
+  }
+
+  .gooey-tooltip {
+    top: 50%;
+    left: auto;
+    right: calc(100% + 10px);
+    transform: translate(6px, -50%) scale(0.95);
+  }
+
+  .gooey-tooltip::before {
+    top: 50%;
+    left: auto;
+    right: -4.5px;
+    transform: translateY(-50%) rotate(135deg);
+  }
+
+  .gooey-nav.is-open .gooey-item:hover .gooey-tooltip,
+  .gooey-nav.is-open .gooey-item:focus-visible .gooey-tooltip,
+  .gooey-nav:not(.is-open) .gooey-trigger:hover .gooey-tooltip-hub {
+    transform: translate(0, -50%) scale(1);
   }
 
   .corner-scroll-hint {
