@@ -1,713 +1,390 @@
 /* ==========================================================================
-   PAGE 02 — EDITORIAL DEVELOPER DOSSIER & INTERACTIVE CRAFT BLUEPRINT
-   Breaks out of plain text-and-div layouts with architectural SVG geometry,
-   icon-led principle & metric cards, and a high-contrast dark obsidian
-   interactive pipeline blueprint featuring recognizable tech brand logos.
+   PAGE 02 — CONCEPT B: SWISS TYPOGRAPHIC INDEX & HAIRLINE ACCORDION
+   Zero floating cards, zero drop shadows, zero dark dashboard boxes.
+   Pure editorial typography, 1px hairline rules, and monochrome fine-line
+   ink SVG icons resting directly on the warm WebGL archival paper canvas.
    ========================================================================== */
 
-#about {
-  isolation: isolate;
-}
-
-/* Subtle Decorative Architectural Drafting Backdrop (Non-Interactive) */
-.about-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.about-draft-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--ink);
-  opacity: 0.22;
-}
-
-.about-ghost-num {
-  position: absolute;
-  right: clamp(20px, 4vw, 72px);
-  bottom: clamp(-24px, -2dvh, 0px);
-  font-family: var(--font-display);
-  font-size: clamp(8rem, 17vw, 15.5rem);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: rgba(18, 16, 14, 0.045);
-  user-select: none;
-}
-
-#about .page-inner {
-  position: relative;
-  z-index: 2;
-}
-
-/* Two-Zone Editorial Spread */
-.about-spread {
+/* Upper Band: Display Headline Left + Calm Editorial Manifesto Right */
+.swiss-hero-band {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.02fr);
-  gap: clamp(20px, 3.2vw, 48px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(18px, 3dvh, 32px);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
-/* ==========================================================================
-   LEFT COLUMN: MANIFESTO + METADATA RIBBON + PRINCIPLE CARDS + METRIC STRIP
-   ========================================================================== */
-.about-manifesto {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.7dvh, 18px);
-  min-width: 0;
-}
-
-.about-display-title {
+.swiss-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, min(2.8vw, 4.9dvh), 2.82rem);
-  line-height: 0.94;
+  font-size: clamp(1.65rem, min(2.95vw, 4.9dvh), 2.95rem);
+  line-height: 0.96;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
-/* Live Metadata Ribbon with Icons */
-.about-meta-ribbon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-}
-
-.about-meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--rule-strong);
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.about-meta-chip svg {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.about-meta-chip.is-live {
-  border-color: rgba(35, 134, 54, 0.35);
-  background: rgba(35, 134, 54, 0.08);
-  color: #1c6b2d;
-}
-
-.meta-pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #238636;
-  box-shadow: 0 0 0 3px rgba(35, 134, 54, 0.22);
-}
-
-/* Concise Crimson-Ruled Lead Quote */
-.about-lead {
-  position: relative;
+.swiss-lead {
   margin: 0;
-  padding: 2px 0 2px 16px;
-  border-left: 2.5px solid var(--accent);
-  font-size: clamp(0.88rem, min(1.12vw, 1.95dvh), 1.06rem);
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--ink);
+  font-size: clamp(0.9rem, min(1.15vw, 2.05dvh), 1.08rem);
+  line-height: 1.58;
+  font-weight: 400;
+  color: var(--ink-muted);
+  max-width: 480px;
 }
 
-/* 3-Column Icon-Led Principle Cards */
-.principle-grid {
+/* Lower Band: Hairline-Divided Dossier Left + Interactive Accordion Right */
+.swiss-grid-band {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 12px);
-}
-
-.principle-card {
-  position: relative;
-  padding: clamp(10px, 1.45dvh, 14px) clamp(10px, 1.1vw, 14px);
-  border-radius: 7px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  transition: transform 0.22s var(--ease-editorial), border-color 0.2s ease, box-shadow 0.22s ease;
-}
-
-.principle-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule-strong));
-}
-
-.principle-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.principle-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 5px;
-  background: var(--accent-glow);
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.principle-num {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
-}
-
-.principle-title {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(0.76rem, 0.92vw, 0.85rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink-strong);
-}
-
-.principle-detail {
-  margin: 0;
-  font-size: clamp(0.7rem, 0.82vw, 0.77rem);
-  line-height: 1.38;
-  color: var(--ink-muted);
-}
-
-/* Framed Telemetry Metric Strip */
-.about-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 12px);
-}
-
-.stat-card {
-  position: relative;
-  padding: clamp(9px, 1.3dvh, 13px) clamp(10px, 1.1vw, 14px);
-  border-radius: 7px;
-  border-top: 2px solid var(--ink-strong);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.stat-card:first-child {
-  border-top-color: var(--accent);
-}
-
-.stat-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.stat-value {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, min(2.1vw, 3.2dvh), 1.9rem);
-  line-height: 1;
-  color: var(--ink-strong);
-}
-
-.stat-icon {
-  color: var(--accent);
-  opacity: 0.82;
-  display: inline-flex;
-  align-items: center;
-}
-
-.stat-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  line-height: 1.3;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(22px, 3.8vw, 56px);
+  padding-top: clamp(18px, 3dvh, 32px);
+  align-items: start;
 }
 
 /* ==========================================================================
-   RIGHT COLUMN: DARK OBSIDIAN INTERACTIVE "CRAFT BLUEPRINT" SPECIMEN CARD
+   LEFT COLUMN: SWISS TYPOGRAPHIC DOSSIER & MONOCHROME TOOL ICONS
    ========================================================================== */
-.craft-blueprint {
-  position: relative;
-  overflow: hidden;
-  border-radius: 10px;
-  padding: clamp(14px, 2.2dvh, 24px) clamp(16px, 2vw, 24px);
-  background:
-    radial-gradient(circle at 92% 10%, rgba(154, 28, 22, 0.36) 0%, transparent 52%),
-    linear-gradient(rgba(255, 250, 240, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 250, 240, 0.032) 1px, transparent 1px),
-    linear-gradient(155deg, #171514 0%, #0e0d0c 100%);
-  background-size: auto, 24px 24px, 24px 24px, auto;
-  color: #f4efe6;
-  border: 1px solid rgba(255, 250, 240, 0.14);
-  border-top: 2.5px solid var(--accent);
-  box-shadow: var(--shadow-card);
+.swiss-dossier {
+  padding-right: clamp(18px, 3vw, 44px);
+  border-right: 1px solid var(--rule-strong);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.6dvh, 16px);
-  min-width: 0;
+  gap: clamp(18px, 2.8dvh, 28px);
 }
 
-/* Subtle Corner Registration Crosshairs */
-.bp-corner {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  pointer-events: none;
-  opacity: 0.36;
-}
-
-.bp-corner::before,
-.bp-corner::after {
-  content: '';
-  position: absolute;
-  background: #f4efe6;
-}
-
-.bp-corner::before {
-  top: 4px;
-  left: 0;
-  width: 9px;
-  height: 1px;
-}
-
-.bp-corner::after {
-  top: 0;
-  left: 4px;
-  width: 1px;
-  height: 9px;
-}
-
-.bp-corner-tl { top: 8px; left: 8px; }
-.bp-corner-br { bottom: 8px; right: 8px; }
-
-/* Blueprint Top Header Bar */
-.blueprint-head {
+.dossier-rows {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: clamp(8px, 1.2dvh, 11px);
-  border-bottom: 1px solid rgba(255, 250, 240, 0.11);
+  flex-direction: column;
 }
 
-.blueprint-kicker {
+.dossier-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: baseline;
+  gap: 10px;
+  padding: clamp(9px, 1.45dvh, 14px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dossier-row:first-child {
+  padding-top: 2px;
+}
+
+.dossier-key {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.dossier-key::after {
+  content: ' /';
+  color: var(--rule-strong);
+}
+
+.dossier-val {
+  font-family: var(--font-sans);
+  font-size: clamp(0.84rem, 0.98vw, 0.94rem);
+  font-weight: 500;
+  color: var(--ink-strong);
+  line-height: 1.35;
+}
+
+.dossier-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: #e2645a;
+  gap: 7px;
 }
 
-.blueprint-kicker-dot {
+.dossier-status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 8px rgba(226, 100, 90, 0.8);
-}
-
-.blueprint-badge {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(244, 239, 230, 0.6);
-  padding: 3px 8px;
-  border-radius: 3px;
-  border: 1px solid rgba(255, 250, 240, 0.14);
-  background: rgba(255, 250, 240, 0.04);
-}
-
-/* Interactive 3-Node SVG Pipeline Schematic */
-.blueprint-schematic {
-  position: relative;
-  padding: clamp(4px, 0.6dvh, 8px) 0;
-}
-
-.blueprint-track-svg {
-  position: absolute;
-  top: 50%;
-  left: 16%;
-  width: 68%;
-  height: 16px;
-  transform: translateY(-50%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bp-flow-base {
-  stroke: rgba(255, 250, 240, 0.16);
-  stroke-width: 1.5;
-}
-
-.bp-flow-pulse {
-  stroke: #d94c42;
-  stroke-width: 2;
-  stroke-dasharray: 6 10;
-  animation: blueprint-flow 1.8s linear infinite;
-}
-
-@keyframes blueprint-flow {
-  from { stroke-dashoffset: 32; }
-  to { stroke-dashoffset: 0; }
-}
-
-.blueprint-nodes {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(7px, 1vw, 12px);
-}
-
-.bp-node {
-  position: relative;
-  padding: clamp(8px, 1.2dvh, 12px) clamp(8px, 0.9vw, 11px);
-  border-radius: 7px;
-  background: rgba(26, 24, 22, 0.94);
-  border: 1px solid rgba(255, 250, 240, 0.14);
-  color: rgba(244, 239, 230, 0.78);
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  transition: transform 0.2s var(--ease-editorial), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bp-node:hover {
-  transform: translateY(-2px);
-  border-color: rgba(226, 100, 90, 0.55);
-  color: #fff;
-}
-
-.bp-node.is-active {
-  background: linear-gradient(150deg, rgba(154, 28, 22, 0.34) 0%, rgba(28, 22, 21, 0.98) 100%);
-  border-color: #d94c42;
-  color: #fff;
-  box-shadow: 0 10px 24px -10px rgba(154, 28, 22, 0.65);
-}
-
-.bp-node-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.bp-node-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 5px;
-  background: rgba(255, 250, 240, 0.07);
-  color: #e2645a;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.bp-node.is-active .bp-node-icon {
-  background: var(--accent);
-  color: #fff;
-}
-
-.bp-node-num {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(244, 239, 230, 0.5);
-}
-
-.bp-node.is-active .bp-node-num {
-  color: #f39a94;
-}
-
-.bp-node-label {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.bp-node-sub {
-  font-size: 0.68rem;
-  line-height: 1.25;
-  color: rgba(244, 239, 230, 0.56);
-}
-
-.bp-node.is-active .bp-node-sub {
-  color: rgba(244, 239, 230, 0.8);
-}
-
-/* Dynamic Active Pillar Readout Panel */
-.blueprint-readout {
-  flex: 1;
-  padding: clamp(12px, 1.8dvh, 18px);
-  border-radius: 8px;
-  background: rgba(255, 250, 240, 0.04);
-  border: 1px solid rgba(255, 250, 240, 0.1);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.5dvh, 14px);
-}
-
-.readout-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.readout-emblem {
-  width: 38px;
-  height: 38px;
-  border-radius: 7px;
-  background: linear-gradient(145deg, var(--accent) 0%, #6f120e 100%);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 8px 18px -6px rgba(154, 28, 22, 0.65);
-}
-
-.readout-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, min(1.3vw, 2.2dvh), 1.2rem);
-  letter-spacing: -0.01em;
-  color: #faf6ef;
-}
-
-.readout-desc {
-  margin: 4px 0 0;
-  font-size: clamp(0.75rem, 0.88vw, 0.84rem);
-  line-height: 1.45;
-  color: rgba(244, 239, 230, 0.76);
-}
-
-/* Real Brand Tech Logo Badges Row */
-.blueprint-tools-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.blueprint-mini-label {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: rgba(244, 239, 230, 0.48);
-  text-transform: uppercase;
-}
-
-.blueprint-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tech-logo-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 9px;
-  border-radius: 5px;
-  background: rgba(255, 250, 240, 0.06);
-  border: 1px solid rgba(255, 250, 240, 0.14);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #f4efe6;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-}
-
-.tech-logo-chip:hover {
-  background: rgba(255, 250, 240, 0.12);
-  border-color: rgba(255, 250, 240, 0.3);
-  transform: translateY(-1px);
-}
-
-.tech-logo-chip svg {
-  width: 15px;
-  height: 15px;
   flex-shrink: 0;
 }
 
-/* Segmented Craft Focus Bars */
-.blueprint-meters {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  padding-top: clamp(8px, 1.1dvh, 10px);
-  border-top: 1px dashed rgba(255, 250, 240, 0.12);
-}
-
-.meter-item {
+/* Monochrome Fine-Line Ink Tool Strip */
+.swiss-tools-block {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-.meter-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  letter-spacing: 0.08em;
-  color: rgba(244, 239, 230, 0.62);
-}
-
-.meter-val {
-  color: #f39a94;
-  font-weight: 600;
-}
-
-.meter-bar {
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.1);
-  overflow: hidden;
-}
-
-.meter-fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent) 0%, #e06158 100%);
-  transition: width 0.38s var(--ease-editorial);
-}
-
-/* Blueprint Footer with Watermarked Signature & CTA */
-.blueprint-foot {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: clamp(8px, 1.2dvh, 11px);
-  border-top: 1px solid rgba(255, 250, 240, 0.11);
-}
-
-.blueprint-motto-wrap {
-  display: inline-flex;
-  align-items: center;
   gap: 10px;
 }
 
-.blueprint-sig {
-  height: 22px;
-  width: auto;
-  filter: invert(1) brightness(1.3);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.blueprint-motto {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
-  color: rgba(244, 239, 230, 0.54);
-}
-
-.blueprint-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 4px;
-  background: var(--accent);
-  color: #fff;
+.swiss-tools-label {
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.swiss-tool-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 18px);
+}
+
+.mono-tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--ink);
+  opacity: 0.78;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.22s var(--ease-editorial);
+}
+
+.mono-tool:hover,
+.mono-tool:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.mono-tool svg {
+  width: 21px;
+  height: 21px;
+}
+
+.mono-tool-tip {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: #141312;
+  color: #f4efe6;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s var(--ease-editorial);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.18s var(--ease-editorial);
+  z-index: 5;
 }
 
-.blueprint-cta:hover {
-  background: #ba251d;
-  transform: translateY(-1px);
+.mono-tool:hover .mono-tool-tip,
+.mono-tool:focus-visible .mono-tool-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
-/* Reduced motion */
+/* ==========================================================================
+   RIGHT COLUMN: INTERACTIVE HAIRLINE EDITORIAL ACCORDION
+   ========================================================================== */
+.swiss-accordion {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.accordion-row {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.accordion-trigger {
+  width: 100%;
+  padding: clamp(13px, 2dvh, 20px) 2px;
+  display: grid;
+  grid-template-columns: 32px 24px 1fr 22px;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: var(--ink-strong);
+  transition: color 0.2s ease;
+}
+
+.accordion-trigger:hover .accordion-title {
+  color: var(--accent);
+}
+
+.accordion-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  opacity: 0.85;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.accordion-row.is-open .accordion-icon {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.accordion-title {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, min(1.12vw, 2dvh), 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+/* Crisp Animated + / − Hairline Sign */
+.accordion-sign {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  justify-self: end;
+  color: var(--ink-muted);
+}
+
+.accordion-sign::before,
+.accordion-sign::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: translateY(-50%);
+  transition: transform 0.28s var(--ease-editorial), opacity 0.22s ease;
+}
+
+.accordion-sign::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.accordion-row.is-open .accordion-sign {
+  color: var(--accent);
+}
+
+.accordion-row.is-open .accordion-sign::after {
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 0;
+}
+
+/* Smooth CSS Grid-Row Collapse / Expand */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease-editorial);
+}
+
+.accordion-row.is-open .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+}
+
+.accordion-body {
+  padding: 0 24px clamp(16px, 2.4dvh, 24px) 68px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3dvh, 12px);
+}
+
+.accordion-desc {
+  margin: 0;
+  font-size: clamp(0.84rem, min(1vw, 1.85dvh), 0.94rem);
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.accordion-principle {
+  margin: 0;
+  padding-left: 11px;
+  border-left: 1.5px solid var(--accent);
+  font-size: clamp(0.76rem, 0.88vw, 0.83rem);
+  font-style: italic;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+.accordion-stack {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bp-flow-pulse {
-    animation: none;
+  .accordion-panel {
+    transition: none;
   }
 }
 
 /* ==========================================================================
    RESPONSIVE FITTING (Tablet & Mobile One-Screen Fit)
    ========================================================================== */
-@media (max-width: 1040px) {
-  .about-spread {
+@media (max-width: 960px) {
+  .swiss-hero-band,
+  .swiss-grid-band {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  .about-manifesto {
-    gap: 10px;
+  .swiss-hero-band {
+    padding-bottom: 14px;
   }
 
-  .blueprint-meters,
-  .bp-node-sub {
-    display: none;
+  .swiss-grid-band {
+    padding-top: 14px;
+  }
+
+  .swiss-dossier {
+    padding-right: 0;
+    border-right: none;
+    gap: 12px;
+  }
+
+  .dossier-rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+  }
+
+  .accordion-body {
+    padding: 0 8px 14px 44px;
   }
 }
 
 @media (max-width: 640px) {
-  .about-display-title {
-    font-size: clamp(1.45rem, 6.8vw, 2rem);
+  .swiss-title {
+    font-size: clamp(1.45rem, 6.6vw, 1.95rem);
   }
 
-  .about-meta-ribbon,
-  .principle-grid,
-  .blueprint-sig,
-  .blueprint-motto {
+  .dossier-rows {
+    grid-template-columns: 1fr;
+  }
+
+  .dossier-row:nth-child(4),
+  .accordion-principle {
     display: none;
   }
 
-  .craft-blueprint {
-    padding: 12px 13px;
+  .accordion-trigger {
+    padding: 11px 0;
+    grid-template-columns: 26px 20px 1fr 18px;
     gap: 9px;
   }
 
-  .blueprint-readout {
-    padding: 10px 11px;
-    gap: 8px;
+  .accordion-body {
+    padding: 0 0 12px 35px;
   }
 }

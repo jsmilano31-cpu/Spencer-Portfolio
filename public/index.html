@@ -368,22 +368,9 @@
       </section>
 
       <!-- ===============================================================
-           PAGE 02 / ABOUT — EDITORIAL DOSSIER & INTERACTIVE CRAFT BLUEPRINT
+           PAGE 02 / ABOUT — SWISS TYPOGRAPHIC INDEX & HAIRLINE ACCORDION
            =============================================================== -->
       <section class="page" id="about" data-label="ABOUT">
-        <div class="about-backdrop" aria-hidden="true">
-          <svg class="about-draft-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-            <circle cx="1165" cy="240" r="210" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6"/>
-            <circle cx="1165" cy="240" r="142" stroke="currentColor" stroke-opacity="0.16" stroke-width="0.9"/>
-            <line x1="920" y1="240" x2="1400" y2="240" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.8"/>
-            <line x1="1165" y1="40" x2="1165" y2="490" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.8"/>
-            <g transform="translate(650 165)">
-              <path d="M0 -14 C1 -3 3 -1 14 0 C3 1 1 3 0 14 C-1 3 -3 1 -14 0 C-3 -1 -1 -3 0 -14 Z" fill="currentColor" fill-opacity="0.35"/>
-            </g>
-          </svg>
-          <span class="about-ghost-num">02</span>
-        </div>
-
         <div class="page-inner reveal">
           <div class="section-header">
             <div class="section-kicker">
@@ -395,78 +382,27 @@
             <a href="#experience" class="section-action-link">EXPERIENCE &amp; CV ↓</a>
           </div>
 
-          <div class="about-spread">
-            <!-- Left: Editorial Manifesto + Principle Icon Cards + Metric Strip -->
-            <div class="about-manifesto">
-              <div>
-                <h2 class="about-display-title">
-                  <span class="headline-line ink-fill">ENGINEERING WITH</span>
-                  <span class="headline-line ink-fill-accent">EDITORIAL PRECISION.</span>
-                </h2>
+          <!-- Upper Band: Bold Headline + Calm Unboxed Manifesto -->
+          <div class="swiss-hero-band">
+            <h2 class="swiss-title">
+              <span class="headline-line ink-fill">ENGINEERING WITH</span>
+              <span class="headline-line ink-fill-accent">EDITORIAL PRECISION.</span>
+            </h2>
+            <p class="swiss-lead" id="about-summary"></p>
+          </div>
 
-                <div class="about-meta-ribbon" style="margin-top:clamp(10px, 1.5dvh, 14px);">
-                  <span class="about-meta-chip">
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/>
-                      <circle cx="12" cy="11" r="2.2"/>
-                    </svg>
-                    <span>PHILIPPINES · GMT+8</span>
-                  </span>
-                  <span class="about-meta-chip">
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/>
-                    </svg>
-                    <span>FULL-STACK &amp; CREATIVE DEV</span>
-                  </span>
-                  <span class="about-meta-chip is-live">
-                    <span class="meta-pulse-dot" aria-hidden="true"></span>
-                    <span>OPEN TO ROLES</span>
-                  </span>
-                </div>
+          <!-- Lower Band: Hairline Dossier Left + Interactive Accordion Right -->
+          <div class="swiss-grid-band">
+            <div class="swiss-dossier">
+              <dl class="dossier-rows" id="about-dossier-rows" aria-label="Developer profile index"></dl>
+
+              <div class="swiss-tools-block">
+                <span class="swiss-tools-label">CORE TOOLKIT</span>
+                <div class="swiss-tool-strip" id="about-tool-icons" aria-label="Primary technologies"></div>
               </div>
-
-              <p class="about-lead" id="about-summary"></p>
-
-              <!-- 3 Visual Principle Cards with Custom SVG Emblems -->
-              <div class="principle-grid" id="about-principles" aria-label="Core engineering principles"></div>
-
-              <!-- 3 Framed Metric Cards with Icons -->
-              <div class="about-stats-grid" id="about-stats" aria-label="Key milestones"></div>
             </div>
 
-            <!-- Right: Dark Obsidian Interactive "Craft Blueprint" Specimen -->
-            <aside class="craft-blueprint" id="craft-blueprint" aria-label="Interactive Craft Blueprint">
-              <span class="bp-corner bp-corner-tl" aria-hidden="true"></span>
-              <span class="bp-corner bp-corner-br" aria-hidden="true"></span>
-
-              <div class="blueprint-head">
-                <span class="blueprint-kicker">
-                  <span class="blueprint-kicker-dot" aria-hidden="true"></span>
-                  <span>SPECIMEN 02 · HOW I BUILD</span>
-                </span>
-                <span class="blueprint-badge">DESIGN ↔ CODE ↔ SHIP</span>
-              </div>
-
-              <!-- Interactive 3-Node Pipeline Schematic -->
-              <div class="blueprint-schematic">
-                <svg class="blueprint-track-svg" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true">
-                  <line x1="0" y1="8" x2="400" y2="8" class="bp-flow-base" />
-                  <line x1="0" y1="8" x2="400" y2="8" class="bp-flow-pulse" />
-                </svg>
-                <div class="blueprint-nodes" id="blueprint-nodes" role="tablist" aria-label="Select a craft discipline"></div>
-              </div>
-
-              <!-- Live Active Pillar Readout + Real Brand Tech Logos + Focus Bars -->
-              <div class="blueprint-readout" id="blueprint-readout" role="tabpanel" aria-live="polite"></div>
-
-              <div class="blueprint-foot">
-                <div class="blueprint-motto-wrap">
-                  <img src="/assets/signature.webp" alt="" aria-hidden="true" class="blueprint-sig" loading="lazy" />
-                  <span class="blueprint-motto">FROM SCHEMA TO FINAL PIXEL</span>
-                </div>
-                <a href="#projects" class="blueprint-cta">SEE WORK →</a>
-              </div>
-            </aside>
+            <div class="swiss-accordion" id="about-accordion" role="region" aria-label="Core engineering disciplines"></div>
           </div>
         </div>
       </section>

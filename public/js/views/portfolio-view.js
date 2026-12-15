@@ -11,67 +11,46 @@
   };
 
   const CRAFT_ICONS = {
-    code: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
-    layers: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-    server: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="6.5" rx="1.5"/><rect x="2.5" y="14" width="19" height="6.5" rx="1.5"/><circle cx="6.5" cy="6.8" r="0.9" fill="currentColor"/><circle cx="6.5" cy="17.2" r="0.9" fill="currentColor"/><line x1="11" y1="6.8" x2="18" y2="6.8"/><line x1="11" y1="17.2" x2="18" y2="17.2"/></svg>`,
-    prism: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 21 19 3 19 12 3"/><line x1="12" y1="3" x2="12" y2="19"/></svg>`,
-    bolt: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-    cube: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
-    clock: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
-    rocket: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg>`,
-    gauge: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>`,
+    code: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
+    layers: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 17 12 22 21.5 17"/><polyline points="2.5 12.2 12 17.2 21.5 12.2"/></svg>`,
+    server: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="6.5" rx="1.5"/><rect x="3" y="14" width="18" height="6.5" rx="1.5"/><circle cx="7" cy="6.8" r="0.8" fill="currentColor"/><circle cx="7" cy="17.2" r="0.8" fill="currentColor"/><line x1="11" y1="6.8" x2="17.5" y2="6.8"/><line x1="11" y1="17.2" x2="17.5" y2="17.2"/></svg>`,
   };
 
-  const TECH_LOGOS = {
-    python: {
-      label: 'Python',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M11.9 2C7.4 2 7.7 3.9 7.7 3.9v2h4.3v.6H6s-3-.3-3 4.4c0 4.7 2.6 4.5 2.6 4.5h1.6v-2.2s-.1-2.6 2.6-2.6h4.4s2.5 0 2.5-2.4V4.5S17.1 2 11.9 2Zm-2.4 1.5a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/><path fill="#FFD43B" d="M12.1 22c4.5 0 4.2-1.9 4.2-1.9v-2H12v-.6h6s3 .3 3-4.4c0-4.7-2.6-4.5-2.6-4.5h-1.6v2.2s.1 2.6-2.6 2.6H9.8s-2.5 0-2.5 2.4v3.7S6.9 22 12.1 22Zm2.4-1.5a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg>`,
+  /* Uniform monochrome fine-line ink icons (blends naturally onto archival paper) */
+  const MONO_TOOL_ICONS = [
+    {
+      label: 'PYTHON',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3.2 0-3.5 1.4-3.5 3v2h5v1H6.5C4.5 9 3 10.3 3 12.5S4.3 16 6.2 16H8v-2c0-1.6 1.2-2.8 2.8-2.8h4.2c1.4 0 2.5-1.1 2.5-2.5V6c0-1.6-1.3-3-5.5-3Z"/><path d="M12 21c3.2 0 3.5-1.4 3.5-3v-2h-5v-1h7c2 0 3.5-1.3 3.5-3.5S19.7 8 17.8 8H16v2c0 1.6-1.2 2.8-2.8 2.8H9c-1.4 0-2.5 1.1-2.5 2.5V18c0 1.6 1.3 3 5.5 3Z"/><circle cx="10.2" cy="5.6" r="0.7" fill="currentColor" stroke="none"/><circle cx="13.8" cy="18.4" r="0.7" fill="currentColor" stroke="none"/></svg>`,
     },
-    fastapi: {
-      label: 'FastAPI',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#009688"/><path fill="#fff" d="M13 5.5 7.6 13h4.1l-1 5.5 5.7-7.5h-4.1l.7-5.5Z"/></svg>`,
+    {
+      label: 'JAVASCRIPT',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M10.5 10.5v5a1.5 1.5 0 0 1-3 0"/><path d="M17 11.4a1.6 1.6 0 0 0-3 .6c0 1.6 3.2 1.2 3.2 3a1.8 1.8 0 0 1-3.4.7"/></svg>`,
     },
-    javascript: {
-      label: 'JavaScript',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#F7DF1E"/><path fill="#141312" d="M10.4 16.7c0 1.4-.8 2.1-2.2 2.1-1 0-1.7-.5-2.1-1.2l1.2-.7c.2.4.5.7 1 .7.5 0 .8-.2.8-1v-5.2h1.3v5.3Zm4.8 2.1c-1.4 0-2.3-.7-2.8-1.6l1.2-.7c.3.5.8 1 1.6 1 .7 0 1.1-.3 1.1-.8 0-.6-.5-.8-1.3-1.1l-.4-.2c-1.3-.5-2.1-1.2-2.1-2.5 0-1.3 1-2.2 2.4-2.2 1.1 0 1.9.4 2.4 1.3l-1.2.7c-.3-.5-.6-.7-1.2-.7-.5 0-.9.3-.9.8 0 .5.4.7 1.2 1.1l.4.2c1.5.6 2.3 1.3 2.3 2.6 0 1.5-1.1 2.3-2.7 2.3Z"/></svg>`,
+    {
+      label: 'FASTAPI',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="13 6 8 13 12 13 11 18 16 11 12 11 13 6"/></svg>`,
     },
-    php: {
+    {
       label: 'PHP',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6.5" fill="#777BB4"/><text x="12" y="14.5" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="700" font-family="monospace">php</text></svg>`,
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6"/><path d="M7.5 14v-4h1.6a1.1 1.1 0 0 1 0 2.2H7.5"/><path d="M11.6 10v4M11.6 12h1.8a1 1 0 0 1 1 1v1"/><path d="M16.2 14v-4h1.5a1.1 1.1 0 0 1 0 2.2h-1.5"/></svg>`,
     },
-    kotlin: {
-      label: 'Kotlin',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7F52FF" d="M3 3h18L12 12l9 9H3V3Z"/><path fill="#E44857" d="M3 21 21 3h-9L3 12v9Z"/></svg>`,
+    {
+      label: 'KOTLIN',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="4 4 20 4 12 12 20 20 4 20 4 4"/><line x1="4" y1="12" x2="12" y2="4"/></svg>`,
     },
-    html5: {
-      label: 'HTML5',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E34F26" d="M3.5 3h17l-1.5 16.5L12 21.5l-7-2L3.5 3Z"/><path fill="#fff" d="M7.8 8.3h8.4l-.2 2.1H10l.2 2.1h5.6l-.5 5.1-3.3.9-3.3-.9-.2-2.5h2.1l.1 1.1 1.3.4 1.3-.4.2-1.8H8.3l-.5-6.1Z"/></svg>`,
+    {
+      label: 'WEBGL',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 20.5 7.8 20.5 16.2 12 21 3.5 16.2 3.5 7.8 12 3"/><polyline points="3.5 7.8 12 12.6 20.5 7.8"/><line x1="12" y1="12.6" x2="12" y2="21"/></svg>`,
     },
-    css3: {
-      label: 'CSS3',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#264DE4" d="M3.5 3h17l-1.5 16.5L12 21.5l-7-2L3.5 3Z"/><path fill="#fff" d="M7.6 8.2h8.8l-.2 2.1h-6.4l.2 2h6l-.5 5.2-3.5 1-3.5-1-.2-2.4h2.1l.1 1.1 1.5.4 1.5-.4.2-1.9H8.2l-.6-6.1Z"/></svg>`,
+    {
+      label: 'VERCEL',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 4.5 21 19.5 3 19.5"/></svg>`,
     },
-    webgl: {
-      label: 'WebGL / GLSL',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 21 7.5 21 16.5 12 21.5 3 16.5 3 7.5" fill="none" stroke="#E06158" stroke-width="2"/><polygon points="12 6.5 17.5 9.6 17.5 15.4 12 18.5 6.5 15.4 6.5 9.6" fill="#9A1C16"/></svg>`,
+    {
+      label: 'GITHUB',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6.5-2.8m13 5.3v-3.5a3 3 0 0 0-.8-2.4c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.4 4.5 4.5 0 0 0-.1-3.4s-1.1-.3-3.5 1.3a12.1 12.1 0 0 0-6.4 0C6.8 2.3 5.7 2.6 5.7 2.6a4.5 4.5 0 0 0-.1 3.4 4.8 4.8 0 0 0-1.3 3.4c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.4V21.5"/></svg>`,
     },
-    firebase: {
-      label: 'Firebase',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFA000" d="M5.5 18.5 8 4.2c.1-.7 1.1-.8 1.4-.2l2.7 5.2 2.9-3.2c.4-.5 1.2-.2 1.3.4L18.5 18.5 12 22l-6.5-3.5Z"/><path fill="#FFCA28" d="M5.5 18.5 15.4 8.6l3.1 9.9L12 22l-6.5-3.5Z"/></svg>`,
-    },
-    github: {
-      label: 'GitHub',
-      svg: `<svg viewBox="0 0 24 24" fill="#f4efe6" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>`,
-    },
-    vercel: {
-      label: 'Vercel',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 4 21 20 3 20" fill="#ffffff"/></svg>`,
-    },
-    hostinger: {
-      label: 'Hostinger',
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#673DE6"/><path fill="#fff" d="M8 7h2.5v4h3V7H16v10h-2.5v-4h-3v4H8V7Z"/></svg>`,
-    },
-  };
+  ];
 
   function esc(str) {
     return String(str ?? '')
@@ -184,52 +163,51 @@
 
     renderAboutAndExperience(data) {
       const about = data?.about;
+      const id = data?.identity || {};
       if (about) {
         const summaryEl = document.getElementById('about-summary');
         if (summaryEl) summaryEl.textContent = about.summary;
+      }
 
-        const principlesEl = document.getElementById('about-principles');
-        if (principlesEl) {
-          const cards = Array.isArray(about.principleCards) && about.principleCards.length
-            ? about.principleCards
-            : (about.principles || []).map((p, idx) => ({
-                index: String(idx + 1).padStart(2, '0'),
-                icon: ['prism', 'bolt', 'cube'][idx % 3],
-                title: `Principle ${idx + 1}`,
-                detail: p,
-              }));
-          principlesEl.innerHTML = cards
-            .map(
-              (card) => `
-              <article class="principle-card paper-sheet">
-                <div class="principle-card-top">
-                  <span class="principle-icon">${CRAFT_ICONS[card.icon] || CRAFT_ICONS.prism}</span>
-                  <span class="principle-num">${esc(card.index)}</span>
-                </div>
-                <h3 class="principle-title">${esc(card.title)}</h3>
-                <p class="principle-detail">${esc(card.detail)}</p>
-              </article>
-            `
-            )
-            .join('');
-        }
+      const dossierEl = document.getElementById('about-dossier-rows');
+      if (dossierEl) {
+        const years = about?.stats?.[0]?.value || '03+';
+        const shipped = about?.stats?.[1]?.value || '10+';
+        dossierEl.innerHTML = `
+          <div class="dossier-row">
+            <dt class="dossier-key">BASE</dt>
+            <dd class="dossier-val">${esc(id.location || 'Philippines')} (GMT+8)</dd>
+          </div>
+          <div class="dossier-row">
+            <dt class="dossier-key">FOCUS</dt>
+            <dd class="dossier-val">Full-Stack &amp; Creative Dev</dd>
+          </div>
+          <div class="dossier-row">
+            <dt class="dossier-key">EXPERIENCE</dt>
+            <dd class="dossier-val">${esc(years)} Years · ${esc(shipped)} Shipped</dd>
+          </div>
+          <div class="dossier-row">
+            <dt class="dossier-key">STATUS</dt>
+            <dd class="dossier-val">
+              <span class="dossier-status">
+                <span class="dossier-status-dot" aria-hidden="true"></span>
+                <span>Available for Roles</span>
+              </span>
+            </dd>
+          </div>
+        `;
+      }
 
-        const statsEl = document.getElementById('about-stats');
-        if (statsEl && Array.isArray(about.stats)) {
-          statsEl.innerHTML = about.stats
-            .map(
-              (st, idx) => `
-              <div class="stat-card paper-sheet">
-                <div class="stat-card-top">
-                  <span class="stat-value">${esc(st.value)}</span>
-                  <span class="stat-icon">${CRAFT_ICONS[st.icon] || CRAFT_ICONS[['clock', 'rocket', 'gauge'][idx % 3]]}</span>
-                </div>
-                <span class="stat-label">${esc(st.label)}</span>
-              </div>
-            `
-            )
-            .join('');
-        }
+      const toolStripEl = document.getElementById('about-tool-icons');
+      if (toolStripEl) {
+        toolStripEl.innerHTML = MONO_TOOL_ICONS.map(
+          (t) => `
+            <span class="mono-tool" tabindex="0" aria-label="${esc(t.label)}">
+              ${t.svg}
+              <span class="mono-tool-tip">${esc(t.label)}</span>
+            </span>
+          `
+        ).join('');
       }
 
       const discHtml = (data.disciplines || [])
@@ -295,80 +273,60 @@
       }
     },
 
-    renderCraftBlueprint(disciplines, activeIdx, onSelect) {
-      const nodesWrap = document.getElementById('blueprint-nodes');
-      const readoutWrap = document.getElementById('blueprint-readout');
-      if (!nodesWrap || !readoutWrap || !Array.isArray(disciplines) || !disciplines.length) return;
+    renderAboutAccordion(disciplines, initialOpenIdx, onToggle) {
+      const wrap = document.getElementById('about-accordion');
+      if (!wrap || !Array.isArray(disciplines) || !disciplines.length) return;
 
-      const safeIdx = Math.max(0, Math.min(disciplines.length - 1, activeIdx || 0));
-      const active = disciplines[safeIdx];
-
-      nodesWrap.innerHTML = disciplines
+      wrap.innerHTML = disciplines
         .map((d, idx) => {
-          const isActive = idx === safeIdx;
+          const isOpen = idx === initialOpenIdx;
+          const stackText = Array.isArray(d.stackLine) ? d.stackLine.join(' · ') : '';
           return `
-            <button
-              type="button"
-              class="bp-node ${isActive ? 'is-active' : ''}"
-              data-bp-idx="${idx}"
-              role="tab"
-              aria-selected="${isActive ? 'true' : 'false'}"
-            >
-              <div class="bp-node-top">
-                <span class="bp-node-icon">${CRAFT_ICONS[d.icon] || CRAFT_ICONS.code}</span>
-                <span class="bp-node-num">${esc(d.index)}</span>
+            <article class="accordion-row ${isOpen ? 'is-open' : ''}" data-acc-idx="${idx}">
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="${isOpen ? 'true' : 'false'}"
+                aria-controls="acc-panel-${idx}"
+              >
+                <span class="accordion-num">${esc(d.index)}</span>
+                <span class="accordion-icon">${CRAFT_ICONS[d.icon] || CRAFT_ICONS.code}</span>
+                <span class="accordion-title">${esc(d.title)}</span>
+                <span class="accordion-sign" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" id="acc-panel-${idx}">
+                <div class="accordion-panel-inner">
+                  <div class="accordion-body">
+                    <p class="accordion-desc">${esc(d.description)}</p>
+                    ${d.principle ? `<p class="accordion-principle">${esc(d.principle)}</p>` : ''}
+                    ${stackText ? `<span class="accordion-stack">${esc(stackText)}</span>` : ''}
+                  </div>
+                </div>
               </div>
-              <span class="bp-node-label">${esc(d.shortTitle || d.title)}</span>
-              <span class="bp-node-sub">${esc(d.tagline || '')}</span>
-            </button>
+            </article>
           `;
         })
         .join('');
 
-      nodesWrap.querySelectorAll('.bp-node').forEach((btn) => {
+      wrap.querySelectorAll('.accordion-trigger').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (typeof onSelect === 'function') onSelect(Number(btn.dataset.bpIdx) || 0);
+          const row = btn.closest('.accordion-row');
+          if (!row) return;
+          const clickedIdx = Number(row.dataset.accIdx) || 0;
+          const alreadyOpen = row.classList.contains('is-open');
+
+          wrap.querySelectorAll('.accordion-row').forEach((r) => {
+            const open = !alreadyOpen && Number(r.dataset.accIdx) === clickedIdx;
+            r.classList.toggle('is-open', open);
+            const t = r.querySelector('.accordion-trigger');
+            if (t) t.setAttribute('aria-expanded', String(open));
+          });
+
+          if (!alreadyOpen && typeof onToggle === 'function') {
+            onToggle(disciplines[clickedIdx]);
+          }
         });
       });
-
-      const toolChips = (active.tools || [])
-        .map((key) => {
-          const logo = TECH_LOGOS[key];
-          if (!logo) return `<span class="tech-logo-chip">${esc(key)}</span>`;
-          return `<span class="tech-logo-chip">${logo.svg}<span>${esc(logo.label)}</span></span>`;
-        })
-        .join('');
-
-      const meterBars = (active.metrics || [])
-        .map(
-          (m) => `
-          <div class="meter-item">
-            <div class="meter-top">
-              <span>${esc(m.label)}</span>
-              <span class="meter-val">${esc(m.value)}%</span>
-            </div>
-            <div class="meter-bar">
-              <span class="meter-fill" style="width:${Number(m.value) || 0}%"></span>
-            </div>
-          </div>
-        `
-        )
-        .join('');
-
-      readoutWrap.innerHTML = `
-        <div class="readout-head">
-          <span class="readout-emblem">${CRAFT_ICONS[active.icon] || CRAFT_ICONS.code}</span>
-          <div>
-            <h3 class="readout-title">${esc(active.index)} / ${esc(active.title)}</h3>
-            <p class="readout-desc">${esc(active.description)}</p>
-          </div>
-        </div>
-        <div class="blueprint-tools-wrap">
-          <span class="blueprint-mini-label">POWERED BY</span>
-          <div class="blueprint-tools">${toolChips}</div>
-        </div>
-        ${meterBars ? `<div class="blueprint-meters">${meterBars}</div>` : ''}
-      `;
     },
 
     renderSkills(data) {
