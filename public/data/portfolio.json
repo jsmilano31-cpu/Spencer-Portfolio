@@ -51,42 +51,95 @@
   },
   "disciplines": [
     {
+      "id": "software",
       "index": "01",
+      "shortTitle": "SOFTWARE",
       "title": "SOFTWARE DEVELOPMENT",
-      "description": "Engineering reliable full-stack applications, clean APIs, and scalable Python & JavaScript backends."
+      "icon": "code",
+      "tagline": "Backends, REST APIs & Clean MVC",
+      "description": "Engineering reliable full-stack applications, fast Python FastAPI & PHP backends, and clean MVC architectures that scale cleanly.",
+      "tools": ["python", "fastapi", "javascript", "php", "kotlin"],
+      "metrics": [
+        { "label": "ARCHITECTURE & MVC", "value": 95 },
+        { "label": "API PERFORMANCE", "value": 92 },
+        { "label": "CODE CLARITY", "value": 96 }
+      ]
     },
     {
+      "id": "experience",
       "index": "02",
+      "shortTitle": "EXPERIENCE",
       "title": "DIGITAL EXPERIENCES",
-      "description": "Crafting editorial, responsive interfaces with tactile micro-interactions, motion, and clear visual hierarchy."
+      "icon": "layers",
+      "tagline": "Editorial UI, Motion & WebGL",
+      "description": "Crafting editorial, responsive interfaces with tactile shaders, crisp typography, micro-interactions, and effortless visual hierarchy.",
+      "tools": ["html5", "css3", "javascript", "webgl"],
+      "metrics": [
+        { "label": "VISUAL HIERARCHY", "value": 96 },
+        { "label": "INTERACTIVE CRAFT", "value": 94 },
+        { "label": "RESPONSIVE FIT", "value": 98 }
+      ]
     },
     {
+      "id": "systems",
       "index": "03",
+      "shortTitle": "SYSTEMS",
       "title": "SYSTEMS & TECHNOLOGY",
-      "description": "Architecting performant data workflows, automated pipelines, and cloud-ready deployments."
+      "icon": "server",
+      "tagline": "RFID, Cloud Pipelines & Ship",
+      "description": "Architecting real-world RFID & IoT workflows, Firebase analytics pipelines, and production deployments on Vercel and Hostinger.",
+      "tools": ["vercel", "hostinger", "firebase", "github"],
+      "metrics": [
+        { "label": "CLOUD DEPLOYMENT", "value": 94 },
+        { "label": "SYSTEM RELIABILITY", "value": 93 },
+        { "label": "AUTOMATION", "value": 90 }
+      ]
     }
   ],
   "about": {
-    "summary": "I am an IT and Creative Developer focused on building software that feels intentional from database schema to final pixel. Whether designing fast Python APIs or crafting tactile browser interfaces, I treat engineering and visual design as a single discipline.",
+    "summary": "I'm an IT & Creative Developer who treats backend engineering and editorial interface design as one unified craft — from database schema and Python APIs all the way to the final rendered pixel.",
     "extended": "My workflow bridges backend rigor with editorial design sensibility—translating complex technical problems into intuitive, memorable digital products. I thrive in environments where speed, reliability, and aesthetic clarity all matter equally.",
     "stats": [
       {
+        "icon": "clock",
         "value": "03+",
         "label": "YEARS BUILDING WEB & SYSTEMS"
       },
       {
-        "value": "15+",
-        "label": "SHIPPED PROJECTS & TOOLS"
+        "icon": "rocket",
+        "value": "10+",
+        "label": "SHIPPED APPS & LIVE REPOS"
       },
       {
+        "icon": "gauge",
         "value": "99%",
-        "label": "PERFORMANCE & ACCESSIBILITY FOCUS"
+        "label": "SPEED & ACCESSIBILITY FOCUS"
       }
     ],
     "principles": [
       "Clarity before complexity—software should explain itself.",
       "Performance is a design feature, not an afterthought.",
       "Build systems that are effortless to maintain and extend."
+    ],
+    "principleCards": [
+      {
+        "index": "01",
+        "icon": "prism",
+        "title": "Clarity First",
+        "detail": "Self-explaining interfaces & clean, readable code."
+      },
+      {
+        "index": "02",
+        "icon": "bolt",
+        "title": "Speed as Design",
+        "detail": "60fps shaders, crisp assets & sub-second loads."
+      },
+      {
+        "index": "03",
+        "icon": "cube",
+        "title": "Built to Scale",
+        "detail": "Modular MVC systems effortless to extend."
+      }
     ]
   },
   "projects": [

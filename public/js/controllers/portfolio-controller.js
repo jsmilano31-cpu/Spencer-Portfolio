@@ -150,12 +150,23 @@
     });
   }
 
+  function selectBlueprintPillar(idx) {
+    const disciplines = Model.getData()?.disciplines || [];
+    if (!disciplines.length) return;
+    View.renderCraftBlueprint(disciplines, idx, (nextIdx) => {
+      selectBlueprintPillar(nextIdx);
+      const picked = disciplines[nextIdx];
+      if (picked) track('about_pillar_select', { pillar: picked.id || picked.index });
+    });
+  }
+
   async function init() {
     bindEvents();
     try {
       const data = await Model.load();
       View.renderIdentity(data);
       View.renderAboutAndExperience(data);
+      selectBlueprintPillar(0);
       View.renderSkills(data);
       View.renderResumeModal(data);
       applyProjectFilter('all');
