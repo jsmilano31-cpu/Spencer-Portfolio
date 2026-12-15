@@ -135,25 +135,22 @@
 
       const socialsWrap = document.getElementById('contact-socials');
       if (socialsWrap && Array.isArray(id.socials)) {
-        socialsWrap.innerHTML = id.socials
+        const platforms = id.socials.filter((s) => {
+          const key = String(s.icon || s.label || '').toLowerCase();
+          return !String(s.url || '').startsWith('mailto:') && !key.includes('mail');
+        });
+        socialsWrap.innerHTML = platforms
           .map((s, idx) => {
-            const isExternal = !String(s.url || '').startsWith('mailto:');
-            const attrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
             const num = String(idx + 1).padStart(2, '0');
             return `
-              <a href="${esc(s.url)}" ${attrs} class="social-tile paper-sheet">
-                <div class="social-tile-top">
-                  <span class="social-icon-badge">${getBrandIcon(s)}</span>
-                  <div class="social-tile-meta">
-                    <span>${num}</span>
-                    <span class="social-tile-arrow" aria-hidden="true">↗</span>
-                  </div>
-                </div>
-                <div>
-                  <span class="social-tile-sub">${esc(s.sublabel || 'Connect')}</span>
-                  <span class="social-tile-name">${esc(s.label)}</span>
-                  <span class="social-tile-handle">${esc(s.handle)}</span>
-                </div>
+              <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="channel-row">
+                <span class="channel-num">${num}</span>
+                <span class="channel-icon">${getBrandIcon(s)}</span>
+                <span class="channel-info">
+                  <span class="channel-name">${esc(s.label)}</span>
+                  <span class="channel-handle">${esc(s.handle)}</span>
+                </span>
+                <span class="channel-arrow" aria-hidden="true">↗</span>
               </a>
             `;
           })

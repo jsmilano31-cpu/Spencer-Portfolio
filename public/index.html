@@ -522,7 +522,7 @@
       </section>
 
       <!-- ===============================================================
-           PAGE 06 / CONTACT — EDITORIAL CALLING CARD + BRAND-LOGO GRID
+           PAGE 06 / CONTACT — SWISS ZERO-BOX EDITORIAL CONTACT SPREAD
            =============================================================== -->
       <section class="page" id="contact" data-label="CONTACT">
         <div class="page-inner reveal">
@@ -533,71 +533,59 @@
               <span class="kicker-label">CONTACT &amp; CHANNELS</span>
             </div>
             <div class="section-header-rule" aria-hidden="true"></div>
-            <span class="availability-pill paper-sheet" id="contact-availability">
-              <span class="status-dot"></span>
+            <span class="contact-availability" id="contact-availability">
+              <span class="status-dot" aria-hidden="true"></span>
               <span id="availability-text">Available for Full-Time &amp; Freelance Roles</span>
             </span>
           </div>
 
-          <div class="contact-spread">
-            <!-- Left: Editorial Headline + Direct Email Calling Card -->
-            <div class="contact-lead-col">
-              <h2 class="contact-display-title">
-                <span class="headline-line ink-fill">LET'S WORK</span>
-                <span class="headline-line ink-fill-accent">TOGETHER.</span>
-              </h2>
-              <p class="contact-desc">
-                Open to software engineering roles, full-stack builds, and creative web collaborations. Reach out directly by email or connect on any platform.
-              </p>
+          <!-- Upper Band: Bold Headline + Calm Unboxed Invitation -->
+          <div class="contact-hero-band">
+            <h2 class="contact-display-title">
+              <span class="headline-line ink-fill">LET'S WORK</span>
+              <span class="headline-line ink-fill-accent">TOGETHER.</span>
+            </h2>
+            <p class="contact-lead">
+              Open to software engineering roles, full-stack builds, and creative web collaborations. Reach out directly by email or connect on any platform.
+            </p>
+          </div>
 
-              <article class="email-calling-card">
-                <div class="calling-card-top">
-                  <span class="calling-icon-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
-                      <path d="m3.5 6 8.5 6.5L20.5 6"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span class="calling-kicker">DIRECT EMAIL</span>
-                    <span class="calling-loc">PHILIPPINES · GMT+8</span>
-                  </div>
-                </div>
+          <!-- Lower Band: Unboxed Direct Email Left + Hairline Social Rows Right -->
+          <div class="contact-grid-band">
+            <div class="contact-email-col">
+              <div class="contact-email-meta">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+                  <path d="m3.5 6 8.5 6.5L20.5 6"/>
+                </svg>
+                <span>DIRECT EMAIL · PHILIPPINES (GMT+8)</span>
+              </div>
 
-                <a href="mailto:jsmilano31@gmail.com" class="calling-email-address" id="contact-email-link">
-                  jsmilano31@gmail.com
+              <a href="mailto:jsmilano31@gmail.com" class="contact-email-link" id="contact-email-link">
+                jsmilano31@gmail.com
+              </a>
+
+              <div class="contact-email-actions">
+                <a href="mailto:jsmilano31@gmail.com" class="contact-inline-link is-primary" id="email-mailto-btn">
+                  <span>EMAIL ME</span><span aria-hidden="true">↗</span>
                 </a>
-
-                <div class="calling-actions">
-                  <a href="mailto:jsmilano31@gmail.com" class="calling-btn-primary" id="email-mailto-btn">
-                    <span>EMAIL ME</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jsmilano31@gmail.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="calling-btn-secondary"
-                    id="email-gmail-btn"
-                  >
-                    <span>OPEN IN GMAIL</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <button type="button" class="calling-btn-copy" id="copy-email-btn">COPY</button>
-                </div>
-
-                <img
-                  src="/assets/signature.webp"
-                  alt=""
-                  aria-hidden="true"
-                  class="calling-signature-mark"
-                  loading="lazy"
-                />
-              </article>
+                <span class="contact-action-sep" aria-hidden="true">/</span>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jsmilano31@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-inline-link"
+                  id="email-gmail-btn"
+                >
+                  <span>GMAIL</span><span aria-hidden="true">↗</span>
+                </a>
+                <span class="contact-action-sep" aria-hidden="true">/</span>
+                <button type="button" class="contact-inline-link" id="copy-email-btn">COPY</button>
+              </div>
             </div>
 
-            <!-- Right: 2x2 Brand-Logo Social Grid -->
-            <div class="social-logo-grid" id="contact-socials" aria-label="Direct contact and social links"></div>
+            <!-- Right: 3 Clean Hairline Social Rows (GitHub, LinkedIn, Facebook/Messenger) -->
+            <div class="contact-channels" id="contact-socials" aria-label="Social platforms"></div>
           </div>
 
           <footer class="contact-colophon">

@@ -407,302 +407,234 @@ html.is-free-scroll .page {
 }
 
 /* ==========================================================================
-   PAGE 06 — EDITORIAL CALLING CARD & BRAND-LOGO SOCIAL GRID
+   PAGE 06 — SWISS ZERO-BOX EDITORIAL CONTACT SPREAD
+   Matches Page 02's serene zero-box print architecture: unboxed typographic
+   direct email on left + hairline-divided social rows on right.
    ========================================================================== */
-.availability-pill {
+.contact-availability {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.66rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
-  padding: 5px 11px;
-  border-radius: 999px;
+  color: var(--ink-muted);
 }
 
 .status-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #238636;
-  box-shadow: 0 0 0 3px rgba(35, 134, 54, 0.22);
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
-.contact-spread {
+.contact-hero-band {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(20px, 3.6vw, 52px);
-  align-items: stretch;
-}
-
-.contact-lead-col {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(12px, 2dvh, 20px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(18px, 3dvh, 32px);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .contact-display-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, min(4.2vw, 7.2dvh), 4.1rem);
+  font-size: clamp(2rem, min(3.7vw, 6.2dvh), 3.65rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
-.contact-desc {
-  color: var(--ink-muted);
+.contact-lead {
   margin: 0;
-  font-size: clamp(0.86rem, 1vw, 0.95rem);
+  font-size: clamp(0.88rem, min(1.12vw, 2dvh), 1.05rem);
+  line-height: 1.58;
+  color: var(--ink-muted);
   max-width: 470px;
-  line-height: 1.5;
-  border-left: 2.5px solid var(--accent);
-  padding-left: 14px;
 }
 
-/* Dark Obsidian Calling Card Focal Point */
-.email-calling-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 10px;
-  padding: clamp(18px, 2.6dvh, 28px) clamp(20px, 2.4vw, 30px);
-  background:
-    radial-gradient(circle at 90% 15%, rgba(154, 28, 22, 0.36) 0%, transparent 56%),
-    linear-gradient(155deg, #171514 0%, #0e0d0c 100%);
-  color: #f4efe6;
-  border: 1px solid rgba(255, 250, 240, 0.14);
-  box-shadow: var(--shadow-card);
+.contact-grid-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(24px, 4vw, 60px);
+  padding-top: clamp(20px, 3.2dvh, 36px);
+  align-items: stretch;
+}
+
+/* Left Column: Unboxed Direct Email Directly on Archival Paper */
+.contact-email-col {
+  padding-right: clamp(18px, 3vw, 44px);
+  border-right: 1px solid var(--rule-strong);
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.8dvh, 18px);
+  justify-content: center;
+  gap: clamp(12px, 2dvh, 20px);
 }
 
-.calling-card-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.calling-icon-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #fff;
+.contact-email-meta {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 6px 16px -4px rgba(154, 28, 22, 0.55);
-}
-
-.calling-kicker {
-  display: block;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  color: #e2645a;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
 }
 
-.calling-loc {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  color: rgba(244, 239, 230, 0.56);
-  margin-top: 2px;
+.contact-email-meta svg {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
-.calling-email-address {
-  position: relative;
-  z-index: 2;
+.contact-email-link {
+  display: inline-block;
+  align-self: flex-start;
   font-family: var(--font-sans);
-  font-size: clamp(1.12rem, min(1.8vw, 2.8dvh), 1.65rem);
+  font-size: clamp(1.32rem, min(2.35vw, 3.7dvh), 2.2rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #faf6ef;
-  word-break: break-all;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink-strong);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ink-strong);
+  word-break: break-word;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-email-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.contact-email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.contact-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-inline-link.is-primary {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.contact-inline-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.contact-action-sep {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--rule-strong);
+  user-select: none;
+}
+
+/* Right Column: Clean Hairline Social Rows (Zero Boxes) */
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.channel-row {
+  display: grid;
+  grid-template-columns: 32px 24px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(14px, 2.2dvh, 22px) 2px;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink-strong);
   transition: color 0.2s ease;
 }
 
-.calling-email-address:hover {
-  color: #f39a94;
-}
-
-.calling-actions {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.calling-btn-primary,
-.calling-btn-secondary,
-.calling-btn-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border-radius: var(--radius-sm);
+.channel-num {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  transition: transform 0.2s var(--ease-editorial), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
 
-.calling-btn-primary {
-  background: var(--accent);
-  color: #fff;
-  border: 1px solid var(--accent);
-}
-
-.calling-btn-primary:hover {
-  background: #b8241b;
-  border-color: #b8241b;
-  transform: translateY(-1px);
-}
-
-.calling-btn-secondary {
-  background: rgba(255, 250, 240, 0.08);
-  color: #f4efe6;
-  border: 1px solid rgba(255, 250, 240, 0.22);
-}
-
-.calling-btn-secondary:hover {
-  background: #f4efe6;
-  color: #121212;
-  border-color: #f4efe6;
-  transform: translateY(-1px);
-}
-
-.calling-btn-copy {
-  background: transparent;
-  color: rgba(244, 239, 230, 0.8);
-  border: 1px solid rgba(255, 250, 240, 0.22);
-}
-
-.calling-btn-copy:hover {
-  border-color: #f4efe6;
-  color: #fff;
-}
-
-.calling-signature-mark {
-  position: absolute;
-  right: 16px;
-  bottom: 10px;
-  width: clamp(92px, 10vw, 134px);
-  height: auto;
-  filter: invert(1);
-  opacity: 0.14;
-  pointer-events: none;
-  transform: rotate(-6deg);
-}
-
-/* 2x2 Tactile Brand-Logo Social Grid */
-.social-logo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.8dvh, 18px);
-}
-
-.social-tile {
-  border-radius: 10px;
-  padding: clamp(16px, 2.2dvh, 24px) clamp(16px, 1.8vw, 22px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(14px, 2.2dvh, 24px);
-  position: relative;
-  transition: transform 0.26s var(--ease-editorial), border-color 0.24s ease, box-shadow 0.26s ease;
-}
-
-.social-tile:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-card);
-}
-
-.social-tile-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.social-icon-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
+.channel-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.24s ease, color 0.24s ease, transform 0.24s var(--ease-editorial);
+  color: var(--ink);
+  opacity: 0.85;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-.social-tile:hover .social-icon-badge {
-  background: var(--accent);
-  color: #fff;
-  transform: scale(1.06);
+.channel-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
-.social-tile-meta {
+.channel-info {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  min-width: 0;
+}
+
+.channel-name {
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, min(1.12vw, 2dvh), 1.06rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+  transition: color 0.2s ease;
+}
+
+.channel-handle {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
   color: var(--ink-muted);
 }
 
-.social-tile-arrow {
-  font-size: 0.92rem;
+.channel-arrow {
+  font-size: 0.94rem;
   color: var(--ink-muted);
   transition: transform 0.22s var(--ease-editorial), color 0.2s ease;
 }
 
-.social-tile:hover .social-tile-arrow {
+.channel-row:hover .channel-name,
+.channel-row:hover .channel-icon,
+.channel-row:hover .channel-arrow {
   color: var(--accent);
+  opacity: 1;
+}
+
+.channel-row:hover .channel-arrow {
   transform: translate(3px, -3px);
-}
-
-.social-tile-sub {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-.social-tile-name {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(0.98rem, 1.3vw, 1.2rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  color: var(--ink-strong);
-  margin-bottom: 4px;
-}
-
-.social-tile-handle {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-  word-break: break-word;
 }
 
 /* Inline Editorial Footer Strip inside Page 06 */
 .contact-colophon {
-  margin-top: clamp(14px, 2.2dvh, 24px);
+  margin-top: clamp(22px, 3.6dvh, 42px);
   padding-top: 12px;
   border-top: 1px solid var(--rule);
   display: flex;
@@ -711,13 +643,14 @@ html.is-free-scroll .page {
   justify-content: space-between;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
 .contact-colophon-links {
   display: flex;
-  gap: 16px;
+  gap: 18px;
 }
 
 .contact-colophon-links a:hover {
@@ -730,13 +663,27 @@ html.is-free-scroll .page {
 @media (max-width: 960px) {
   .exp-grid,
   .skills-layout,
-  .contact-spread {
+  .contact-hero-band,
+  .contact-grid-band {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
+  .contact-hero-band {
+    padding-bottom: 14px;
+  }
+
+  .contact-grid-band {
+    padding-top: 16px;
+  }
+
+  .contact-email-col {
+    padding-right: 0;
+    border-right: none;
+  }
+
   .skills-intro .discipline-cards,
-  .contact-desc {
+  .contact-lead {
     display: none;
   }
 
@@ -755,7 +702,8 @@ html.is-free-scroll .page {
   }
 
   .section-meta,
-  .section-action-link {
+  .section-action-link,
+  .contact-availability {
     display: none;
   }
 
@@ -765,7 +713,21 @@ html.is-free-scroll .page {
   }
 
   .contact-display-title {
-    font-size: clamp(1.65rem, 8vw, 2.25rem);
+    font-size: clamp(1.6rem, 7.6vw, 2.2rem);
+  }
+
+  .contact-email-link {
+    font-size: clamp(1.1rem, 5.2vw, 1.45rem);
+  }
+
+  .channel-row {
+    padding: 12px 0;
+    grid-template-columns: 26px 20px 1fr auto;
+    gap: 10px;
+  }
+
+  .channel-handle {
+    display: none;
   }
 
   .skills-matrix {
@@ -780,24 +742,6 @@ html.is-free-scroll .page {
   .tech-tag {
     font-size: 0.58rem;
     padding: 2px 5px;
-  }
-
-  .social-logo-grid {
-    gap: 8px;
-  }
-
-  .social-tile {
-    padding: 11px 12px;
-    gap: 10px;
-  }
-
-  .social-icon-badge {
-    width: 34px;
-    height: 34px;
-  }
-
-  .social-tile-sub {
-    display: none;
   }
 
   .contact-colophon {
